@@ -1,3 +1,5 @@
+> **REEMPLAZADO (06/11/2026)** por `plan_corregido_final.md` y los do-files `*_corregido.do`. Todas las correcciones de esta lista ya están incluidas ahí. No tipear desde aquí.
+
 # TODO próxima sesión RIS: arreglos de la extracción 04/11
 
 Do-files corregidos en esta carpeta (`RIS/arreglos_20261104/`). Cada cambio tiene arriba `* ERROR ARREGLAR:`.

@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!50!black}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\definecolor{azul}{HTML}{2B5C8A}
+\definecolor{verde}{HTML}{2E7D4F}
+\definecolor{rojo}{HTML}{B03A2E}
+\definecolor{gris}{HTML}{6B6B6B}
+\definecolor{fondo}{HTML}{F3F6FA}
+
+\newtcolorbox{idea}[1][]{colback=fondo,colframe=azul,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{alerta}[1][]{colback=rojo!5,colframe=rojo,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+\newtcolorbox{optimo}[1][]{colback=verde!6,colframe=verde,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,#1}
+
+\tikzset{
+  caja/.style={draw=azul,fill=fondo,rounded corners=2pt,align=center,inner sep=5pt,font=\small},
+  cajaok/.style={draw=verde,fill=verde!8,rounded corners=2pt,align=center,inner sep=5pt,font=\small},
+  cajamal/.style={draw=rojo,fill=rojo!6,rounded corners=2pt,align=center,inner sep=5pt,font=\small},
+  flecha/.style={-{Stealth[length=2.5mm]},thick,azul},
+  flechaok/.style={-{Stealth[length=2.5mm]},thick,verde},
+  flechamal/.style={-{Stealth[length=2.5mm]},thick,rojo,dashed},
+  etiq/.style={font=\scriptsize,gris,align=center}
+}
+
+\title{\textbf{Asignación de UV 2024 a cada mujer}\\[2pt]\large El problema de las fuentes, la votación, el salto de 2022 y qué falta diagnosticar}
+\author{}
+\date{24 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.2cm}
+
+\begin{idea}
+\textbf{En una frase.} Antes de 2022 no hay llave entre el código de UV del carto del RSH y el polígono de la UV. Para reemplazarla, la UV de cada código se deduce \emph{por votación}: se mira dónde vive su gente el año siguiente. La votación le da \textbf{una sola UV 2024 a cada código}, aunque el código cubra más de una. Eso genera mala asignación entre 2016 y 2021, mudanzas que no son mudanzas en 2022 y entradas y salidas de la muestra. Todavía no sabemos bien por qué cambia el carto en 2022 ni cuánto pesa cada cosa.
+\end{idea}
+
+\tableofcontents
+
+%=====================================================================
+\section{Lo que necesitamos}
+
+Para cada mujer y cada año 2014--2024 necesitamos \textbf{la UV 2024 donde vive}. El tratamiento (apertura de un jardín, cobertura) está definido en el mapa de UV de 2024, así que todas las mujeres de todos los años tienen que quedar en ese mismo mapa.
+
+%=====================================================================
+\section{Las fuentes}
+
+\subsection{Fuente 1: el carto del RSH (MDSF)}
+
+Un archivo por año: \texttt{midesof\_rsh\_uv\_AAAA12.dta} (en 2017, el de junio).
+
+\begin{center}
+\begin{tikzpicture}
+\node[caja,text width=12.5cm] (c) {
+\textbf{Carto RSH}\quad una fila por persona\\[3pt]
+\begin{tabular}{lll}
+\texttt{rut\_inn} & \texttt{uv\_rsh} (código de UV) & también: \texttt{uv\_nom}, comuna\\
+\midrule
+ana & 1301005 & \\
+bea & 1301005 & \\
+caro & 1301007 & \\
+\end{tabular}\\[3pt]
+\textcolor{verde}{\ding{51}} Dice en qué \emph{código} de UV vive cada persona.\\
+\textcolor{rojo}{\ding{55}} No trae el dibujo (polígono) de esa UV.
+};
+\end{tikzpicture}
+\end{center}
+
+\subsection{Fuente 2: las shapes de UV (mapas)}
+
+Una capa de polígonos por año, de 2014 a 2024. Cada polígono tiene su propio código, nombre y comuna.
+
+\begin{center}
+\begin{tikzpicture}
+\node[caja,text width=12.5cm] (s) {
+\textbf{Shapes de UV}\quad una fila por polígono y año\\[3pt]
+\begin{tabular}{lll}
+año & código del polígono & geometría\\
+\midrule
+2019 & 13101-05 & (polígono) \\
+2022 & 1301005 & (polígono) \\
+\end{tabular}\\[3pt]
+\textcolor{verde}{\ding{51}} Dice dónde queda cada UV en el mapa de ese año.\\
+\textcolor{rojo}{\ding{55}} No trae personas.
+};
+\end{tikzpicture}
+\end{center}
+
+\subsection{El paso intermedio: mi crosswalk de shapes (hecho en el RIS)}
+
+Como el mapa de UV cambia de un año a otro, cada capa hay que llevarla al mapa de 2024. Eso lo hace \texttt{crosswalk\_uv.py}, que corrí en el RIS: para cada polígono del año, busca \textbf{la UV 2024 con la que comparte más área}. El resultado (\texttt{uvs\_madre.dta}) es una tabla ``código del polígono del año $\rightarrow$ UV 2024''. Si el polígono queda repartido entre varias UV 2024, se marca \texttt{flag\_division}.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.6cm and 1.1cm]
+\node[caja] (p) {Polígono 2019\\ \texttt{13101-05}};
+\node[caja,right=4.2cm of p] (u) {UV 2024\\ \texttt{X}};
+\draw[flecha] (p) -- node[above,etiq]{mayor área de solape} (u);
+\end{tikzpicture}
+\end{center}
+
+\subsection{Cómo deberían unirse}
+
+Para llegar de la persona a su UV 2024 hacen falta \textbf{tres eslabones}. El del medio es la llave que conecta las dos fuentes: que el código del carto sea el mismo que el código del polígono.
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.8cm]
+\node[caja] (m) {Mujer\\(\texttt{rut\_inn})};
+\node[caja,right=of m] (c) {Código carto\\(\texttt{uv\_rsh})};
+\node[caja,right=of c] (p) {Polígono\\de la shape};
+\node[caja,right=of p] (u) {UV 2024};
+\draw[flecha] (m) -- node[above,etiq]{1. carto} (c);
+\draw[flecha] (c) -- node[above,etiq]{2. llave} (p);
+\draw[flecha] (p) -- node[above,etiq]{3. mi\\crosswalk} (u);
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\node[cajaok,text width=6.6cm] (a) {\textbf{2022, 2023, 2024}\\[2pt]
+carto \texttt{1301005} $=$ shape \texttt{1301005}\\
+Los códigos calzan: \texttt{merge 1:1 codigo\_uv anio}\\[2pt]
+\textcolor{verde}{\textbf{El eslabón 2 existe $\Rightarrow$ UV 2024 correcta}}};
+\node[cajamal,text width=6.6cm,right=0.5cm of a] (b) {\textbf{2016 a 2021}\\[2pt]
+carto \texttt{1301005} $\neq$ shape \texttt{13101-05}\\
+Otro sistema de códigos: no hay merge posible\\[2pt]
+\textcolor{rojo}{\textbf{Falta el eslabón 2 $\Rightarrow$ ???}}};
+\end{tikzpicture}
+\end{center}
+
+\begin{alerta}
+\textbf{El problema original:} entre 2016 y 2021 \textbf{existen} los polígonos (shapes) y \textbf{existe} mi crosswalk de cada polígono a UV 2024. Lo que falta es \textbf{saber a qué polígono corresponde cada código del carto}. Sin esa llave, el carto y las shapes no se pueden unir esos años.
+\end{alerta}
+
+Desde 2022 la cadena está completa y es correcta: desde ese año el carto usa los mismos códigos que las shapes.
+
+%=====================================================================
+\section{La solución que ideamos: la votación}
+
+\begin{idea}
+\textbf{Idea.} No sé en qué UV 2024 queda el código Z de 2021. Pero sí sé \textbf{dónde están sus personas en 2022}, que es un año correcto. Si la mayoría de la gente de Z está en 2022 en la UV A, entonces Z es la UV A.
+\end{idea}
+
+Do-file: \texttt{crosswalk\_cobertura\_uvs.do} (versión arreglada en \texttt{RIS/arreglos\_20261030/}).
+
+\subsection*{Paso 0: la ``verdad'' de 2022--2024}
+Merge del carto con mi crosswalk de shapes en 2022, 2023 y 2024. Resultado: un diccionario ``código 2022 $\rightarrow$ UV 2024'' (tipo \texttt{verdad}).
+
+\subsection*{Paso 1: la votación de 2021}
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+\node[caja,text width=3.3cm] (c21) {\textbf{Carto 2021}\\[2pt]
+\begin{tabular}{ll} rut & código\\\midrule ana & Z\\ bea & Z\\ caro & Z\\ dani & Z\\ \dots & \end{tabular}};
+\node[caja,text width=3.3cm,right=1.3cm of c21] (c22) {\textbf{Carto 2022}\\[2pt]
+\begin{tabular}{ll} rut & código\\\midrule ana & P\\ bea & P\\ caro & Q\\ dani & R\\ \dots & \end{tabular}};
+\node[cajaok,text width=3.6cm,right=1.3cm of c22] (d22) {\textbf{Diccionario 2022}\\(verdad)\\[2pt]
+\begin{tabular}{ll} código & UV 2024\\\midrule P & A\\ Q & B\\ R & C\end{tabular}};
+\draw[flecha] (c21) -- node[above,etiq]{merge\\por rut} (c22);
+\draw[flecha] (c22) -- node[above,etiq]{merge\\por código} (d22);
+\end{tikzpicture}
+\end{center}
+
+Solo votan las personas que están en el carto los dos años. Para cada código de 2021 se cuentan los votos por UV 2024:
+
+\begin{center}
+\begin{tikzpicture}
+\node[caja,text width=13cm] {
+Código Z (100 votantes):\quad UV A: 70 votos \quad UV B: 25 votos \quad UV C: 5 votos\\[3pt]
+$s_1 = 0{,}70$ (participación de la ganadora)\qquad $s_2 = 0{,}25$ (la segunda)};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Clasificación de cada código:}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Tipo & Regla & Qué significa\\
+\midrule
+\texttt{limpio} & $s_1 \geq 0{,}70$ & casi toda su gente está en una UV\\
+\texttt{division} & $s_1 < 0{,}70$, $s_1+s_2 \geq 0{,}70$ y $s_2 \geq 0{,}20$ & su gente está en dos UV claras\\
+\texttt{ambiguo} & el resto & su gente está muy repartida\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{alerta}
+\textbf{En el crosswalk final, todos los códigos se quedan con la UV ganadora.} Z $\rightarrow$ UV A, y las 100 personas de Z quedan en A en 2021, aunque 25 vivan en B. En los \texttt{division} se borra la segunda fila; los \texttt{ambiguo} también se usan con su ganadora.
+\end{alerta}
+
+\subsection*{Paso 2: hacia atrás, en cadena}
+
+Para 2020 no se vota contra 2022: se vota contra el diccionario de 2021 que se acaba de construir. Y así sucesivamente hasta 2016.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm]
+\node[caja] (a16) {2016};
+\node[caja,right=of a16] (a17) {2017};
+\node[caja,right=of a17] (a18) {2018};
+\node[caja,right=of a18] (a19) {2019};
+\node[caja,right=of a19] (a20) {2020};
+\node[caja,right=of a20] (a21) {2021};
+\node[cajaok,right=2.6cm of a21] (a22) {2022\\verdad};
+\draw[flecha] (a16) -- (a17);
+\draw[flecha] (a17) -- (a18);
+\draw[flecha] (a18) -- (a19);
+\draw[flecha] (a19) -- (a20);
+\draw[flecha] (a20) -- (a21);
+\draw[flecha,rojo,very thick] (a21) -- node[above,etiq,text=rojo]{el único salto\\entre sistemas} (a22);
+\node[etiq,below=0.25cm of a19] {cada año vota contra el diccionario del año siguiente};
+\end{tikzpicture}
+\end{center}
+
+Entre 2016 y 2021 los códigos del carto casi no cambian de un año a otro: más del 90\% de las personas mantiene su código. Entonces esas votaciones son casi una copia (``el Z de 2019 es el mismo Z de 2020, que es el mismo Z de 2021''). \textbf{La única traducción de verdad ocurre en el salto 2021 $\rightarrow$ 2022, y toda la asignación de 2016--2021 descansa en esa votación.} Si un código de 2021 cubre dos UV 2024, ese error se copia hacia atrás a todos los años.
+
+\subsection*{Paso 3: 2014--2015}
+No hay carto. Las mujeres toman la UV de 2016.
+
+\subsection*{El error que ya se arregló (30/10)}
+La línea 68 (\texttt{keep if inlist(tipo,"verdad","limpio")}) sacaba los códigos \texttt{ambiguo} y \texttt{division} del diccionario del año siguiente. Su gente no votaba, la copia se rompía y el mismo código recibía UV distintas en años distintos (unos 15 puntos de mudanzas falsas cada año entre 2016 y 2021). Ahora entran todos los códigos y queda la ganadora. Detalle en \texttt{RIS/arreglos\_20261030/diagnostico\_crosswalk\_20261030.md}.
+
+%=====================================================================
+\section{Con qué nos dejó la votación}
+
+Siguiendo con el código Z, supongamos que en la realidad sus 100 mujeres viven así:
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & Realidad & Lo que asignamos 2016--2021 & Lo que asignamos 2022\\
+\midrule
+70 viven en A & A & A \textcolor{verde}{\ding{51}} & A \textcolor{verde}{\ding{51}}\\
+25 viven en B & B & \textbf{A \textcolor{rojo}{\ding{55}}} (perdieron la votación) & B $\Rightarrow$ \textbf{``se mudan''}\\
+5 se mudan a C en 2022 & A, luego C & A \textcolor{verde}{\ding{51}} & C $\Rightarrow$ ``se mudan'' (real)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{idea}
+\textbf{El salto de 2022 no es un error de 2022.} Como 2022 es correcto, el salto es el momento en que \textbf{aparece} un error que estaba en 2016--2021: la parte ``perdedora'' de cada código pasa en 2022 a su UV correcta y eso se ve como una mudanza. La mudanza de 2022 es el síntoma; la mala asignación de antes es el problema.
+\end{idea}
+
+Del mismo mecanismo salen tres consecuencias:
+
+\begin{enumerate}
+\item \textbf{Mala asignación en 2016--2021.} La parte perdedora de cada código queda en la UV ganadora. Esto pasa también en los \texttt{limpio}, que pueden tener hasta 30\% de minoría, así que no basta con mirar los \texttt{ambiguo} y \texttt{division}. La votación tiene una resolución máxima de ``un código de 2021 = una UV 2024''.
+\item \textbf{Mudanzas falsas en 2022.} Esas mujeres aparecen en su UV correcta en 2022, pero se ve como si se hubieran mudado.
+\item \textbf{Entradas y salidas de la muestra.} La muestra excluye las UV con jardín en 2014. Si la ganadora era una UV excluida, la parte perdedora estuvo fuera de la muestra hasta 2021 y en 2022 ``entra'' (y al revés). Lo mismo puede explicar que aparezcan UV con madres en 2022: UV que nunca ganaron una votación y por eso no tenían a nadie antes.
+\end{enumerate}
+
+Las consecuencias 2 y 3 son la explicación que propone el mecanismo; falta comprobar cuánto pesan.
+
+%=====================================================================
+\section{La situación actual}
+
+\subsection{Qué mide cada variable}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{3.2cm}>{\raggedright}p{6.6cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Variable & Definición & Cómo se reporta\\
+\midrule
+\texttt{mueve24}\\(mudanza) & $=1$ si la UV 2024 asignada a la mujer es distinta de la de su observación anterior. Se calcula desde 2017 (2014--2015 heredan la UV de 2016). & \% de mujeres con \texttt{mueve24}$=1$ cada año\\
+\addlinespace
+\texttt{mismo\_cod} & $=1$ si el código del carto (\texttt{uv\_rsh}) es el mismo que en su observación anterior. No usa shapes ni votación. & \% que \textbf{cambia} de código $= 1 - $ \texttt{mismo\_cod}\\
+\addlinespace
+Tipo de código\\(\texttt{limpio}, \texttt{division}, \texttt{ambiguo}) & Clasificación de cada código del carto según la votación (sección 3). & \% de códigos de 2021 que son \texttt{ambiguo} o \texttt{division}\\
+\addlinespace
+\texttt{entra}\\(entrada a la muestra) & $=1$ en el primer año en que la madre aparece en la muestra de estimación (UV sin jardín en 2014), según la regla del 29/10. & Número de madres que entran y \% de la muestra de ese año\\
+\addlinespace
+UV con madres\\(\texttt{tag\_uv}) & Número de UV 2024 con al menos una madre en la muestra ese año. & Número de UV por año, tratadas y control\\
+\addlinespace
+Madres por cohorte & Número de madres en las UV de una cohorte (UV que abren jardín el mismo año). & Número de madres por año\\
+\addlinespace
+\texttt{n\_mujeres}\\(\texttt{ln\_n\_mujeres}) & Número de mujeres de la muestra en la UV ese año (y su logaritmo). Es un resultado del estudio de eventos. & Coeficientes por $k$, tratadas contra control\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Lo que vemos}
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright}p{3.6cm}>{\raggedright\arraybackslash}p{11.4cm}}
+\toprule
+Variable & Qué vemos\\
+\midrule
+\texttt{mueve24} & 6--7\% en años normales (2017--2019, 2023--2024); 10--12\% en 2020--2021; \textbf{26,9\% en 2022} (muestra laboral). En 2022: tratadas 27,0\%, control 26,4\%.\\
+\addlinespace
+Cambio de código & Menos de 10\% en años normales; \textbf{30\% en 2022}. El carto mismo cambia ese año, antes de que intervenga la votación. Códigos distintos en el carto: 6.996 en 2021 y 6.872 en 2022.\\
+\addlinespace
+Códigos de 2021 divididos & $\approx$20\% son \texttt{ambiguo} ($\approx$900) o \texttt{division} ($\approx$500).\\
+\addlinespace
+\texttt{entra} & 816.836 madres: 52\% entra en 2014 y 48\% después (ver tabla siguiente).\\
+\addlinespace
+UV con madres & En 2022: control +203 (3.904 $\rightarrow$ 4.107) y tratadas +12 (306 $\rightarrow$ 318), contra 0--30 en otros años.\\
+\addlinespace
+Madres por cohorte & \textbf{Cohorte 2022} (abre ese año): 6.482 (2021) $\rightarrow$ 5.797 (2022), la única que pierde madres. \textbf{Cohorte 2023}: 2.612 $\rightarrow$ 3.646; su $k=-1$ es 2022.\\
+\addlinespace
+\texttt{ln\_n\_mujeres} & Crece en las tratadas respecto del control de forma continua desde antes de la apertura ($k\leq-5$: $-15\%$; $k=3$--$6$: $+6$--$7\%$).\\
+\addlinespace
+Punto $k\leq-5$ (empleo) & $\approx$46--50\% de su peso es la cohorte 2022. En el efecto post pesa solo 3,1\%. No pasa en matrícula ni en fertilidad.\\
+\addlinespace
+Presencia en el panel & 57\% de las madres está los 11 años en el panel completo (todas las UV), pero solo 30\% en la muestra de estimación.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Entradas a la muestra laboral por año}
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Año & 2015 & 2016 & 2017 & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024\\
+\midrule
+Madres que entran & 34.965 & 22.679 & 42.338 & 37.989 & 36.121 & 56.472 & 48.815 & \textbf{77.013} & 18.097 & 17.767\\
+\% de la muestra & 7,7 & 4,7 & 8,5 & 7,4 & 6,9 & 10,5 & 8,8 & \textbf{13,1} & 3,1 & 3,0\\
+\texttt{mueve24} (\%) & -- & -- & 6,9 & 6,8 & 6,9 & 11,9 & 10,3 & \textbf{26,9} & 6,3 & 6,6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Las madres pueden entrar por tres razones, que \textbf{todavía no se miden por separado}:
+\begin{enumerate}
+\item Se inscribe en el RSH después de 2014 (posible pico de 2020--2021 con el IFE).
+\item Se muda de verdad desde una UV excluida (con jardín en 2014) a una de la muestra.
+\item La votación la tenía en una UV excluida y en 2022 pasa a su UV correcta (consecuencia 3).
+\end{enumerate}
+
+%=====================================================================
+\section{Qué falta diagnosticar}
+
+Sabemos que 2022--2024 está bien. Lo que no sabemos es:
+
+\begin{enumerate}
+\item \textbf{Por qué cambia el carto en 2022.} El 30\% de las personas cambia de código ese año. ¿El MDSF pasó a usar la misma capa de UV que las shapes? ¿Cambió la forma de ubicar las direcciones? ¿Los códigos de 2016--2021 corresponden a alguna capa de shapes que tengamos?
+\item \textbf{Cuántas de las mudanzas de 2022 son reales} y cuántas son la parte perdedora de la votación (el ejemplo de la sección 4).
+\item \textbf{Cuántas madres entran a la muestra por cada razón} (las tres de arriba), y cuántas salen.
+\item \textbf{Si es distinto en tratadas y control.} Si es parecido, el error sobre todo atenúa el efecto hacia cero. Si es distinto, puede sesgarlo y deformar la dinámica, porque 2022 cae en un $k$ distinto según la cohorte ($k=0$ en la cohorte 2022, $k=-1$ en la 2023, $k=5$ en la 2017).
+\end{enumerate}
+
+Lo que el mecanismo de la votación \textbf{no} explica, y hay que mirar aparte: la brecha de empleo de la cohorte 2022, que baja de a poco desde 2014 (antes de 2022), y el crecimiento continuo de \texttt{ln\_n\_mujeres}.
+
+%=====================================================================
+\section{Lo óptimo}
+
+La votación fue la mejor opción con los datos que había, pero tiene un límite: deduce la UV de cada código a partir de dónde está su gente el año siguiente, y solo puede darle una UV a cada código. \textbf{Lo ideal es no tener que deducirla: tener directamente la UV de cada persona.}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.1cm]
+\node[caja] (m) {Mujer\\año $t$};
+\node[caja,right=of m] (c) {Código carto\\año $t$};
+\node[cajamal,right=of c] (v) {Votación\\(deduce)};
+\node[caja,right=of v] (u) {UV 2024};
+\draw[flecha] (m) -- (c);
+\draw[flecha] (c) -- (v);
+\draw[flecha] (v) -- (u);
+\node[etiq,left=0.2cm of m,text width=1.6cm,align=right] {\textbf{Hoy}\\2016--2021};
+
+\node[caja,below=1.4cm of m] (m2) {Mujer\\año $t$};
+\node[cajaok,right=of m2,text width=5.6cm] (dir) {Su dirección del año $t$ ubicada\\en el mapa de UV 2024 (o 2022)};
+\node[caja,right=of dir] (u2) {UV 2024};
+\draw[flechaok] (m2) -- (dir);
+\draw[flechaok] (dir) -- (u2);
+\node[etiq,left=0.2cm of m2,text width=1.6cm,align=right] {\textbf{Óptimo}\\2016--2021};
+\end{tikzpicture}
+\end{center}
+
+\subsection*{Las opciones, de mejor a peor}
+
+\begin{optimo}
+\textbf{Opción 1 (la ideal): la UV 2024 (o 2022) de cada persona, cada año, asignada por el MDSF.}\\
+Que el MDSF ubique la dirección de cada persona en cada año 2016--2021 en \textbf{el mismo mapa de UV que usa desde 2022}, como ya lo hace desde ese año. Con eso:
+\begin{itemize}
+\item No hace falta votación ni llave: cada persona queda en su UV correcta, también la parte ``perdedora''.
+\item Las mudanzas pasan a ser mudanzas reales (solo cambian de UV las que cambian de dirección).
+\item Las entradas por reasignación (razón 3) desaparecen.
+\end{itemize}
+Como 2022 ya está en el mapa nuevo y mi crosswalk lleva 2022 a 2024, sirve tanto el mapa de 2022 como el de 2024.
+\end{optimo}
+
+\begin{idea}
+\textbf{Opción 2: la llave entre códigos (el eslabón que falta).}\\
+Una tabla por año 2016--2021: ``código \texttt{uv\_rsh} del carto $\leftrightarrow$ polígono de la capa de UV de ese año''. Sirve también \textbf{la capa (shapefile) que usó el MDSF para asignar \texttt{uv\_rsh} cada año}, con ese mismo código. Con eso, mi crosswalk de áreas hace el resto, igual que en 2022.\\[3pt]
+\textbf{Ojo:} sigue siendo una asignación por código. Si un polígono de 2021 cubre dos UV 2024, toda su gente queda en la de mayor área. Arregla ``a qué polígono corresponde cada código'', pero no ``el polígono es más grande que la UV 2024''. Mejora mucho la votación, pero no la reemplaza del todo como la opción 1.
+\end{idea}
+
+\begin{idea}
+\textbf{Opción 3 (como mínimo): saber qué pasó en 2022.}\\
+La documentación del carto: qué capa de UV usaba el MDSF antes de 2022, qué cambió ese año y por qué cambia de código el 30\% de las personas. No arregla nada por sí sola, pero responde la pregunta 1 de la sección 5 y dice si la opción 2 existe.
+\end{idea}
+
+\subsection*{Cómo explicárselo al RIS}
+
+\begin{tcolorbox}[colback=white,colframe=gris,boxrule=0.5pt,arc=2pt,title={Texto para la solicitud},coltitle=black,colbacktitle=gris!15,fonttitle=\bfseries\small]
+\small
+Para el proyecto necesitamos ubicar a cada persona del RSH en una misma división de unidades vecinales (UV) para todos los años 2016--2024.
+
+Desde 2022, el código de UV del carto del RSH (\texttt{uv\_rsh}, archivos \texttt{midesof\_rsh\_uv\_AAAA12}) coincide con el código de las capas de UV, y podemos ubicar a cada persona sin problemas. Entre 2016 y 2021, en cambio, el código \texttt{uv\_rsh} usa otro sistema y no coincide con el de ninguna capa de UV que tengamos, así que no podemos saber a qué UV corresponde. Además, en 2022 cerca del 30\% de las personas cambia de código, mucho más que en otros años.
+
+Quisiéramos pedir, en orden de preferencia:
+\begin{enumerate}[label=\arabic*.]
+\item Para cada persona y año 2016--2021, el código de UV que le correspondería con la cartografía que el MDSF usa desde 2022 (la misma de los archivos 2022--2024).
+\item Si eso no es posible: la capa de UV (shapefile) con la que se asignó \texttt{uv\_rsh} en cada año 2016--2021, con ese mismo código, o una tabla de equivalencia entre los códigos \texttt{uv\_rsh} de 2016--2021 y los de 2022.
+\item En cualquier caso: la documentación de qué cambió en la asignación de UV del RSH en 2022.
+\end{enumerate}
+\end{tcolorbox}
+
+\end{document}
