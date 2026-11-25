@@ -1,0 +1,36 @@
+% Estilo común: colores y sellos de resultado (tabla, fichas, mapa, síntesis)
+% Requiere xcolor y tcolorbox cargados antes.
+\definecolor{navy}{RGB}{16,32,63}
+\definecolor{steel}{RGB}{43,92,157}
+\definecolor{steellight}{RGB}{140,175,214}
+\definecolor{bgpanel}{RGB}{240,243,247}
+\definecolor{graytext}{RGB}{95,95,95}
+% Resultado (signo): azul positivo, rojo negativo, gris nulo, violeta mixto
+\definecolor{respos}{HTML}{2A78D6}
+\definecolor{resneg}{HTML}{E34948}
+\definecolor{resnul}{HTML}{8C8B86}
+\definecolor{resmix}{HTML}{6250D6}
+
+% Símbolo de resultado (círculo con signo): \sym{pos|neg|nul|mix|na}
+\newcommand{\symbase}[2]{\tcbox[on line, boxsep=0pt, left=1.6pt, right=1.6pt, top=0.6pt, bottom=0.6pt,
+  arc=4pt, boxrule=0pt, colback=#1, colupper=white, fontupper=\bfseries\scriptsize]{#2}}
+\newcommand{\sympos}{\symbase{respos}{\strut+}}
+\newcommand{\symneg}{\symbase{resneg}{\strut$-$}}
+\newcommand{\symnul}{\symbase{resnul!85!black}{\strut0}}
+\newcommand{\symmix}{\symbase{resmix}{\strut$\pm$}}
+\newcommand{\symna}{\textcolor{graytext}{---}}
+
+% Sello de paper: borde del color del resultado, nombre en tinta negra
+\newtcbox{\chipbox}[1][]{on line, boxsep=0.6pt, left=1.5pt, right=2pt, top=0.4pt, bottom=0.4pt,
+  arc=2pt, boxrule=0.6pt, colback=white, fontupper=\scriptsize, #1}
+\newcommand{\chippos}[1]{\chipbox[colframe=respos, colback=respos!8]{\sympos\,#1}}
+\newcommand{\chipneg}[1]{\chipbox[colframe=resneg, colback=resneg!8]{\symneg\,#1}}
+\newcommand{\chipnul}[1]{\chipbox[colframe=resnul, colback=resnul!10]{\symnul\,#1}}
+\newcommand{\chipmix}[1]{\chipbox[colframe=resmix, colback=resmix!8]{\symmix\,#1}}
+% Sello neutro con dos símbolos (empleo y fertilidad): \chipdos{E-sym}{F-sym}{nombre}
+\newcommand{\chipdos}[3]{\chipbox[colframe=steel, colback=bgpanel]{#1#2\,#3}}
+% Este proyecto
+\newcommand{\chipyo}[1]{\chipbox[colframe=navy, colback=navy, colupper=white]{\textbf{$\star$\,#1}}}
+% Marca top 5
+\newcommand{\topcinco}{\tcbox[on line, boxsep=0pt, left=1.5pt, right=1.5pt, top=0.5pt, bottom=0.5pt,
+  arc=1pt, boxrule=0pt, colback=navy, colupper=white, fontupper=\bfseries\tiny]{TOP 5}}

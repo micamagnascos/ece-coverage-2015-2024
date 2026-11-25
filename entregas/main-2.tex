@@ -1,0 +1,897 @@
+% ============================================================
+%  Tesis / avance RIS — Micaella Magnasco
+%  Estructura general
+% ============================================================
+ 
+\documentclass[12pt,letterpaper]{article}
+ 
+% --- Idioma y codificación ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+ 
+% --- Formato de página ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+ 
+% --- Matemáticas, tablas y figuras ---
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{subcaption}
+ 
+% --- Referencias ---
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+ 
+% --- Marcador para resultados pendientes ---
+\newcommand{\pendiente}[1]{\textcolor{red}{[RESULTADO PENDIENTE: #1]}}
+ 
+% ============================================================
+%  Título
+% ============================================================
+% Título de trabajo del paper (no usar aún en la tesis):
+% New Kids on the Block? The Effects of Local Childcare Access
+% on Maternal Employment and Fertility
+
+ 
+\begin{document}
+
+ \begin{titlepage}
+\centering
+
+{\large Pontificia Universidad Católica de Chile\\
+Escuela de Gobierno\par}
+\vspace{2.5cm}
+
+{\large RIS Investigación\\
+Convenio de acceso al Registro de Información Social\\
+Ministerio de Desarrollo Social y Familia -- Pontificia Universidad Católica de Chile\par}
+\vspace{2cm}
+
+{\LARGE\bfseries El impacto de los jardines infantiles en la fertilidad, participación laboral femenina, y desarrollo infantil en Chile\par}
+\vspace{1.5cm}
+
+{\Large Informe intermedio de avance\par}
+\vspace{2.5cm}
+
+{\large
+\textbf{Investigador responsable:} Andrés Hojman\\[0.3cm]
+\textbf{Equipo de investigación:} Jorge Rodríguez, Marigen Narea, Pedro Carneiro\par}
+
+\vfill
+{\large Santiago, 20 de noviembre de 2026\par}
+
+\end{titlepage}
+% ============================================================
+\begin{abstract}
+La compatibilidad entre trabajo y crianza es uno de los principales desafíos que enfrentan las mujeres en Chile, en un contexto de baja participación laboral femenina y de una fecundidad que en 2025 cayó a menos de un hijo por mujer. Este estudio evalúa si el acceso local a cuidado infantil público afecta el empleo, los ingresos y la fertilidad de las madres. Para ello aprovecha la expansión de jardines infantiles de JUNJI e Integra entre 2015 y 2024, que llevó el primer jardín público a distintas unidades vecinales en distintos años. El análisis combina la ubicación georreferenciada de los jardines con registros administrativos individuales vinculados, que siguen año a año a más de 800 mil madres entre 2014 y 2024 y permiten observar su empleo, sus ingresos y la matrícula de sus hijos. Mediante un diseño de diferencias en diferencias con adopción escalonada, compara 319 unidades vecinales que reciben su primer jardín con más de 4 mil que nunca lo reciben. La apertura de un jardín aumenta en 3 puntos porcentuales la matrícula de los niños de 0 a 4 años (9,5\%). El empleo formal de las madres aumenta en cerca de 1 punto porcentual (1,8\%), con un efecto que crece de forma gradual hasta 1,6 puntos entre cinco y nueve años después de la apertura. Las madres también trabajan más meses al año (0,11 meses, 2,2\%) y su ingreso laboral aumenta en 11 mil pesos mensuales (3,8\%), aunque estos resultados son menos robustos al incluir efectos fijos de mujer. Hasta ahora, no se encuentran efectos significativos sobre la fertilidad. Los resultados sugieren que acercar la oferta pública de cuidado infantil a las madres aumenta su empleo, con efectos que deben evaluarse en un horizonte largo.
+
+\vspace{0.5em}
+\noindent\textbf{Palabras clave:} educación parvularia, empleo materno, fertilidad, diferencias en diferencias, Chile.
+\end{abstract}
+\clearpage
+ 
+%\newpage
+%\tableofcontents
+%\newpage
+ 
+% ============================================================
+\section{Introducción}
+\label{sec:intro}
+ 
+% 1. Planteamiento del problema
+%    - Compatibilidad entre trabajo y crianza para las mujeres
+%    - Participación laboral femenina
+%    - Tasa de natalidad muy baja
+ 
+% 2. Link con el tema
+%    - La literatura muestra que el cuidado infantil puede abordar ese problema
+ 
+% 3. Relevancia actual
+%    - Sala cuna universal y Sistema Nacional de Cuidados
+ 
+% 4. Qué hace este trabajo
+%    - Pregunta y objetivo
+%    - Datos y diseño (breve)
+%    - Contribución
+%    - Resultados principales: \pendiente{...}
+%    - Estructura del documento
+
+
+% --- Bloque 1: Los problemas ---
+La compatibilidad entre trabajo y crianza es un gran desafío social y económico en Chile. Las mujeres asumen la mayor parte de las tareas de cuidado, lo que limita su inserción laboral y condiciona sus decisiones reproductivas. Ambas consecuencias se reflejan en cifras preocupantes. En el trimestre julio-septiembre de 2026, la tasa de desocupación femenina alcanzó 10,5\%, 1,4 puntos porcentuales más que un año antes \citep{ine2026}. A su vez, la tasa global de fecundidad cayó a 0,99 hijos por mujer en 2025, una de las más bajas del mundo y la primera vez que baja de un hijo por mujer \citep{ine2026eevv}, lo que plantea riesgos para la sostenibilidad demográfica y el crecimiento económico. 
+
+% --- Bloque 2: El mecanismo ---
+Detrás de ambos problemas está la misma tensión. En Chile, la madre es la cuidadora principal de los niños en el 95,8\,\% de los casos, mientras que el padre lo es solo en el 1,4\,\% \citep{mdsf2017}. Esta responsabilidad es una de las principales barreras en la trayectoria laboral de las mujeres \citep{goldin2014}. La llegada de un hijo reduce de manera marcada y persistente su empleo y sus ingresos \citep{kleven2019}, y muchas madres salen del mercado laboral o se concentran en trabajos de media jornada o informales que les permitan cuidar.
+ 
+La misma tensión condiciona las decisiones reproductivas. Por un lado, los roles de madre y trabajadora son difíciles de compatibilizar \citep{brewster2000}. Por otro, tener un hijo implica un costo de oportunidad, que crece a medida que las mujeres tienen más que perder en el mercado laboral \citep{willis1973, becker1973}. Cuando tener hijos significa sacrificar el empleo, la maternidad se posterga o se reduce.
+ 
+En este escenario, el acceso a cuidado infantil formal aparece como una respuesta capaz de abordar ambos problemas a la vez. Al ofrecer cuidado fuera del hogar, se esperaría que los jardines infantiles reduzcan la incompatibilidad entre trabajo y crianza, permitiendo a las madres volver antes a trabajar y reduciendo así el costo de tener hijos.
+ 
+% --- Bloque 3: Relevancia y brecha ---
+Esta discusión está hoy en el centro de la agenda pública en Chile. El proyecto de Ley de Sala Cuna Universal lleva años en debate sin resolverse \citep{moore2025}, y el recién creado Sistema Nacional de Apoyos y Cuidados aún debe definir cómo operará \citep{bcn2026}. Ambas iniciativas buscan ampliar el acceso a servicios de cuidado y reconocer el valor social y económico del trabajo de cuidados no remunerado. Además, son reformas de alto impacto fiscal y social, cuyo diseño requiere evidencia sobre cuánto cambian realmente el empleo y la fecundidad de las mujeres cuando se amplía el acceso a cuidado infantil.
+
+%arreglar las citas de aca dependiendo de la literatura que use mas abajo:
+Sin embargo, la evidencia disponible para responder esa pregunta en Chile es escasa. La literatura internacional muestra de manera bastante consistente que el acceso a cuidado infantil formal aumenta el empleo de las madres \citep{gelbach2002, BakerGruberMilligan2008}, mientras que la evidencia sobre fecundidad es menos abundante y sus efectos varían según el contexto \citep{brewster2000, rindfuss_noruega, bergsvik2021}. Además, esta evidencia proviene mayoritariamente de países desarrollados \citep{hojman2022}, con menor informalidad laboral, brechas de género más acotadas y mayor calidad de educación parvularia pública, lo que limita la extrapolación de sus resultados a América Latina y Chile \citep{halim2023}. En el caso chileno, la falta de evidencia causal y metodológicamente robusta limita la capacidad del Estado para diseñar políticas efectivas de conciliación entre trabajo y familia, justo cuando se discuten reformas de este alcance.
+
+Este estudio busca aportar esa evidencia a partir de la expansión de la educación parvularia pública en Chile. Entre 2015 y 2024, JUNJI e Integra abrieron numerosos jardines infantiles para niños de 0 a 4 años, que llegaron a distintos territorios en distintos momentos. Esta expansión permite estimar qué ocurre con las madres cuando se abre el primer jardín público cerca de su hogar. Para ello, el estudio compara la evolución del empleo formal, los ingresos y la fertilidad de las madres en las unidades vecinales (una división territorial mucho más pequeña que la comuna) que reciben su primer jardín con la de aquellas que nunca lo reciben, mediante un diseño de diferencias en diferencias escalonado. El análisis combina un registro georreferenciado de los jardines de JUNJI e Integra con datos administrativos que siguen a cada mujer en el tiempo, lo que permite observar la matrícula de sus hijos, sus nacimientos y su trayectoria en el empleo formal.
+
+Este estudio contribuye a la literatura en tres dimensiones. En primer lugar, aporta evidencia causal para América Latina, donde sigue siendo escasa, ya que la mayor parte de la evidencia sobre educación parvularia y empleo materno proviene de países desarrollados \citep{hojman2022}. En Chile, hasta donde sabemos, no existen evaluaciones recientes del efecto de la expansión de jardines públicos sobre el empleo materno ni sobre la fertilidad. En segundo lugar, junto con el empleo, el estudio analiza resultados en los que la evidencia es menos concluyente, como los ingresos y los meses trabajados de las madres \citep{halim2023}, lo que permite entender también en qué condiciones trabajan las madres. En tercer lugar, el estudio realiza aportes metodológicos y de datos. Aprovecha la riqueza de los registros administrativos de Chile, que vinculan a nivel individual información sobre matrícula, nacimientos, empleo formal e ingresos, un tipo de datos que rara vez está disponible en países en desarrollo, donde la evidencia se basa en su mayoría en encuestas o en muestras acotadas. Hasta donde sabemos, es el primer estudio que combina estos registros con aperturas de jardines georreferenciadas a nivel territorial mucho más fino. Además, utiliza estimadores de diferencias en diferencias robustos a la adopción escalonada, que evitan los sesgos de los modelos de efectos fijos de dos vías usados en buena parte de la literatura previa \citep{goodmanbacon2021, baker2026}.
+
+
+ 
+% --- Bloque 4: Objetivo del trabajo (pendiente) ---
+% - Pregunta, diseño, contribución
+% - Resultados: \pendiente{principales hallazgos}
+% - Estructura del documento
+ 
+% ============================================================
+\section{Revisión de literatura}
+\label{sec:literatura}
+ 
+% - Efectos del cuidado infantil en el mercado laboral femenino
+% - Efectos en natalidad
+% - Beneficios en los niños
+% - Brecha en la literatura
+% - Ventajas metodológicas de este trabajo
+
+%*REVISAR LAS CITAS DE ESTA PARTE 
+
+La provisión pública de educación parvularia puede influir en las decisiones de las familias por distintos canales. El más directo es su efecto sobre el empleo de las madres. El acceso a servicios de cuidado infantil asequibles y de calidad reduce los costos directos e indirectos de la crianza, incluido el costo de oportunidad del tiempo que los padres, y en particular las madres, dedican al cuidado de sus hijos. Al liberar ese tiempo, el cuidado infantil facilita que las madres se incorporen al mercado laboral o permanezcan en él \citep{delboca2002effect}. Por esta vía, la literatura plantea que la creación o expansión de centros de educación parvularia aumenta la participación laboral femenina en los territorios donde se instalan.
+
+En el caso de la fertilidad, la hipótesis plantea que, a medida que el cuidado infantil se vuelve más disponible, asequible y socialmente aceptado, se debilita el efecto de la mayor educación y las mejores oportunidades laborales de las mujeres en reducir la fecundidad \citep{rindfuss_noruega}. Esto ocurriría por dos canales. La provisión de educación parvularia permite combinar los roles de madre y trabajadora, que compiten por el tiempo de la madre \citep{brewster2000}, y además reduce el costo de oportunidad de tener hijos, al permitir que las madres vuelvan antes a trabajar \citep{becker1973}. Sin embargo, si el acceso a jardines mejora las oportunidades laborales y los ingresos de las madres, también puede encarecer tener un hijo adicional, porque aumenta el costo de oportunidad de su tiempo \citep{willis1973}. Por eso, el efecto neto sobre la fertilidad es teóricamente ambiguo y depende de la respuesta laboral de las madres, lo que justifica estudiar ambos resultados en conjunto.
+
+La mayor parte de la literatura encuentra efectos positivos de la provisión de educación parvularia sobre la participación laboral de las madres, aunque los resultados no son uniformes. En países desarrollados, distintas reformas que ampliaron el acceso a cuidado infantil público aumentaron el empleo materno, como la introducción de un programa universal en Quebec \citep{BakerGruberMilligan2008} y la ampliación del acceso a jardines públicos en Alemania \citep{bauernschuster2015}. La evidencia reciente muestra, además, que estos efectos se extienden a los ingresos. En Alemania Occidental, la expansión de la cobertura para niños menores de tres años redujo la penalización en ingresos que enfrentan las madres tras el nacimiento de un hijo \citep{duletzki2026}.
+
+ Sin embargo, este efecto no es universal. En Noruega, la expansión del cuidado infantil subsidiado tuvo un efecto casi nulo sobre el empleo de las madres, porque los nuevos cupos reemplazaron principalmente arreglos de cuidado informal en lugar de liberar tiempo para que las madres trabajaran \citep{havnes2011money}. En Francia, el acceso a la escuela pública desde los dos años aumentó el empleo de las madres solas, pero no tuvo efecto en las familias biparentales \citep{goux2010}. Estos resultados sugieren que el impacto de la oferta pública depende del contexto, y que los efectos son mayores donde la penalización laboral por tener hijos es alta y las alternativas de cuidado informal son escasas \citep{bauernschuster2016}.
+
+ La evidencia para América Latina, aunque más escasa, también apunta mayoritariamente a efectos positivos. En Argentina y Nicaragua, la expansión de la infraestructura preescolar pública y el acceso a cuidado infantil público aumentaron el empleo de las madres \citep{berlinski2007, hojman2022}. En Brasil, en cambio, el acceso a jardines públicos no afectó el empleo de las madres, que en su mayoría ya trabajaban, sino el de otros familiares que antes se encargaban del cuidado \citep{attanasio2024}. En Chile, la evidencia más cercana corresponde al Programa 4 a 7, que ofrece cuidado después del horario escolar a niños de mayor edad, y que aumentó el empleo de las madres \citep{martinez2017}.
+
+ % no se si poner lo del programa 4 a 7, lo deje porque es como lo mas cercano que hay en chile a lo que hacemos
+
+La evidencia sobre los efectos de la educación parvularia en la fertilidad es menos abundante que en el caso del mercado laboral, pero la mayoría apunta a efectos positivos. Algunos de los estudios relacionaron la disponibilidad de cuidado infantil con las decisiones de fecundidad usando variación entre regiones o países. En Italia, \citet{delboca2002effect} muestra que las rigideces del mercado laboral y la escasa oferta de cuidado infantil contribuyen a explicar tanto la baja participación laboral femenina como la baja fecundidad, y que una mayor disponibilidad de cuidado aumenta la probabilidad de trabajar y de tener hijos.  \citet{kalwij2010impact}, por su parte, compara el gasto en políticas familiares entre países de Europa Occidental y encuentra que los subsidios al cuidado infantil no afectan la decisión de tener el primer hijo, pero sí aumentan el número de hijos de las mujeres que ya son madres. Más recientemente, la revisión sistemática de \citet{bergsvik2021}, que incluye solo estudios con diseños experimentales o cuasiexperimentales, concluye que la expansión del cuidado infantil aumenta el número total de hijos que tienen las mujeres.
+
+Los estudios que aprovechan la expansión de la oferta de jardines a nivel local respaldan esta conclusión. Usando variación en la cobertura de cuidado infantil entre territorios y a lo largo del tiempo, junto con datos administrativos o longitudinales, estos trabajos encuentran que una mayor disponibilidad de cupos aumenta los nacimientos en Alemania \citep{bauernschuster2016}, la fecundidad acumulada de las mujeres en Noruega \citep{rindfuss_noruega} y la probabilidad de tener hijos en parejas donde ambos trabajan en Bélgica \citep{wood2019}.
+
+Sin embargo, la magnitud de estos efectos depende del contexto. En Italia, \citet{celli2026} encuentran que la expansión de la oferta aumenta los nacimientos principalmente en municipios que partían con baja cobertura, y advierten que, en contextos de muy baja fecundidad, estas políticas pueden frenar la caída de los nacimientos, pero no compensarla del todo. De forma similar, en Japón los efectos se concentran en municipios con exceso de demanda por cupos y alta participación laboral femenina \citep{fukai2017}. En conjunto, la evidencia cuasiexperimental sugiere que expandir la oferta de jardines infantiles tiene efectos positivos sobre la fertilidad, aunque de magnitud variable según el contexto, y proviene casi exclusivamente de países desarrollados.
+
+A pesar de esta literatura, la evidencia para países en desarrollo sigue siendo escasa. Aunque cerca del 80\% de las familias sin acceso a cuidado infantil vive en estos países, solo el 18\% de los estudios más influyentes en economía sobre impactos de la educación inicial se basa en ellos \citep{hojman2022}. Esta brecha es relevante porque la respuesta de las madres a la provisión de jardines depende del contexto en que se implementa, y este difiere en los países de ingresos bajos y medios, como los de América Latina. En estos países, los niveles iniciales de participación laboral femenina varían mucho más que en los países desarrollados, lo que hace difícil anticipar la magnitud de los efectos a partir de la evidencia internacional. Además, las normas de género moldean la disposición de las madres a delegar el cuidado de sus hijos. El cuidado informal por parte de otros miembros del hogar, como abuelas o hermanos mayores, tiende a ser más frecuente, y en los primeros años de vida el cuidado institucional puede encontrar mayor resistencia. Por último, a diferencia de lo que ocurre en países de altos ingresos, las madres más pobres no siempre aumentan su empleo cuando acceden a cuidado infantil, porque enfrentan una oferta escasa de empleos en sus comunidades \citep{halim2023}. Estas diferencias hacen necesario contar con evidencia propia para la región.
+
+%VOLVER A REPETIR MI APORTE ACA? NO ENTIENDO
+ 
+% ============================================================
+\section{Contexto institucional}
+\label{sec:contexto}
+ 
+% - Proveedores principales de educación parvularia pública
+% - Cobertura y trayectoria 2015--2024
+% - Expansión de la cobertura en esos años
+% - Población objetivo de la sala cuna y el jardín público
+% - Tipos de jardines incluidos en el estudio
+
+En Chile, la educación parvularia atiende a niños de 0 a 5 años y se organiza con una gobernanza centralizada y provisión mixta. Desde la creación de la Subsecretaría de Educación Parvularia en 2015 \citep{ley20835}, que coincide con el inicio del período de estudio, esta diseña y coordina las políticas del nivel, separada de la provisión, que está a cargo de distintos prestadores públicos y privados. Los principales prestadores públicos son la Junta Nacional de Jardines Infantiles (JUNJI) y la Fundación Integra, que operan salas cuna y jardines infantiles en todo el país, orientados a niños de hogares vulnerables. A ellos se suman las escuelas municipales y de los Servicios Locales de Educación Pública (SLEP), financiadas mediante subvención escolar, y los establecimientos particulares subvencionados y particulares pagados, que concentran la oferta de los niveles de transición \citep{sdep2024}.
+
+La educación parvularia se organiza en tres niveles según la edad del niño, que son sala cuna (0 y 1 año), nivel medio (2 y 3 años) y transición (4 y 5 años), este último compuesto por prekínder y kínder. Los niveles se diferencian también por quién los provee. JUNJI e Integra ofrecen los tres niveles, pero su oferta se concentra en los niños menores de 4 años. En 2024 atendían el 99\% de la matrícula de sala cuna y el 72\% de la del nivel medio, mientras que la mayor parte del resto del nivel medio correspondía a escuelas de lenguaje particulares subvencionadas. La transición, en cambio, se imparte casi por completo en escuelas, que concentran el 97\% de su matrícula \citep[Tabla 6]{sdep2024}. Por ello, este estudio se centra en los jardines de JUNJI e Integra, que constituyen la principal oferta pública para los niños menores de 4 años y que también atienden, en menor medida, el nivel de transición.
+
+El acceso a los jardines de JUNJI e Integra está abierto a todas las familias, pero se prioriza a las de menores recursos. La oferta pública garantiza el acceso gratuito a sala cuna y jardín infantil a los niños de hogares del 60\% más vulnerable según el Registro Social de Hogares (antes de 2016, Ficha de Protección Social) \citep{ley20379}. Esta regla define la población objetivo de la oferta pública, por lo que el análisis se restringe a las familias de ese mismo grupo.
+
+En 2024, la cobertura de educación parvularia en Chile alcanzaba el 57\% de los niños de 0 a 4 años \citep{sdep2024}. La participación aumenta fuertemente con la edad, desde niveles bajos en los primeros años de vida hasta ser casi universal a los 5 años \citep[Tabla 16]{sdep2024}. En comparación internacional, Chile supera el promedio de la OCDE a los 5 años, pero queda por debajo en las edades más tempranas. A los 2 años participa el 44\% de los niños, frente al 63\% del promedio OCDE \citep{oecd2026eag}.
+
+El período que analiza este estudio estuvo marcado por un esfuerzo explícito por ampliar la oferta pública para los niños más pequeños. En 2014, el gobierno de Michelle Bachelet impulsó “Más Salas Cuna y Jardines Infantiles para Chile”, un plan de expansión y aumento de cobertura en educación parvularia centrado en la construcción de nuevos establecimientos \citep{emol2014}. Entre 2015 y 2024 se abrieron cerca de 800 centros de JUNJI e Integra, la mayoría antes de 2020, cuando la pandemia redujo el ritmo de aperturas. En el mismo período, la cobertura de los niños de 1 a 4 años aumentó entre 7 y 15 puntos porcentuales según la edad.\footnote{Cálculos propios a partir de los informes de caracterización de la educación parvularia de 2018 a 2024.} 
+
+La ubicación de los nuevos establecimientos no siguió una regla explícita. JUNJI formalizó su metodología de focalización territorial recién en septiembre de 2025; antes, sus decisiones se apoyaban en herramientas sin un marco común \citep{junji2025transp}. Integra tampoco contaba con un procedimiento oficial durante el período \citep{integra2026transp}. Según declaran ambas instituciones, JUNJI prioriza los sectores más vulnerables según el Registro Social de Hogares, mientras que Integra considera la oferta y la demanda en el territorio. Por lo tanto, la ubicación de los nuevos jardines no es aleatoria, un aspecto que se discute en la estrategia empírica.
+ 
+% ============================================================
+\section{Datos}
+\label{sec:datos}
+Para estimar el efecto de la apertura de jardines infantiles sobre las madres, construimos un panel de mujeres que sigue a cada una año a año. Para cada mujer y año, el panel reúne su situación laboral, sus hijos, dónde vive y si tiene acceso a un jardín infantil público en su barrio. Para construirlo combinamos la ubicación y fecha de apertura de los jardines con registros administrativos individuales de las mujeres y sus hijos. Esta sección describe cada fuente, cómo se unen y las muestras resultantes.
+
+
+\subsection{Registro Social de Hogares y datos administrativos vinculados}
+% - Qué es el RIS y cómo se accede
+% - RSH, Registro Civil, matrícula parvularia, rentas y cotizaciones
+
+La fuente principal del panel es el Registro Social de Hogares (RSH), un sistema de información que caracteriza socioeconómicamente a la población y beneficiarios de subsidios y programas sociales. Combina información reportada por los propios hogares con registros administrativos del Estado, e incluye a cerca del 85\% de la población del país  \citep{mdsf_rsh}. Desde 2016 reemplaza a la Ficha de Protección Social (FPS), que cumplía la misma función y se usa para 2014 y 2015 \citep{mds_ids2016}. Como se trata de información privada, el acceso fue posible gracias a un convenio con el Ministerio de Desarrollo Social y Familia, algo poco común en este tipo de estudios. El RSH permite seguir a las mujeres en el tiempo y saber dónde viven cada año, para así vincularlas con la disponibilidad de jardines en ese mismo año.
+
+Mediante el RUT innominado, a cada mujer del RSH se le vincula información de otros registros administrativos del Estado para todos los años del panel. Las rentas declaradas al Servicio de Impuestos Internos y las cotizaciones al seguro de cesantía y al sistema de pensiones permiten saber si tiene empleo formal, ya sea dependiente o independiente, cuánto gana y cuántos meses trabaja en el año, con montos expresados en pesos mensuales de 2024. Los registros de nacimientos del Registro Civil vinculan a cada mujer con sus hijos y sus fechas de nacimiento, lo que permite identificar a las madres de niños pequeños y medir la fecundidad. Los registros de matrícula parvularia indican si cada hijo asiste a un establecimiento de educación parvularia, lo que permite verificar si la apertura de un jardín aumenta la asistencia.
+
+
+\subsection{Unidades vecinales}
+
+El RSH registra la unidad vecinal (UV) en que vive cada persona, que es una subdivisión territorial de la comuna que el Ministerio de Desarrollo Social y Familia utiliza para sectorizar el territorio \citep{mdsf_shapeuv}. Esto permite trabajar con un nivel de desagregación espacial superior al comúnmente utilizado en la literatura, que suele medir el acceso a cuidado infantil a nivel de municipio o región. Así, es posible capturar variaciones locales en el acceso a jardines infantiles y vincularlas directamente con las decisiones laborales y reproductivas de las madres. En 2024 hay 6.887 UV repartidas en 345 comunas, con una mediana de 15 UV en cada una. Son unidades pequeñas, con una superficie mediana de 2 km², y el 42\% mide menos de 1 km², aunque en zonas rurales pueden superar los 100 km². En promedio tienen cerca de 3.600 habitantes, frente a unos 116 mil en las comunas de la muestra.
+
+Para usar este registro en un panel se necesitan dos condiciones. La primera es que cada UV corresponda al mismo territorio en todos los años, y la segunda, que cada mujer quede asignada a ella de manera consistente en el tiempo. Lo primero requiere unificar la geografía, dado que los límites cambian en el tiempo y se crean nuevas unidades, por lo que construimos una tabla de correspondencia (crosswalk) que traduce cada código a su equivalente en los límites de 2024. Así, jardines y mujeres comparten una misma geografía en todo el período.
+
+Lo segundo requiere ubicar a cada mujer en su unidad equivalente de 2024 en todos los años. El RSH registra, para cada persona, el identificador de su UV en ese año. Desde 2022, el Ministerio estandarizó este registro y los identificadores coinciden con los de la cartografía oficial, por lo que cada uno se asigna directamente a una unidad de 2024. Antes de 2022, los identificadores del RSH no coinciden con la cartografía y no existe una tabla oficial de equivalencias. Para esos años, la correspondencia se construye hacia atrás desde 2022, asignando cada identificador de un año a la UV de 2024 en la que vive, al año siguiente, la mayor parte de las personas registradas con él. En 2014 y 2015 no hay un registro confiable de la ubicación, por lo que se usa la de 2016 de cada mujer. Así, cada mujer queda ubicada cada año en una unidad de 2024, y si se muda, cambia de unidad. El detalle se presenta en el Anexo~\ref{anexo:uv}.
+
+\subsection{Jardines infantiles públicos y unidades vecinales}
+\label{subsec:jardines}
+% - Bases JUNJI e Integra, georreferenciación
+% - Definición del año de apertura
+
+Para medir la oferta de jardines, que determina el tratamiento, usamos registros de JUNJI y de la Fundación Integra, los dos principales proveedores públicos de educación parvularia para niños de 0 a 4 años. Ambas bases, obtenidas mediante solicitudes de transparencia, cubren todos los jardines del país e identifican cada uno con sus coordenadas geográficas y su año de inicio de funcionamiento. Así, cada jardín queda como un punto en el mapa de Chile con una fecha de apertura.
+
+Para efectos de este estudio, se consideran todos los jardines de JUNJI e Integra, con excepción de dos tipos de modalidades. Primero, los programas que requieren la participación activa de la madre, como los Jardines Familiares. Segundo, las modalidades que no constituyen una oferta de cuidado para las familias del barrio, como los Jardines sobre Ruedas, que no tienen ubicación fija, o los jardines en hospitales y centros penitenciarios.\footnote{ En JUNJI se incluyen los jardines de administración directa y VTF, CECI, Jardín Laboral, Jardín Étnico, PMI, Jardín Comunitario y Jardín Estacional y de Verano, y se excluyen el Programa Educativo para la Familia (CASH y Jardín Comunicacional) y el Jardín Familiar. En Integra se incluyen Jardín Infantil, Convenio y Jardín sobre Islas, y se excluyen Jardín sobre Ruedas, Hospital, Centro Penitenciario, Casa de Acogida, Hogar, Jardín Primera Acogida y Juego y Aprendo con mi Familia.}
+
+Mediante un cruce espacial de punto en polígono, cada jardín se asigna a la UV en que se ubica en el año de su apertura, lo que permite construir un panel georreferenciado con el número de jardines públicos de cada UV entre 2014 y 2024. 
+
+
+\section{Diseño del estudio}
+\label{sec:diseno}
+
+\subsection{Definición de tratamiento}
+
+A partir del panel de jardines por UV y año, se define el tratamiento según el momento en que cada UV recibe su primer jardín público. Una UV es tratada en el año g si en ese año abre su primer jardín de JUNJI o Integra, es decir, si pasa de no tener ningún jardín a tener uno o más. Solo pueden ser tratadas las UV que no tenían jardines en 2014, el año base, y una vez tratada se considera tratada en todos los años siguientes. Se usa el primer jardín porque representa el cambio más nítido en el acceso, cuando el barrio pasa de no tener oferta pública de educación parvularia a tenerla. El efecto que se mide es el del acceso a un jardín en el barrio, no el de su uso por cada familia, distinción que se desarrolla en la estrategia empírica.
+
+Esta definición divide a las UV del país en tres grupos, cuyo tamaño se muestra en la Tabla~\ref{tab:grupos_uv}. Las tratadas no tenían jardín en 2014 y abren su primero entre 2015 y 2024. Las nunca tratadas tampoco tenían jardín en 2014 y siguen sin tenerlo en 2024, y forman el grupo de control. Las excluidas ya tenían al menos un jardín en 2014, por lo que en ellas no puede ocurrir el paso de no tener jardín a tenerlo, y usarlas como control significaría comparar a las tratadas con barrios que ya tienen acceso. La muestra del diseño queda formada por las UV sin jardín en 2014, es decir, tratadas y nunca tratadas. La Figura~\ref{fig:mapa_tratamiento} muestra los tres grupos en el Gran Santiago.
+
+\begin{table}[htbp]
+\centering
+\caption{Unidades vecinales según grupo de tratamiento}
+\label{tab:grupos_uv}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Grupo & Definición & N.\textordmasculine\ de UV & \% \\
+\midrule
+Tratadas       & Sin jardín en 2014; abren su primer jardín entre 2015 y 2024 & 319     & 4,6  \\
+Nunca tratadas & Sin jardín en 2014; siguen sin jardín hasta 2024             & 4.174   & 60,6 \\
+Excluidas      & Al menos un jardín en 2014                                   & 2.394   & 34,8 \\
+\midrule
+Total          &                                                              & 6.887   & 100  \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{0.95\linewidth}
+\footnotesize \textit{Nota:} UV según la cartografía SUBDERE 2024. La muestra de estimación incluye las 4.493 UV sin jardines públicos (JUNJI o Integra) en 2014: tratadas y nunca tratadas.
+\end{minipage}
+\end{table}
+
+La Figura~\ref{fig:cohortes} muestra el número de UV tratadas según el año en que abren su primer jardín, que define su cohorte. Las aperturas se concentran al inicio del período. Las cohortes 2015 a 2017 reúnen el 59\% de las UV tratadas, y la de 2017 es la más grande, con 75 UV. Desde 2020 se tratan solo 45 UV, en cohortes de entre 4 y 15. Esta distribución implica que los efectos en los años más lejanos tras la apertura descansan en las cohortes más tempranas, mientras que la cohorte 2015 cuenta con un solo año previo.
+
+\begin{figure}[htbp]
+\centering
+\caption{Unidades vecinales tratadas por cohorte}
+\label{fig:cohortes}
+\includegraphics[width=0.75\textwidth]{fig_cohortes.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Número de UV que abren su primer jardín de JUNJI o Integra en cada año, entre las UV sin jardín en 2014. Total de 319 UV tratadas.
+\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Unidades vecinales del Gran Santiago según grupo de tratamiento}
+\label{fig:mapa_tratamiento}
+\includegraphics[width=0.85\textwidth]{mapa_tratamiento_santiago.pdf}
+\vspace{2pt}
+\begin{minipage}{0.85\textwidth}
+\footnotesize \textit{Nota:} Las UV en gris ya tenían al menos un jardín en 2014 y se excluyen del análisis; los puntos rojos en ellas son aperturas adicionales, que no definen tratamiento. Puntos: jardines JUNJI e Integra. Fuente: elaboración propia con cartografía SUBDERE 2024 y registros de JUNJI e Integra.
+\end{minipage}
+\end{figure}
+
+
+\subsection{Definición de muestras}
+\label{sec:muestras}
+
+Todas las muestras se construyen a partir de las mujeres registradas en la FPS o en el RSH que viven en UV tratadas o nunca tratadas, es decir, en UV que no tenían jardines públicos en 2014.\footnote{El panel base incluye a mujeres de 18 a 70 años. Las observaciones de 2014 y 2015 se incluyen solo si la mujer también aparece en 2016, ya que en esos años se usa su UV de 2016.} Dentro de este universo, el estudio se centra en las mujeres del 60\% más vulnerable (v60), la población prioritaria de los jardines públicos. Cada mujer se clasifica una sola vez, en su primer año con datos, según el puntaje de la FPS en 2014 y 2015 o según el tramo de calificación socioeconómica del RSH desde 2016. Como la clasificación queda fija, ninguna mujer entra o sale de la muestra porque su tramo cambie.
+
+A partir de esta población se construyen dos muestras de mujeres. Para el empleo y los ingresos, la muestra relevante son las madres de niños pequeños, que son quienes podrían usar un jardín. Para la fecundidad, son las mujeres en edad fértil, tengan o no hijos, ya que restringirla a las madres implicaría seleccionar según el mismo resultado que se quiere medir.
+
+%%poner la amenaza de que hayan efectos en fertilidad?
+
+
+La muestra de madres, usada para estimar los efectos sobre decisiones laborales, incluye a las mujeres v60 que tienen al menos un hijo menor de 5 años en algún año entre 2014 y 2024. Cada una se observa desde su primer año en los registros, aunque su primer hijo nazca después, y se sigue aunque su hijo cumpla 5 años. Por ejemplo, una mujer que aparece en el RSH desde 2014 y cuyo primer hijo nace en 2017 forma parte de la muestra desde 2014, lo que permite observar su empleo antes de ser madre. Cada año se incluye solo si la madre tiene entre 18 y 70 años y está registrada en una UV. Así se sigue a las mismas mujeres el mayor tiempo posible, para que los efectos no reflejen cambios en quiénes componen la muestra. 
+
+La muestra de mujeres en edad fértil, usada para estimar los efectos sobre los nacimientos, incluye a las mujeres v60 que tenían entre 18 y 35 años en 2014, tengan o no hijos. La edad se fija en 2014, incluso para quienes aparecen después en los registros, y nadie sale de la muestra al envejecer. Por ejemplo, una mujer de 20 años en 2014 se observa hasta los 30, mientras que una de 36 en 2014 no forma parte de la muestra. Según cálculos propios, este rango de edad concentra cerca del 80\% de los nacimientos de la población del estudio, y fijar la edad evita que la composición de la muestra cambie con el tiempo. 
+
+La Tabla~\ref{tab:muestras} resume el tamaño de cada muestra según grupo de tratamiento. La muestra de madres incluye 816.836 mujeres distintas y la de mujeres en edad fértil, 1.022.069. Ambas crecen en el tiempo porque cada mujer entra el primer año en que aparece en el RSH y no sale después.
+
+
+%mandar esta tabla a anexos???
+
+\begin{table}[!ht]
+\centering
+\caption{Tamaño de las muestras según grupo de tratamiento}
+\label{tab:muestras}
+\begin{tabular}{@{}l rrrr@{}}
+\toprule
+ & Personas distintas & Balanceadas & 2014 & 2024 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Madres (mercado laboral)}} \\
+\quad Tratadas & 117.845 & 33.894 & 59.154 & 85.941 \\
+\quad Control & 698.991 & 213.067 & 365.426 & 508.052 \\
+\quad Total & 816.836 & 246.961 & 424.580 & 593.993 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Mujeres de 18 a 35 años en 2014 (fecundidad)}} \\
+\quad Tratadas & 145.088 & 40.653 & 77.292 & 104.183 \\
+\quad Control & 876.981 & 261.181 & 484.979 & 631.742 \\
+\quad Total & 1.022.069 & 301.834 & 562.271 & 735.925 \\
+\bottomrule
+\end{tabular}
+
+\par\vspace{6pt}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textit{Nota:} Tratadas: mujeres en UV que abren su primer jardín de JUNJI o Integra entre 2015 y 2024. Control: mujeres en UV que no tienen jardín entre 2014 y 2024. Balanceadas: mujeres observadas los 11 años en UV de la muestra. En las columnas de personas distintas y balanceadas, cada mujer se clasifica según la UV donde vive en su primer año en la muestra; en las columnas 2014 y 2024, según la UV donde vive ese año.
+\end{minipage}
+\end{table}
+
+
+Por último, para verificar que la apertura de un jardín aumenta efectivamente la asistencia, se construye además una muestra de hijos. Esta incluye a los niños de 0 a 4 años con madre v60, en los años en que tienen esas edades y su madre está en los datos, asignados a la UV de su madre. 
+
+
+\subsection{Descripción y balance }
+
+En 2014, antes de cualquier apertura, la madre promedio de la muestra tiene 28 años y 0,7 hijos menores de 5 años, y casi todas las que tienen hijos pequeños tienen uno solo. El 55\% tiene empleo formal, es decir, algún ingreso laboral registrado en el año. Su ingreso laboral formal promedio es de 255 mil pesos mensuales de 2024, contando con cero a quienes no trabajan.
+
+
+La Tabla~\ref{tab:balance} compara las UV tratadas y de control en 2014, antes de cualquier apertura. Para cada variable se reporta la diferencia normalizada. Se considera que hay desbalance cuando su valor absoluto es mayor o igual a 0,25 \citep{imbens2009}.
+
+
+Las madres de ambos grupos son muy parecidas, y ninguna característica individual supera el umbral. Las diferencias son algo mayores sin ponderar porque las UV de control menos pobladas tienen pocas madres y promedios más variables, pero al ponderar por población las de las variables laborales quedan bajo 0,04.
+
+La diferencia entre grupos está en el tamaño de las UV. Las tratadas tienen cerca del doble de población en el RSH y del número de madres de la muestra, con diferencias normalizadas cercanas a 0,5. Además, en la muestra de niños, la tasa de matrícula de 0 a 4 años en 2014 era 1,4 puntos porcentuales menor en las UV tratadas (29,8\% frente a 31,2\%). Las UV tratadas, por lo tanto, eran más pobladas y tenían menos matrícula antes de la apertura. Este patrón es consistente con que la ubicación de los jardines haya respondido a la demanda, aunque los datos no permiten confirmarlo. Son diferencias de nivel, y los efectos fijos de UV las absorben. El supuesto de identificación no exige que los grupos sean iguales en nivel, sino que sus tendencias habrían sido paralelas sin la apertura. La evidencia sobre este supuesto son los coeficientes previos a la apertura del estudio de eventos, que se presentan en la sección de resultados.
+
+
+\begin{table}[!ht]
+\centering
+\caption{Balance en 2014: UV tratadas y nunca tratadas}
+\label{tab:balance}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Sin ponderar} & \multicolumn{3}{c}{Ponderado} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+ & Control & Tratada & Dif. & Control & Tratada & Dif. \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel A. Promedios por UV}} \\
+Empleo formal & 0,512 & 0,534 & 0,149 & 0,555 & 0,559 & 0,039 \\
+Ingreso mensual con ceros & 221,5 & 237,0 & 0,124 & 263,0 & 266,5 & 0,034 \\
+Meses trabajados al año & 4,17 & 4,38 & 0,142 & 4,67 & 4,69 & 0,018 \\
+Edad & 27,84 & 27,94 & 0,063 & 27,93 & 28,07 & 0,150 \\
+Hijos menores de 5 & 0,66 & 0,68 & 0,143 & 0,68 & 0,69 & 0,157 \\
+Madres por UV & 96 & 198 & \textbf{0,456} & 287 & 548 & \textbf{0,522} \\
+Población RSH de la UV & 1.075 & 2.088 & \textbf{0,461} & 3.202 & 5.610 & \textbf{0,479} \\
+Densidad niños 0--5 & 0,059 & 0,063 & 0,167 & 0,061 & 0,063 & 0,128 \\
+\addlinespace
+N.\textordmasculine\ de UV & 3.811 & 299 & & 3.811 & 299 & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B. Nivel de educación (proporción de madres)}} \\
+Básica o menos & 0,206 & 0,199 & $-$0,016 & & & \\
+Media & 0,625 & 0,628 & 0,006 & & & \\
+Superior & 0,167 & 0,170 & 0,008 & & & \\
+\addlinespace
+N.\textordmasculine\ de madres & 365.393 & 59.149 & & & & \\
+\bottomrule
+\end{tabular}
+\par\vspace{6pt}
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Notas:} Madres de la muestra en 2014. Se incluyen las UV tratadas y nunca tratadas con al menos una madre de la muestra ese año. Tratada = UV que abre su primer jardín entre 2015 y 2024; Control = UV que nunca abre uno. Panel A: promedios por UV; las columnas ponderadas usan la población RSH de la UV. Ingresos en miles de pesos de 2024 por mes. Panel B: proporción de madres por nivel de educación cursada, completa o incompleta (se omite educación especial, 0,3\%). Dif. = diferencia normalizada; en negrita, $|$dif.$|\geq 0{,}25$.
+\end{minipage}
+\end{table}
+
+
+
+ 
+% ============================================================
+\section{Estrategia empírica}
+\label{sec:estrategia}
+ 
+% - Diferencias en diferencias con adopción escalonada
+% - Problema de TWFE
+% - Estimador de Sun y Abraham y por qué se elige
+% - Ecuación principal
+% - EF de UV vs. EF de mujer
+% - Supuesto de tendencias paralelas y amenazas a la identificación
+
+En esta sección se presenta la estrategia empírica para estimar el efecto causal de la apertura de jardines infantiles públicos sobre las madres. La expansión de JUNJI e Integra descrita en la Sección \ref{sec:contexto} hizo que el primer jardín llegara a distintas unidades vecinales en distintos años, y es esa variación en el momento de la apertura la que se aprovecha para la identificación. Se utiliza un diseño de diferencias en diferencias con adopción escalonada (staggered DiD), estimado como un estudio de eventos. La unidad de análisis es la UV en cada año entre 2014 y 2024, y entre las UV sin jardín en 2014 se comparan las que abren su primer jardín en el período con las que nunca lo reciben. Para evitar los sesgos del estimador de efectos fijos de dos vías (TWFE) cuando la adopción es escalonada, se usa el estimador de \citet{sunabraham2021}. El efecto estimado es una intención de tratar (ITT), al medir el cambio para todas las madres que viven en la UV donde abre un jardín, lo usen o no. 
+
+Siguiendo a \citet{sunabraham2021}, estimamos el siguiente modelo de estudio de eventos:
+
+\begin{equation}
+Y_{ut} = \alpha_u + \lambda_t + \sum_{g} \sum_{k \neq -1} \delta_{g,k} \cdot \mathbf{1}[G_u = g] \cdot \mathbf{1}[t - G_u = k] + \gamma X_{ut} + \varepsilon_{ut},
+\label{eq:eventos}
+\end{equation}
+
+donde $Y_{ut}$ es el resultado promedio de las madres que viven en la UV $u$ en el año $t$ (por ejemplo, la proporción con empleo formal) y $G_u$ es el año en que esa UV recibe su primer jardín. Las interacciones generan un coeficiente $\delta_{g,k}$ para cada cohorte de apertura $g$ y cada año relativo $k$, mientras que las nunca tratadas no tienen interacciones y forman el grupo de comparación. Se omite $k = -1$, de modo que los efectos se miden respecto del año anterior a la apertura. Se reportan los coeficientes de $k = -4$ a $k = 9$, y los años anteriores a $k = -4$ se agrupan en un término que no se reporta. Los efectos fijos $\alpha_u$ y $\lambda_t$ absorben, respectivamente, las características permanentes de cada barrio, como su tamaño o nivel socioeconómico, y los shocks comunes a todos los barrios, como la pandemia. En el mercado laboral, $X_{ut}$ es la edad promedio de las madres. Las regresiones se ponderan por el número de madres de cada celda, de modo que los efectos corresponden a la madre promedio y no a la UV promedio, y los errores estándar se agrupan por UV, el nivel en que se asigna el tratamiento. Fecundidad y matrícula usan la misma especificación, con las mujeres y los niños de cada UV.
+
+Usamos este estimador en lugar de un TWFE convencional porque, con adopción escalonada, este último compara implícitamente a las UV que abren su jardín más tarde con UV que ya lo tienen. Si el efecto crece con el tiempo, por ejemplo porque las madres tardan en reinsertarse en el mercado laboral, esas comparaciones restan parte del efecto \citep{goodmanbacon2021, sunabraham2021}. Excluir las UV que ya tenían jardín en 2014 elimina la versión más extrema de este problema, ya que habrían servido de control ya tratado para todas las cohortes. El estimador utilizado elimina las comparaciones restantes, porque contrasta cada cohorte solo con las UV nunca tratadas.
+
+La identificación descansa en dos supuestos. El primero, el de no anticipación, es plausible en el mercado laboral. El tiempo de la madre se libera solo cuando su hijo empieza a asistir, lo que requiere que el jardín esté funcionando y que obtenga un cupo. La primera etapa permite verificarlo, ya que si la matrícula no aumenta antes de la apertura, es difícil que el empleo se adelante. En fecundidad el supuesto es más exigente, porque una mujer podría decidir tener un hijo sabiendo que pronto abrirá un jardín.
+
+El segundo, y principal, es el de tendencias paralelas. Este supone que, en ausencia de jardín, el resultado promedio de las madres en las UV de cada cohorte habría evolucionado igual que en las UV nunca tratadas. Bajo ambos supuestos, cada $\delta_{g,k}$ identifica el efecto de la apertura en la cohorte $g$, $k$ años después de ella, y el coeficiente que reportamos para cada $k$ es el promedio de los $\delta_{g,k}$ de las cohortes que alcanzan ese año relativo.
+
+La principal amenaza a este supuesto es que la ubicación de los jardines no es aleatoria. Como se describe en la Sección~\ref{sec:contexto}, JUNJI e Integra declaran priorizar sectores vulnerables o con mayor demanda. Las diferencias permanentes entre barrios, como su tamaño o su vulnerabilidad, quedan absorbidas por los efectos fijos de UV. El supuesto se vería afectado si los jardines se abrieran donde las condiciones ya venían cambiando, por ejemplo, en barrios que están recibiendo familias jóvenes. Los coeficientes con $k < 0$ permiten evaluarlo, aunque no rechazar que sean cero no prueba que las tendencias sean paralelas, porque estas pruebas suelen tener poco poder \citep{roth2022}.
+
+Por último, el coeficiente mide el efecto de la apertura sobre el barrio. Como cada madre se asigna a la UV donde vive cada año, el promedio de la UV puede cambiar porque las mismas madres cambian su comportamiento o porque cambia quiénes viven ahí. La Sección~\ref{sec:robustez} evalúa estas amenazas a la identificación y a la interpretación.
+
+
+% ============================================================
+\section{Resultados}
+\label{sec:resultados}
+
+Las figuras de esta sección presentan los coeficientes del estudio de eventos de la especificación principal, medidos respecto del año anterior a la apertura ($k=-1$ en las figuras), con intervalos de confianza al 95\% basados en errores estándar agrupados por UV. Para los resultados laborales y de fertilidad se muestran la muestra completa y la balanceada (Sección~\ref{sec:muestras}). Los coeficientes de ocho y nueve años después de la apertura se identifican con pocas cohortes y son menos precisos. La Tabla~\ref{tab:resultados} resume las magnitudes de cada resultado, con el efecto promedio después de la apertura, los promedios de los primeros cinco años y de cinco a nueve años después, y su equivalente en porcentaje del nivel de las UV tratadas el año anterior a la apertura.
+
+
+\begin{table}[!ht]
+\centering
+\caption{Efecto de la apertura de un jardín: resultados principales}
+\label{tab:resultados}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c c c r r@{}}
+\toprule
+ & Nivel previo & Efecto & & \multicolumn{2}{c}{Efecto por período} & Pre-tend. & N & \\
+\cmidrule(lr){5-6}
+Resultado & ($k=-1$) & promedio & \% & Años 0--4 & Años 5--9 & (valor p) & (UV-año) & UV \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Panel A. Muestra completa}} \\
+Matrícula (pp) & 31,7 & 3,01$^{***}$ & 9,5\% & 3,06 & 2,91 & 0,68 & 45.788 & 4.422 \\
+ & & (0,37) & & & & & & \\
+Empleo formal (pp) & 54,8 & 0,97$^{***}$ & 1,8\% & 0,61 & 1,57 & 0,58 & 46.427 & 4.448 \\
+ & & (0,27) & & & & & & \\
+Ingreso (miles \$/mes) & 300,4 & 11,3$^{***}$ & 3,8\% & 7,0 & 18,8 & 0,77 & 46.427 & 4.448 \\
+ & & (2,8) & & & & & & \\
+Meses trabajados & 4,8 & 0,11$^{***}$ & 2,2\% & 0,07 & 0,16 & 0,71 & 46.427 & 4.448 \\
+ & & (0,03) & & & & & & \\
+Tuvo un hijo (pp) & 7,0 & $-$0,15 & $-$2,2\% & $-$0,07 & $-$0,29 & 0,20 & 46.590 & 4.460 \\
+ & & (0,12) & & & & & & \\
+\midrule
+\multicolumn{9}{@{}l}{\textit{Panel B. Panel balanceado (mismas madres o mujeres observadas los 11 años)}} \\
+Empleo formal (pp) & 54,8 & 1,19$^{***}$ & 2,2\% & 0,86 & 1,81 & 0,87 & 45.425 & 4.326 \\
+ & & (0,31) & & & & & & \\
+Ingreso (miles \$/mes) & 300,4 & 8,7$^{***}$ & 2,9\% & 6,8 & 12,1 & 0,50 & 45.425 & 4.326 \\
+ & & (3,2) & & & & & & \\
+Meses trabajados & 4,8 & 0,11$^{***}$ & 2,2\% & 0,08 & 0,16 & 0,54 & 45.425 & 4.326 \\
+ & & (0,03) & & & & & & \\
+Tuvo un hijo (pp) & 7,0 & $-$0,14 & $-$2,0\% & $-$0,10 & $-$0,22 & 0,22 & 45.702 & 4.341 \\
+ & & (0,14) & & & & & & \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Notas:} Estimaciones de \citet{sunabraham2021} a nivel de UV y año, con efectos fijos de UV y de año y las UV nunca tratadas como control. Las muestras y variables se describen en la Sección~\ref{sec:muestras}. Las estimaciones se ponderan por el número de niños, madres o mujeres de la UV, y los resultados laborales del Panel A controlan por la edad promedio de las madres. Errores estándar agrupados por UV entre paréntesis. El nivel previo corresponde a las UV tratadas el año anterior a la apertura. El efecto promedio es el promedio de los coeficientes de $k=0$ a $k=9$, ponderado por el número de observaciones tratadas en cada $k$, y los efectos por período usan la misma ponderación. La columna \% es el efecto promedio sobre el nivel previo. La prueba de pre-tendencias evalúa conjuntamente que los coeficientes de $k=-4$ a $k=-2$ sean cero. $^{***}$ p$<$0,01; $^{**}$ p$<$0,05; $^{*}$ p$<$0,1.
+\end{minipage}
+\end{table}
+
+
+
+\subsection{Primera etapa: matrícula en educación parvularia}
+\label{subsec:primera_etapa}
+
+El primer resultado es la matrícula de los niños de la unidad vecinal. El mecanismo que motiva este estudio supone que el jardín libera tiempo de las madres porque sus hijos asisten a él, de modo que cualquier efecto en el empleo o la fertilidad requiere que la apertura aumente efectivamente la asistencia. Como el diseño estima el efecto del acceso a un jardín y no de su uso, este resultado cumple un doble papel. Muestra que el acceso se traduce en uso, y da la escala con la que deben leerse los efectos en las madres. Por eso se estima con el mismo diseño y la misma muestra de UV que los resultados que siguen.
+
+La Figura~\ref{fig:matricula} muestra que, antes de la apertura, la matrícula de las UV tratadas evoluciona igual que la de las UV nunca tratadas, sin pre-tendencias. En el año de la apertura, la matrícula aumenta de inmediato y se mantiene estable en los años siguientes. En promedio, aumenta 3,0 puntos porcentuales después de la apertura (Tabla~\ref{tab:resultados}), lo que equivale a un aumento de 9,5\% sobre el nivel de 31,7\% que tenían las UV tratadas el año anterior a la apertura. Como referencia aproximada, en una UV tratada típica, con unos 135 niños de 0 a 4 años, el efecto corresponde a cerca de cuatro niños adicionales matriculados.
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre la tasa de matrícula parvularia}
+\label{fig:matricula}
+\includegraphics[width=0.75\textwidth]{pe_matricula.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Proporción de niños de 0 a 4 años, hijos de madres v60, con matrícula en educación parvularia. Coeficientes del estudio de eventos respecto de $k=-1$, ponderados por número de niños. Intervalos al 95\% con errores estándar agrupados por UV.
+\end{minipage}
+\end{figure}
+
+
+La magnitud puede parecer acotada para un jardín completo, pero la medida no captura toda la matrícula del establecimiento nuevo, por tres razones. Primero, se trata de matrícula neta, por lo que un niño que se cambia de otro jardín al nuevo no aumenta la tasa. Segundo, la matrícula se asigna según la UV de residencia de la madre, y las madres pueden matricular a sus hijos en jardines fuera de ella, por ejemplo cerca de su trabajo. Tercero, el jardín también atiende a niños de otras UV y de hogares fuera del 60\% más vulnerable, que no forman parte de la muestra. Aun con estas limitaciones de medición, la apertura de un jardín aumenta de forma inmediata y sostenida la asistencia de los niños de la UV, lo que confirma que existe el canal a través del cual podría afectar a las madres.
+
+
+\subsection{Mercado laboral}
+\label{subsec:laboral}
+
+Dado que la apertura aumenta la asistencia de los niños al jardín, la siguiente pregunta es si las madres usan ese tiempo liberado para trabajar. Se estudian tres resultados que miran márgenes distintos. El empleo formal mide si la madre tiene algún ingreso formal en el año, los meses trabajados miden cuánto del año se sostiene ese empleo, y el ingreso laboral, que cuenta con cero a quienes no trabajan, combina ambos márgenes con el nivel de las remuneraciones.
+
+\subsubsection{Empleo formal}
+
+La Figura~\ref{fig:empleo} muestra los efectos de la apertura de un jardín en la proporción de madres con empleo formal. No se observan pre-tendencias significativas. A diferencia de la matrícula, el efecto en el empleo no es inmediato. Es nulo en el año de la apertura y crece de forma gradual, desde 0,6 puntos porcentuales en los primeros cinco años hasta 1,6 puntos entre cinco y nueve años después de la apertura, equivalentes a aumentos de 1\% y 3\%. En promedio, el empleo formal de las madres aumenta 0,97 puntos porcentuales después de la apertura, un 1,8\% respecto del nivel de 54,8\% en las UV tratadas el año anterior a la apertura (Tabla~\ref{tab:resultados}). En la muestra balanceada los efectos son iguales o levemente mayores, por lo que no se explican por la entrada de madres nuevas.
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre el empleo formal de las madres}
+\label{fig:empleo}
+\includegraphics[width=0.75\textwidth]{lab_empleo_ambas.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Coeficientes del estimador de \citet{sunabraham2021} e intervalos de confianza al 95\%. Los círculos corresponden a la muestra completa y los cuadrados al panel balanceado de madres observadas los 11 años. La variable dependiente es la proporción de madres de la UV con empleo formal. Las estimaciones incluyen efectos fijos de UV y de año, usan como control las UV nunca tratadas y ponderan por el número de madres. Los errores estándar están agrupados por UV. 
+\end{minipage}
+\end{figure}
+
+La regresión no identifica por qué el efecto es gradual, pero el patrón permite descartar algunas explicaciones. Si el efecto creciera porque el jardín se va llenando o se va conociendo en el barrio, la matrícula también debería aumentar de a poco, y en cambio aumenta de inmediato y se mantiene estable. El patrón es más consistente con un efecto acumulativo. Cada año ingresan nuevos niños al jardín, algunas de sus madres comienzan a buscar y encuentran empleo formal, y quienes lo encuentran tienden a mantenerse empleadas, de modo que a las madres que se incorporan cada año se suman las de años anteriores. Al estimar el efecto por separado para cada una de las cohortes grandes (2015 a 2018), cada una muestra su propia rampa, y estas ocurren en años calendario distintos, lo que indica que el patrón no surge de la mezcla de cohortes ni de un año puntual. Además, el efecto sigue creciendo aunque, a medida que pasan los años desde la apertura, una proporción cada vez menor de las madres de la muestra tiene hijos menores de 5 años. La apertura de un jardín aumenta, entonces, el empleo formal de las madres de la UV, con un efecto que se acumula en el tiempo.
+
+
+
+
+\subsubsection{Meses trabajados}
+
+%Los meses trabajados son el número de meses del año con renta o cotización previsional; cuando las dos bases difieren, se toma el mayor, con un máximo de 12. Las madres sin registro en ninguna cuentan con cero, por lo que el promedio de la UV combina el margen extensivo y el número de meses entre quienes trabajan.
+
+La Figura~\ref{fig:meses} muestra que no se observan pre-tendencias. Después, los meses trabajados siguen el mismo patrón que el empleo, con un efecto nulo en el año de la apertura que crece de forma gradual en los años siguientes, y la muestra balanceada es prácticamente idéntica a la completa. En promedio, las madres trabajan 0,11 meses más al año después de la apertura, un aumento cercano a 2\% sobre una base de 4,8 meses en el año anterior a la apertura (Tabla~\ref{tab:resultados}), que es de 1,5\% en los primeros cinco años y de 3,4\% entre cinco y nueve años después de la apertura.
+
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre los meses trabajados al año por las madres}
+\label{fig:meses}
+\includegraphics[width=0.75\textwidth]{lab_meses_todas_ambas.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Coeficientes del estimador de \citet{sunabraham2021} e intervalos de confianza al 95\%. Los círculos corresponden a la muestra completa y los cuadrados al panel balanceado de madres observadas los 11 años. La variable dependiente es el número promedio de meses trabajados en el año por las madres de la UV: el máximo entre los meses con renta y los meses con cotizaciones, con un tope de 12, y cero para las madres sin registros.  Las estimaciones incluyen efectos fijos de UV y de año, usan como control las UV nunca tratadas y ponderan por el número de madres. Los errores estándar están agrupados por UV.
+\end{minipage}
+\end{figure}
+
+
+
+\subsubsection{Ingreso laboral}
+
+%El ingreso laboral es el promedio del ingreso formal de todas las madres de la UV, con cero para las que no tienen ingreso. Se expresa en pesos de 2024 por mes: el ingreso anual se deflacta con el IPC de junio de cada año (INE) y se divide por 12. Como los meses trabajados, combina el margen extensivo con el ingreso de quienes trabajan.
+
+La Figura~\ref{fig:ingreso} muestra que antes de la apertura ningún coeficiente es significativo. El ingreso sigue el mismo patrón que el empleo. Es nulo en el año de la apertura y crece en los años siguientes, desde 7,0 mil pesos (2,3\%) en los primeros cinco años hasta 18,8 mil pesos (6,2\%) entre cinco y nueve años después de la apertura. En promedio, el ingreso laboral de las madres aumenta 11,3 mil pesos al mes después de la apertura, un 3,8\% sobre un nivel de 300 mil pesos en el año anterior a la apertura (Tabla~\ref{tab:resultados}). En la muestra balanceada el efecto es igual hasta $k=3$ y algo menor después, aunque dentro de los intervalos de confianza.
+
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre el ingreso laboral de las madres}
+\label{fig:ingreso}
+\includegraphics[width=0.75\textwidth]{lab_ingreso_real_ambas.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Coeficientes del estimador de \citet{sunabraham2021} e intervalos de confianza al 95\%. Los círculos corresponden a la muestra completa y los cuadrados al panel balanceado de madres observadas los 11 años. La variable dependiente es el ingreso laboral mensual promedio de las madres de la UV, en miles de pesos de 2024 (deflactado por IPC), con cero para las madres sin ingreso. Las estimaciones incluyen efectos fijos de UV y de año, usan como control las UV nunca tratadas y ponderan por el número de madres. Los errores estándar están agrupados por UV. 
+\end{minipage}
+\end{figure}
+
+Los tres resultados laborales siguen, por lo tanto, el mismo patrón. Son nulos en el año de la apertura y crecen en los años siguientes.
+
+
+
+
+\subsection{Fertilidad}
+\label{subsec:fertilidad}
+
+
+Por último, se estudia si la apertura cambia la fertilidad de las mujeres de la UV. La dirección del efecto es ambigua, ya que el jardín reduce el costo de cuidar a un hijo, pero si las madres trabajan más, como muestran los resultados anteriores, también aumenta el costo de oportunidad de tener otro (Sección~\ref{sec:literatura}). El resultado principal es la proporción de mujeres que tuvo un hijo en el año, y el efecto sobre el total de hijos se obtiene sumando los efectos de cada año. En el año de la apertura casi no se espera efecto, porque la mayoría de los nacimientos de ese año se concibieron antes.
+
+
+La Figura~\ref{fig:fertilidad} muestra que no se observan pre-tendencias y que, después de la apertura, ningún efecto promedio es significativo. Los coeficientes son negativos y pequeños, del orden de 2\% del nivel de 7,0\% en el año anterior a la apertura (Tabla~\ref{tab:resultados}), y la muestra balanceada da prácticamente lo mismo. Entre cinco y nueve años después de la apertura la reducción es algo mayor y marginalmente significativa en algunas especificaciones, pero se identifica con pocas cohortes y no se interpreta como un efecto.
+
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre la probabilidad de tener un hijo}
+\label{fig:fertilidad}
+\includegraphics[width=0.75\textwidth]{fert_tuvo_hijo_anexo.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Coeficientes del estimador de \citet{sunabraham2021} e intervalos de confianza al 95\%. Los círculos corresponden a la muestra completa y los cuadrados al panel balanceado de mujeres observadas los 11 años. La variable dependiente es la proporción de mujeres de la UV que tuvo un hijo en el año. La muestra incluye a las mujeres de 18 a 35 años en 2014, con o sin hijos. Las estimaciones incluyen efectos fijos de UV y de año, usan como control las UV nunca tratadas y ponderan por el número de mujeres. Los errores estándar están agrupados por UV. 
+\end{minipage}
+\end{figure}
+
+Sumando los efectos de cada año, el total de hijos cambia en $-2,3$ por cada 100 mujeres, sin ser significativo. Tampoco hay efectos ocultos en subgrupos. Al separar a las mujeres según el número de hijos que tenían antes de 2014 (ninguno, uno, o dos o más), los efectos son similares en los tres grupos, entre $-0,1$ y $-0,2$ puntos porcentuales, y ninguno es significativo. No se encuentra, entonces, evidencia de que la apertura de un jardín cambie la fertilidad de las mujeres de la UV.
+
+ 
+% ============================================================
+%DE ACA PARA ABAJO ME FALTA CORREGIR
+
+\section{Robustez}
+\label{sec:robustez}
+
+La sección anterior mostró que la apertura de un jardín público aumenta la matrícula y, de forma gradual, el empleo formal, los meses trabajados en el año y el ingreso de las madres, sin cambios en la fertilidad. Esta sección evalúa si esos resultados pueden explicarse por razones distintas del acceso al cuidado infantil, primero en cuanto a la identificación y luego en cuanto a la interpretación. Las figuras y tablas de estas pruebas están en el anexo, salvo el análisis de sensibilidad, que se resume en el texto.
+
+\subsection{Tendencias paralelas}
+
+La principal amenaza a la identificación es que los jardines no se abren al azar. Si JUNJI e Integra abrieron jardines donde el empleo de las madres ya venía cambiando, las UV tratadas habrían seguido otra trayectoria aun sin jardín, y el efecto estimado recogería esa diferencia. En los resultados no se observan pre-tendencias, pero estas pruebas tienen poco poder y no rechazar no confirma el supuesto \citep{roth2022, baker2026}.
+
+Para acotar cuánto podría pesar una violación del supuesto se usa el método de \citet{rambachanroth2023}, aplicado al efecto promedio de los primeros cinco años. El método pregunta qué tan grande tendría que ser una desviación de las tendencias paralelas después de la apertura, en relación con las mayores variaciones observadas antes, para que el efecto deje de ser distinto de cero. Es una pregunta hipotética y no indica que esa desviación exista. La matrícula resiste desviaciones de hasta tres cuartos de la mayor variación previa, porque sube de golpe en el año de la apertura. El empleo y el ingreso resisten solo desviaciones pequeñas (un 10\% y un 20\% de esa variación, respectivamente). Esto es propio de un efecto pequeño y gradual, cuya forma se parece a la de una tendencia. 
+
+El patrón por cohorte respalda el resultado de empleo. En diferencias simples por cohorte (Tabla~\ref{tab:cohortes_empleo}), las cohortes de 2015 a 2018 muestran cada una su propia rampa, que comienza después de su propia apertura y no antes, y que ocurre en años calendario distintos. Si las UV tratadas vinieran con una tendencia propia, el empleo habría empezado a subir antes de la apertura. Así, la matrícula es robusta a violaciones sustanciales del supuesto, y el empleo solo a violaciones pequeñas, por lo que se presenta con cautela. Aun así, su patrón por cohorte es consistente con un efecto de la apertura. 
+
+%Esta amenaza ocurre a nivel de unidad vecinal, por lo que los efectos fijos de mujer no la resuelven. Su papel es distinto: abordar cambios en la composición de las madres, que se analizan en la Sección X.
+
+\subsection{Composición de las madres}
+
+El efecto se mide como el promedio de las madres de cada UV. Ese promedio puede subir porque las mismas madres trabajan más o porque cambian las madres que hay. Esto último puede ocurrir de tres formas, y en las tres el sesgo iría en la misma dirección que el efecto estimado.
+
+La primera son las mudanzas, si la apertura atrae a madres que quieren trabajar. Las mudanzas son similares en UV tratadas y de control. En promedio, 8,3\% y 7,9\% de las madres, respectivamente, vive en una UV distinta a la del año anterior. La especificación con efectos fijos de mujer responde directamente a esta amenaza, porque asigna a cada madre la UV donde vivía al entrar a la muestra y la compara consigo misma. En esta especificación no se observan pre-tendencias, y el empleo aumenta con la misma rampa, con un efecto de 0,51 puntos porcentuales (p = 0,056), cercano a la mitad del principal (Tabla~\ref{tab:ef_mujer} y Figura~\ref{fig:fijo}).\footnote{La regla de entrada de esta especificación no es igual para tratadas y control. Las madres de UV tratadas entran solo si se las observa antes de la apertura, mientras que las de control pueden entrar en cualquier año. La versión balanceada con efectos fijos de mujer no tiene esta asimetría y muestra un aumento del empleo de 0,66 puntos porcentuales, significativo al 5\% (p = 0,016).} Esto es consistente con la magnitud de las mudanzas, ya que desde el quinto año después de la apertura, más del 40\% de las madres de UV tratadas vive fuera de su UV original.
+
+La segunda es la entrada de madres nuevas a la muestra, por ejemplo al inscribirse en el RSH. El panel balanceado sigue a las mismas madres durante los once años, por lo que excluye estas entradas. En él, el efecto en empleo es igual o mayor que en la muestra completa.
+
+La tercera es un cambio en la fecundidad. La muestra de madres se define por tener un hijo menor de 5 años en algún año del período, de modo que si la apertura cambiara la fecundidad, cambiaría también quiénes entran a la muestra, y las estimaciones laborales quedarían sesgadas. Además, el empleo podría subir porque las madres tienen menos hijos que cuidar y no por el acceso al jardín. En este estudio esto no parece ser un problema, porque la apertura no tiene efectos significativos sobre la fecundidad (Sección~\ref{subsec:fertilidad}) y el número de hijos menores de 5 años por madre tampoco cambia (Figura~\ref{fig:ninos}). Si una versión posterior encontrara efectos en fecundidad, habría que reconsiderar cómo se define la muestra de madres. Las tres pruebas indican que el efecto en empleo no proviene de cambios en la composición de las madres.
+
+El efecto en ingreso es menos robusto que el del empleo. En el panel balanceado es algo menor que en la muestra completa (8,7 frente a 11,3 mil pesos mensuales), pero sigue siendo significativo. Con efectos fijos de mujer, el coeficiente es pequeño y no significativo (1,3 mil pesos, error estándar 2,2 mil). Por lo tanto, no se puede descartar que parte del aumento del ingreso a nivel de UV refleje cambios en la composición de las madres.
+
+
+\subsection{Elección de la muestra}
+
+Los resultados laborales se estiman en la muestra de madres, que son quienes pueden usar el jardín. Para evaluar si el efecto depende de esa elección, se estima el mismo modelo con todas las mujeres v60 de 18 a 49 años, tengan o no hijos (Figura~\ref{fig:todas}). El empleo sigue la misma rampa, pero el efecto es cercano a la mitad del de las madres. Como los errores estándar son similares, el efecto es significativo solo en algunos años, como el séptimo. Un efecto menor es consistente con que se sumen mujeres sin hijos pequeños, que no usan el jardín. Si el aumento del empleo viniera de un cambio que afecta a todo el barrio, el efecto debería ser similar en ambas muestras. Que se diluya al incluir a mujeres sin hijos pequeños sugiere que opera a través del acceso al cuidado.
+
+
+
+%==============================================================%
+\section{Limitaciones y próximos pasos}
+%==============================================================%
+
+Esta sección presenta primero las limitaciones del estudio, que provienen del diseño o de los datos disponibles y no se resuelven con estimaciones adicionales. Luego describe las extensiones que este informe no alcanza a abordar y que se desarrollarán en las próximas etapas del proyecto.
+
+\subsection{Limitaciones del estudio}
+
+Una parte de las limitaciones proviene del diseño. Las UV donde se abren jardines no se eligen al azar, por lo que la identificación descansa en el supuesto de tendencias paralelas. Este supuesto exige que, sin la apertura, el empleo de las madres de las UV tratadas habría evolucionado igual que el de las nunca tratadas. Los coeficientes previos a la apertura no lo rechazan, pero el análisis de sensibilidad de \citet{rambachanroth2023} muestra cuánto dependen las conclusiones de él. A esto se suma que los efectos de largo plazo se identifican con pocas cohortes ($k = 8$ con las de 2015 y 2016, y $k = 9$ solo con la de 2015), lo que los hace menos precisos y menos representativos que los de los primeros años.
+
+Otra parte proviene de los datos. Los registros administrativos solo registran el empleo formal, de modo que si el jardín permite a algunas madres pasar del trabajo informal al formal, o trabajar informalmente, ese cambio no se observa. Tampoco se observan las alternativas de cuidado que existían antes de la apertura, como los jardines privados o el cuidado de familiares. Por eso el efecto estimado es neto, ya que compara el jardín público con lo que cada madre ya tenía. Una madre que solo cambia a su hijo de un jardín privado al público no cambia su situación laboral, y eso reduce el efecto promedio. Finalmente, antes de 2022 la UV de residencia se asigna mediante una correspondencia entre cartografías. Como algunas UV se dividen entre 2021 y 2022, el tratamiento puede quedar mal asignado para una parte de las mujeres que viven en ellas.
+
+\subsection{Próximos pasos}
+
+Los resultados de este trabajo abren tres líneas que proyectamos desarrollar en las próximas etapas del proyecto, y que pueden abordarse con los registros administrativos disponibles en el RIS.
+
+La primera busca entender por qué funciona el jardín y para quién. El efecto estimado corresponde al acceso a un jardín en la UV, no a su uso. Para acercarse al efecto del uso, un primer paso es seguir a cada madre en sus decisiones de cuidado, es decir, observar si matricula a su hijo, en qué jardín lo hace y si lo cambia cuando se abre uno más cercano. Un segundo paso es estimar el efecto sobre el ingreso laboral, incluidos los ceros, de las madres que ya trabajaban en 2014. Como ese año es anterior a todas las aperturas, el subgrupo queda definido por una característica que el tratamiento no pudo afectar. La estimación seguiría a las mismas mujeres, con efectos fijos de mujer y con la UV fija en la de 2014.
+
+La segunda línea se pregunta hasta dónde llega el efecto. Las madres pueden usar jardines fuera de su UV, por lo que una extensión natural es estimar el efecto de las aperturas sobre las UV colindantes. Además, un jardín no representa la misma oferta en todos los territorios, porque su peso depende de cuántas madres viven cerca. Por eso se estimará también la heterogeneidad del efecto según el tamaño de la UV y entre zonas rurales y urbanas.
+
+La tercera línea revisa cómo se mide la fertilidad. En esta etapa del proyecto, el resultado de fertilidad es un indicador de si la mujer tuvo un hijo en el año. Una versión posterior estimará además el efecto sobre el número de nacimientos y sobre la tasa de natalidad de la UV.
+
+
+%==============================================================%
+\section{Discusión e implicancias de política}
+%==============================================================%
+
+Chile discute hoy cómo ampliar el acceso al cuidado infantil. El proyecto de ley de Sala Cuna Universal se encuentra en tramitación en el Senado. Esta discusión exigirá decisiones concretas sobre dónde invertir, y esta investigación aporta evidencia sobre qué ocurre con las madres cuando se abre un jardín público cerca de su hogar.
+
+Los resultados muestran que la oferta local de cuidado infantil afecta el empleo de las madres. La apertura de un jardín aumenta la matrícula en 3 puntos porcentuales y el empleo formal de las madres en cerca de 1 punto porcentual, y el ingreso laboral promedio, incluidos los ceros, también aumenta. El efecto en empleo no aparece de inmediato, sino que se construye en el tiempo. Es de 0,6 puntos en los primeros cinco años y sube a 1,6 puntos entre el quinto y el noveno año. Por eso, una política de expansión debe evaluarse en un horizonte largo y no por lo que logra en su primer año. 
+
+El contexto actual también ayuda a pensar dónde invertir. La cobertura de sala cuna alcanza solo 26,6\% en 2025, frente a 38\% en el promedio de la OCDE \citep{oecdpf32}. Más de la mitad de los niños en la lista de espera de JUNJI espera un cupo de sala cuna, y 116 mil solicitudes de sala cuna realizadas en el control de niño sano no recibieron respuesta oportuna \citep{colunga2026}. Al mismo tiempo, el proyecto de presupuesto 2026 reducía en 6,8\% real el de la Subsecretaría de Educación Parvularia, principalmente por recortes a la Fundación Integra \citep{foxley2025}. Además, según la Asociación Nacional de Funcionarias de la JUNJI, en 2024 cerraron 69 jardines de la institución, cierres que la propia JUNJI vincula a la transición demográfica \citep{soto2026}. En este escenario, los recursos deberían concentrarse en los territorios con déficit de oferta, donde un jardín adicional tiene más probabilidades de ser usado y, por lo tanto, de afectar el empleo de las madres.
+
+En cuanto a la fertilidad, los resultados deben leerse con cautela. Hasta ahora, este estudio no encuentra un efecto significativo de la apertura de un jardín sobre la probabilidad de tener un hijo. Sin embargo, la baja natalidad sigue siendo un problema de política pública, con una tasa global de fecundidad de 0,99 en 2025 \citep{ine2026eevv}, y la evidencia internacional muestra que la expansión del cuidado infantil puede aumentar la fecundidad \citep{bergsvik2021, bauernschuster2016}. Por eso, este resultado no descarta que el acceso a cuidado infantil influya en las decisiones reproductivas, y es un aspecto que el proyecto seguirá estudiando con nuevas medidas de fertilidad.
+
+
+%==============================================================%
+\section{Conclusión}
+%==============================================================%
+
+Esta investigación estudia si la apertura de un jardín infantil público aumenta el empleo y los ingresos de las madres y si cambia su fertilidad. Para responderlo, combina las aperturas georreferenciadas de jardines JUNJI e Integra con registros administrativos individuales de las mujeres del Registro Social de Hogares, a nivel de unidad vecinal (UV). La estrategia empírica es un diseño de diferencias en diferencias con adopción escalonada, estimado con el método de \citet{sunabraham2021}, que compara UV que reciben su primer jardín público en distintos años con UV que nunca lo reciben.
+
+La apertura de un jardín aumenta la matrícula en 3 puntos porcentuales, un alza de 9,5\% respecto del nivel previo, lo que muestra que existe un canal hacia las madres. Su empleo formal aumenta en cerca de 1 punto porcentual (1,8\%), de forma gradual, y el ingreso laboral promedio, incluidos los ceros, sube en 11 mil pesos mensuales de 2024 (3,8\%), aunque este último resultado es menos robusto que el del empleo. Hasta ahora, la fertilidad no muestra un efecto significativo.
+
+Hasta donde sabemos, este es el primer estudio para Chile y América Latina que estima estos efectos a nivel de UV, una geografía mucho más fina que la comuna. Las próximas etapas del proyecto buscan seguir las decisiones de cuidado de cada madre, medir el alcance territorial del efecto y revisar cómo se mide la fertilidad. En un momento en que el país discute la sala cuna universal, estos resultados indican que acercar la oferta pública de cuidado a las madres aumenta su empleo.
+
+
+
+ 
+% ============================================================
+\clearpage
+\section{Actividades realizadas y resguardos para la protección de los datos}
+
+\subsection{Actividades realizadas a la fecha}
+
+El estudio ``El impacto de los jardines infantiles en la fertilidad, participación
+laboral femenina, y desarrollo infantil en Chile'' fue aprobado mediante la
+Resolución Exenta N.\textsuperscript{o} 0185, de 2025, de la Subsecretaría de
+Evaluación Social. El convenio de acceso al Registro de Información Social (RIS)
+entre el Ministerio de Desarrollo Social y Familia y la Pontificia Universidad
+Católica de Chile entró en vigencia el 6 de febrero de 2026, con un plazo de
+ejecución de 18 meses, que termina el 6 de agosto de 2027. Este informe da cuenta
+del avance a la mitad de ese plazo, cumplida el 6 de noviembre de 2026.
+
+Desde el inicio del convenio, el 6 de febrero de 2026, el equipo ha trabajado con los
+datos únicamente en el terminal seguro del Ministerio, en sesiones periódicas.
+Las actividades realizadas fueron:
+
+\begin{enumerate}
+    \item \textbf{Preparación de las bases.} Limpieza de los registros de la Ficha
+    de Protección Social (2014--2015) y del Registro Social de Hogares (2016--2024),
+    identificación de madres e hijos a partir de los registros de nacimientos, y
+    construcción de un panel anual de mujeres para 2014--2024, vinculado a la
+    matrícula de educación parvularia de sus hijos y a los registros de
+    remuneraciones y cotizaciones.
+
+    \item \textbf{Asignación geográfica.} Asignación de cada mujer a su unidad
+    vecinal de residencia y construcción de una tabla de correspondencia que lleva
+    los códigos de unidad vecinal de cada año a una cartografía común (límites de
+    2024), para que las unidades sean comparables en todo el período.
+
+    \item \textbf{Incorporación de información pública.} Incorporación al terminal
+    de datos públicos sobre la oferta de jardines infantiles JUNJI e Integra,
+    obtenidos mediante solicitudes de transparencia y agregados por unidad vecinal
+    y año. Estos datos no contienen información sobre personas.
+
+    \item \textbf{Estimación.} Estimación de modelos de diferencias en diferencias
+    con adopción escalonada, para medir el efecto de la apertura del primer jardín
+    público en una unidad vecinal sobre la matrícula en educación parvularia y sobre
+    el empleo formal, los ingresos y la fecundidad de las madres.
+
+    \item \textbf{Extracción de resultados.} Desde el inicio del convenio se han
+    hecho alrededor de 20 solicitudes de extracción, la última, el 16 de noviembre de 2026.
+    Todas contenían solo resultados agregados (tablas de coeficientes, errores
+    estándar, número de observaciones y promedios por grupo, gráficos y códigos),
+    sujetos a la revisión de la contraparte técnica del Ministerio. Ninguna incluyó
+    información a nivel de personas u hogares.
+\end{enumerate}
+
+\subsection{Resguardos adoptados}
+
+Durante la primera mitad del plazo de ejecución, la Universidad y el equipo de
+investigación cumplieron los resguardos establecidos en el convenio para la
+protección de los datos.
+
+Antes de acceder a la información, todos los integrantes del equipo con acceso a
+los datos firmaron un acuerdo de confidencialidad y seguridad (cláusula tercera,
+letra l). Las credenciales de acceso entregadas por el Ministerio se usaron de
+forma personal e intransferible, y ningún integrante del equipo compartió su
+usuario ni su clave (cláusula tercera, letra g; cláusula séptima).
+
+Todo el trabajo con los datos se realizó en el terminal seguro del Ministerio,
+sin acceso a internet (cláusula séptima). En ningún momento se fotografiaron,
+filmaron, grabaron ni copiaron los datos, ni se intentó identificar a las
+personas a las que corresponden (cláusula tercera, letra f). Los datos se
+utilizaron exclusivamente para los fines de este estudio (cláusula tercera,
+letra a).
+
+Por último, las solicitudes de extracción incluyeron solo resultados agregados,
+innominados e indeterminables, conforme a la Resolución Exenta
+N.\textsuperscript{o} 0145, de 2022, de la Subsecretaría de Evaluación Social
+(cláusula sexta). Cada solicitud fue revisada por la contraparte técnica del
+Ministerio antes de autorizar la extracción.
+
+
+% ============================================================
+\newpage
+\bibliographystyle{apalike}
+\bibliography{referencias}
+ 
+% ============================================================
+\newpage
+\appendix
+\section{Anexo}
+\label{sec:apendice}
+
+
+%==============================================================%
+\subsection{Asignación de la unidad vecinal de residencia}
+\label{anexo:uv}
+%==============================================================%
+
+El RSH registra para cada persona el identificador de la UV en la que vive cada año. Desde 2022, ese identificador coincide con el de los mapas oficiales de UV, y cada UV del mapa se asigna a la UV de 2024 con la que comparte la mayor superficie. Antes de 2022, los identificadores del RSH no coinciden con los de los mapas y no existe una tabla oficial de equivalencias. El problema está en el identificador, no en la ubicación de las personas.
+
+Para 2016--2021, la correspondencia se construye hacia atrás, un año a la vez, desde 2022. Para cada identificador del año $t$, se observa en qué UV de 2024 viven sus personas en $t+1$, y el identificador se asigna a la UV que concentra más personas. Por ejemplo, si el identificador A tiene 10 personas en 2021 y, en 2022, 8 viven en la UV 105 y 2 en la UV 107, A se asigna a la UV 105. La asignación de 2021 se usa luego para 2020, y así hasta 2016. En 2014 y 2015 los registros provienen de la Ficha de Protección Social, que no registra la UV de forma confiable, por lo que se usa la UV de 2016 de cada mujer.
+
+Entre 2016 y 2020, casi todos los identificadores tienen una UV clara, que concentra al menos 70\% de sus personas. En 2021, cerca de 20\% no la tiene, porque algunas UV se dividen entre 2021 y 2022. En esos casos, todas las personas del identificador reciben la UV más frecuente, y las que viven en la otra parte pueden quedar con el tratamiento mal asignado entre 2016 y 2021.
+
+Como validación, entre 4\% y 9\% de las mujeres cambia de UV cada año, y casi todas ellas (99\%) también cambian de identificador en el RSH. La excepción es 2022, cuando 23\% cambia de UV, en parte por la división de UV recién descrita. Esta proporción es similar en las UV tratadas (25,9\%) y en las de control (26,3\%).
+
+\clearpage
+\subsection{Tablas y figuras complementarias}
+\label{anexo:robustez}
+
+\begin{table}[!ht]
+\centering
+\caption{Empleo formal por cohorte de apertura: diferencias simples respecto del año previo}
+\label{tab:cohortes_empleo}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l r r r r r r r r r r r r r r r @{}}
+\toprule
+ & & \multicolumn{14}{c}{Años desde la apertura ($k$)} \\
+\cmidrule(l){3-16}
+Cohorte & UV & $-4$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ \\
+\midrule
+2015 & 51 & -- & -- & -- & 0 & $-$0,2 & 0,5 & 1,5 & 1,1 & 1,4 & 2,4 & 2,8 & 2,9 & 2,6 & 2,2 \\
+2016 & 61 & -- & -- & 0,6 & 0 & 0,4 & 0,9 & 0,7 & 1,5 & 1,1 & 1,3 & 1,7 & 2,1 & 2,4 & -- \\
+2017 & 75 & -- & 0,3 & 0,2 & 0 & $-$0,1 & 0,5 & 0,3 & 0,5 & 1,3 & 2,3 & 2,6 & 2,9 & -- & -- \\
+2018 & 48 & 0,1 & 0,0 & 0,1 & 0 & 0,0 & $-$0,4 & 0,7 & 1,2 & 2,0 & 1,7 & 1,4 & -- & -- & -- \\
+2019 & 39 & $-$0,6 & $-$0,5 & 0,1 & 0 & 0,4 & 1,8 & 1,3 & 0,2 & 0,3 & 0,2 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+
+
+
+\vspace{4pt}
+\begin{minipage}{\linewidth}
+\scriptsize
+\textit{Notas:} Cada celda es la diferencia en la tasa de empleo formal (pp) entre las madres de las UV de la cohorte y las de las UV nunca tratadas en ese año, menos esa misma diferencia en el año previo a la apertura ($k=-1$). Las tasas se calculan sobre todas las madres de cada grupo, sin efectos fijos ni controles, y no tienen errores estándar: son diferencias descriptivas. Se muestran las cohortes con al menos 35 UV; las cohortes 2020--2024 tienen entre 4 y 15 UV cada una. UV: número de unidades vecinales de la cohorte. --: año no observado (los datos parten en 2014 y terminan en 2024).
+\end{minipage}
+\end{table}
+
+
+
+\begin{table}[!ht]
+\centering
+\caption{Efecto de la apertura de un jardín: estimación con efectos fijos de mujer}
+\label{tab:ef_mujer}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l c c c c c c r@{}}
+\toprule
+ & Nivel previo & Efecto & & \multicolumn{2}{c}{Efecto por período} & Pre-tend. & \\
+\cmidrule(lr){5-6}
+Resultado & ($k=-1$) & promedio & \% & Años 0--4 & Años 5--9 & (valor p) & Mujeres \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel A. Muestra completa}} \\
+Empleo formal (pp)        & 54,7  & 0,51$^{*}$   & 0,9\%    & 0,29     & 0,94     & 0,97 & 584.721 \\
+                          &       & (0,26)       &          &          &          &      &         \\
+Ingreso (miles \$/mes)    & 298,1 & 1,3          & 0,4\%    & 2,7      & $-$1,7   & 0,99 & 584.721 \\
+                          &       & (2,2)        &          &          &          &      &         \\
+Meses trabajados          & 4,8   & 0,04         & 0,8\%    & 0,03     & 0,05     & 0,66 & 584.721 \\
+                          &       & (0,03)       &          &          &          &      &         \\
+Tuvo un hijo (pp)         & 7,0   & $-$0,15      & $-$2,2\% & $-$0,20  & $-$0,06  & 0,01 & 754.518 \\
+                          &       & (0,11)       &          &          &          &      &         \\
+\midrule
+\multicolumn{8}{@{}l}{\textit{Panel B. Panel balanceado (observadas los 11 años)}} \\
+Empleo formal (pp)        & 54,2  & 0,66$^{**}$  & 1,2\%    & 0,33     & 1,27     & 0,93 & 357.063 \\
+                          &       & (0,27)       &          &          &          &      &         \\
+Ingreso (miles \$/mes)    & 297,5 & 1,9          & 0,6\%    & 2,4      & 0,8      & 0,80 & 357.063 \\
+                          &       & (2,3)        &          &          &          &      &         \\
+Meses trabajados          & 4,8   & 0,05$^{*}$   & 1,0\%    & 0,02     & 0,10     & 0,49 & 357.063 \\
+                          &       & (0,03)       &          &          &          &      &         \\
+Tuvo un hijo (pp)         & 7,5   & $-$0,21      & $-$2,8\% & $-$0,15  & $-$0,31  & 0,01 & 431.345 \\
+                          &       & (0,13)       &          &          &          &      &         \\
+\bottomrule
+\end{tabular}
+
+\par\vspace{6pt}
+\begin{minipage}{0.97\linewidth}
+\footnotesize
+\textit{Notas:} Estimaciones de \citet{sunabraham2021} a nivel de mujer-año, con efectos fijos de mujer y de año. Cada mujer queda asignada a la UV donde se la observa por primera vez (la de 2016 si aparece en 2014--2015), aunque después se mude. Si esa UV es tratada, la mujer debe aparecer antes de la apertura. Control: mujeres cuya UV de origen nunca recibe un jardín. Errores estándar agrupados por UV de origen entre paréntesis. \textit{Efecto promedio}: promedio de los coeficientes de $k=0$ a $9$, ponderado por el número de mujeres tratadas en cada $k$. \textit{\%}: respecto del nivel de las tratadas en $k=-1$. \textit{Pre-tendencias}: prueba conjunta de que los coeficientes de $k=-4$ a $-2$ son cero. \textit{Mujeres}: número de mujeres distintas. Observaciones (mujer-año): resultados laborales, 5.609.254 (Panel B: 3.927.693); fertilidad, 6.947.019 (Panel B: 4.744.795). $^{***}$ p$<$0,01; $^{**}$ p$<$0,05; $^{*}$ p$<$0,1.
+\end{minipage}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín: estimación a nivel de unidad vecinal y con efectos fijos de mujer}
+\label{fig:fijo}
+\includegraphics[width=0.75\textwidth]{indm_4_resultados_v2.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Estimaciones de \citet{sunabraham2021}. Nivel unidad vecinal: especificación principal (Sección~\ref{sec:estrategia}). Efectos fijos de mujer: datos mujer-año, cada mujer asignada a la unidad vecinal donde vivía al entrar a la muestra. Intervalos de confianza al 95\%, errores estándar agrupados por unidad vecinal.
+\end{minipage}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre el empleo formal de las madres y de todas las mujeres v60}
+\label{fig:todas}
+\includegraphics[width=0.75\textwidth]{todas_mujeres_empleo_informe.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Coeficientes del estimador de \citet{sunabraham2021} e intervalos de confianza al 95\%. Los círculos corresponden a la muestra principal de madres y los cuadrados a todas las mujeres v60 de 18 a 49 años, tengan o no hijos. La variable dependiente es la proporción de mujeres de la UV con empleo formal. Las estimaciones incluyen efectos fijos de UV y de año y usan como control las UV nunca tratadas. Los errores estándar están agrupados por UV.
+\end{minipage}
+\end{figure}
+
+
+
+\begin{figure}[htbp]
+\centering
+\caption{Efecto de la apertura de un jardín sobre el número de hijos menores de 5 años por madre}
+\label{fig:ninos}
+\includegraphics[width=0.75\textwidth]{lab_n_hijos_menor5.png}
+
+\vspace{0.5em}
+\begin{minipage}{\textwidth}
+\footnotesize \textit{Nota:} Coeficientes del estimador de \citet{sunabraham2021} e intervalos de confianza al 95\%. La variable dependiente es el número promedio de hijos menores de 5 años de las madres de la UV. Las estimaciones incluyen efectos fijos de UV y de año, usan como control las UV nunca tratadas y ponderan por el número de madres. Los errores estándar están agrupados por UV.
+\end{minipage}
+\end{figure}
+
+
+\end{document}
+
+
+

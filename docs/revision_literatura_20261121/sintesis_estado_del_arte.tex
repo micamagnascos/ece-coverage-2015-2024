@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs,array,tabularx,xltabular}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\input{estilo_lit.tex}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{steel}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlist{itemsep=2pt, topsep=3pt, leftmargin=1.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{graytext}{Educación parvularia, empleo materno y fertilidad · estado del arte}}
+\fancyhead[R]{\small\textcolor{graytext}{Reunión 21/11/2026}}
+\fancyfoot[C]{\small\textcolor{graytext}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\si}[1]{\textcolor{respos}{\textbf{Sí:}} #1}
+\newcommand{\no}[1]{\textcolor{graytext}{\textbf{No:}} #1}
+\newtcolorbox{idea}[1][]{colback=bgpanel, colframe=steel, boxrule=0.6pt, arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt, fonttitle=\bfseries\small, coltitle=white, colbacktitle=steel, #1}
+
+\begin{document}
+
+{\LARGE\bfseries\textcolor{navy}{Educación parvularia, empleo materno y fertilidad}}\par\vspace{2pt}
+{\large\textcolor{steel}{Qué dice la literatura y dónde entra nuestro proyecto}}\par\vspace{2pt}
+{\small\textcolor{graytext}{Notas para la reunión de literatura · 21 de noviembre de 2026 · Base: 21 papers revisados (20 del Excel más Encina y Martínez, 2009) y dos revisiones de fertilidad (Bergsvik et al., 2021; Doepke et al., 2023).}}
+
+\vspace{6pt}
+\begin{idea}[title={En una página}]
+\begin{enumerate}[leftmargin=1.2em]
+\item \textbf{Empleo: hay consenso, pero condicional.} El jardín aumenta el empleo de la madre cuando reemplaza el cuidado de la propia madre. Cuando reemplaza a una abuela o a un cuidado pagado, el efecto en la madre es nulo. Ningún paper encuentra un efecto negativo.
+\item \textbf{Fertilidad: no hay consenso.} La teoría no da un signo: el jardín abarata el próximo hijo (sube la fertilidad), pero si la madre trabaja más, ese hijo le cuesta más (baja la fertilidad). El resultado positivo solo está documentado en Europa; fuera de Europa aparece negativo o mixto. \textbf{Ningún paper de fertilidad está en una revista top 5}, mientras que en empleo hay dos (AER y JPE).
+\item \textbf{Vacíos:} fertilidad en América Latina (no hay estudios de jardín), evidencia latinoamericana con registros administrativos, variables laborales más allá del empleo (ingreso, meses, calidad del empleo, otros cuidadores), empleo y fertilidad con un mismo diseño, y variación a nivel de barrio fuera de experimentos.
+\item \textbf{Este proyecto} entra justo ahí: Chile, registros administrativos individuales, unidad vecinal, DiD escalonado, empleo y fertilidad en la misma población.
+\end{enumerate}
+\end{idea}
+
+% =====================================================================
+\section{Mecanismos}
+
+\subsection{Empleo materno: todo depende de qué cuidado reemplaza el jardín}
+
+El jardín libera tiempo de la madre solo si antes era ella quien cuidaba al niño. Si lo cuidaba otra persona, el cupo nuevo reemplaza ese cuidado y la madre no cambia su empleo.
+
+\begin{center}
+\begin{tikzpicture}[
+  caja/.style={draw=steel, fill=bgpanel, rounded corners=2pt, align=center, font=\small, inner sep=5pt, text width=2.6cm},
+  res/.style={draw=#1, fill=#1!8, rounded corners=2pt, align=left, font=\small, inner sep=5pt, text width=8.2cm},
+  flecha/.style={-{Stealth[length=2.5mm]}, line width=0.7pt, color=steel},
+  node distance=0.35cm and 0.9cm]
+\node[caja, fill=navy, text=white, draw=navy] (j) {\textbf{Se abre un jardín cerca}};
+\node[caja, right=0.8cm of j] (q) {¿Quién cuidaba\\antes al niño?};
+\node[res=resnul, right=0.8cm of q] (a) {\textbf{Abuela u otro familiar} $\rightarrow$ cambia la abuela por el jardín.\\ \symnul{} Empleo de la madre no cambia. \textit{Austria, Brasil (trabaja la abuela), Noruega 70s}};
+\node[res=respos, above=0.22cm of a] (m) {\textbf{La madre} $\rightarrow$ ahora puede trabajar.\\ \sympos{} Empleo sube. \textit{Argentina, Nicaragua, Noruega (2 años), Italia, Alemania}};
+\node[res=resnul, below=0.22cm of a] (p) {\textbf{Cuidado pagado} $\rightarrow$ la familia ahorra.\\ \symnul{} Empleo no cambia. \textit{Parejas en Francia; 1/3 del uso en Quebec}};
+\draw[flecha] (j) -- (q);
+\draw[flecha] (q.east) -- (m.west);
+\draw[flecha] (q.east) -- (a.west);
+\draw[flecha] (q.east) -- (p.west);
+\end{tikzpicture}
+\end{center}
+
+Condiciones que se repiten en varios papers:
+\begin{itemize}
+\item \textbf{La madre tiene que resolver el cuidado de todos sus hijos.} Si queda otro hijo pequeño en casa, liberar a uno no basta (Gelbach, 2002; Berlinski y Galiani, 2007; Carta y Rizzica, 2018). En Chile, donde ya había oferta pública para menores de 5, el cuidado después del colegio de los hijos mayores sube el empleo justamente de las madres que también tienen hijos chicos (Martínez y Perticará, 2017).
+\item \textbf{Empleo materno de base bajo.} Los efectos grandes aparecen donde pocas madres trabajaban; en Brasil, con 70\% de empleo materno, no hay efecto en la madre.
+\item \textbf{Edad del niño.} En sala cuna casi no hay sustitutos informales, y el efecto es grande (Andresen y Havnes, 2019). En preescolar hay más cuidado informal que reemplazar.
+\item \textbf{Normas y diseño del servicio.} En Austria, el 70--80\% de las madres que no trabajan prefiere cuidar en casa (Kleven et al., 2024). En Chile 2006, Encina y Martínez apuntan a horarios, a una postulación de cuatro meses y a la idea de que el niño está mejor en casa.
+\end{itemize}
+
+\subsection{Fertilidad: el jardín empuja en dos direcciones}
+
+\begin{center}
+\begin{tikzpicture}[
+  caja/.style={draw=steel, fill=bgpanel, rounded corners=2pt, align=center, font=\small, inner sep=5pt},
+  canal/.style={draw=#1, fill=#1!8, rounded corners=2pt, align=left, font=\small, inner sep=5pt, text width=11.6cm},
+  flecha/.style={-{Stealth[length=2.5mm]}, line width=0.7pt, color=steel}]
+\node[caja, fill=navy, text=white, draw=navy, text width=2.6cm] (j) {\textbf{Jardín\\cercano}};
+\node[canal=resneg, right=1.0cm of j] (c2) {\textbf{2. Sube el costo de oportunidad de tener otro.} Si la madre trabaja más, cada hijo nuevo le hace perder más trabajo e ingreso.\\ \symneg{} Fertilidad baja. \textit{México (jornada completa), mujeres mayores en Quebec}};
+\node[canal=respos, above=0.22cm of c2] (c1) {\textbf{1. Baja el costo de cuidar a un hijo.} El jardín cuida al niño, así que el próximo hijo cuesta menos tiempo de la madre.\\ \sympos{} Fertilidad sube. \textit{Alemania, Noruega, Bélgica; primeros hijos en Suecia; jóvenes en Quebec}};
+\node[canal=resmix, below=0.22cm of c2] (c3) {\textbf{3. La familia tiene más plata (efecto ingreso).} Ahorra lo que pagaba por cuidado y gana más si la madre trabaja (la otra cara del canal 2). Puede ir a más hijos o a gastar más en cada hijo.\\ \symmix{} Signo ambiguo. \textit{Suecia (tope a las tarifas): solo cambia el calendario}};
+\draw[flecha] (j.east) -- (c1.west);
+\draw[flecha] (j.east) -- (c2.west);
+\draw[flecha] (j.east) -- (c3.west);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+\item \textbf{La visión ``nueva era'' (Doepke et al., 2023).} Antes, en los países donde más mujeres trabajaban había menos hijos: trabajo y fertilidad competían. Desde cerca del 2000, entre países ricos la relación se invirtió: donde más mujeres trabajan, hay más hijos. Según Doepke et al., lo que importa ahora es qué tan compatible es trabajar con tener hijos, y eso depende de las políticas de cuidado, de cuánto cuidan los padres, de las normas sociales y de la flexibilidad del mercado laboral. En su modelo, el jardín cubre parte del cuidado de \emph{cada} hijo, incluido el siguiente, así que la fertilidad y el empleo suben juntos (ver recuadro). En los datos, los países que gastan más en educación inicial tienen más fertilidad y más empleo femenino (Olivetti y Petrongolo, 2017). Ojo: es una correlación entre países, y la evidencia causal de que el jardín sube la fertilidad está casi solo en Europa (Bergsvik et al.).
+\end{itemize}
+
+\begin{idea}[title={Por qué el jardín puede achicar el canal 2}, breakable]
+El costo de oportunidad de un hijo es el sueldo que la madre deja de ganar por cuidarlo. Depende de dos cosas:
+\begin{center}
+\textbf{costo de oportunidad} \;=\; \textbf{trabajo que el hijo le interrumpe} \;$\times$\; \textbf{lo que gana la madre}
+\end{center}
+El canal 2 sube el segundo factor: si la madre gana más, cada mes fuera del trabajo le cuesta más. Pero el jardín baja el primero: cuida al hijo, así que la madre deja de trabajar menos tiempo. Si un hijo casi no la saca del trabajo, da lo mismo que gane más: el costo queda chico. El costo de oportunidad no desaparece, pero el jardín lo achica, y por eso empleo y fertilidad pueden subir juntos.
+
+
+\textbf{Lo que el jardín no cubre.} Aun con jardín, la madre pierde (i) los primeros meses (embarazo, pre y postnatal), antes de que el bebé pueda ir a sala cuna, y (ii) parte de su carrera: ascensos, experiencia o el cambio a trabajos más flexibles. Eso es la \emph{penalización por maternidad}. La evidencia está dividida: en Alemania el jardín reduce la caída de ingresos tras el parto (Duletzki y Lim, 2026), y ahí sí achica el costo de oportunidad; en Austria no la cambia (Kleven et al., 2024), en parte porque muchas madres prefieren cuidar en casa.\par\medskip
+
+\textbf{Para nuestro paper (idea 2).} Medir la penalización por maternidad con y sin jardín cerca mide directamente si el jardín achica el costo de oportunidad de tener un hijo en Chile. Si lo achica, el canal 2 se debilita. Si no, se entiende que el empleo pueda subir sin que suba la fertilidad. En América Latina nadie lo ha medido. En Chile ya se midió la penalización, pero sin mirar el jardín: Berniell et al. (2021, \emph{Journal of Development Economics}), con la Encuesta de Protección Social, encuentran que la maternidad empuja a las mujeres al empleo informal \textcolor{steel}{\textbf{$\rightarrow$ mirar}} (fuera del Excel).
+\end{idea}
+
+\begin{itemize}
+\item \textbf{Cuándo domina el canal 2.} Cuando la política libera a la madre de los hijos que ya nacieron, pero no abarata al siguiente. En México la jornada completa parte a los 3 años y cae la fertilidad de segundos hijos y siguientes. En Quebec, la misma reforma sube la fertilidad de las jóvenes sin hijos y la baja en las mayores que ya eran madres (Lee y Liu, 2024; ahí también se eliminó un bono por nacimiento).
+\item \textbf{Mensaje:} el signo no lo da la teoría. Depende de a quién le llega la política (sin hijos o ya madres), de la edad de los niños que cubre y de la etapa de vida de la mujer.
+\end{itemize}
+
+% =====================================================================
+\section{Consensos}
+
+\subsection{Empleo: el signo es positivo o nulo, nunca negativo}
+
+De los 16 papers que miden empleo, 11 encuentran un efecto positivo, 4 un efecto nulo y 1 un efecto distinto según el tipo de hogar (Goux y Maurin: nulo en parejas, positivo en madres solteras). Ninguno encuentra un efecto negativo.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.4cm}YY}
+\toprule
+& \textbf{\sympos{} Efecto positivo} & \textbf{\symnul{} Efecto nulo} \\
+\midrule
+Dónde & Argentina, Nicaragua, Quebec, Alemania, Italia, Noruega (sala cuna, 2002), Chile (después del colegio, modesto) & Noruega (70s), Austria, Brasil, Chile (2006) \\
+Contexto & Pocas madres trabajaban; no había alternativa de cuidado & Ya había cuidado informal o familiar; muchas madres ya trabajaban \\
+Ejemplos & Berlinski y Galiani (2007); Hojman y López Boo (2022); Andresen y Havnes (2019); Duletzki y Lim (2026); Martínez y Perticará (2017) & Havnes y Mogstad (2011); Kleven et al. (2024); Attanasio et al. (2025); Encina y Martínez (2009) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Los dos papers top 5 de la lista son de empleo y encuentran efectos positivos: Gelbach (2002, \textit{AER}) y Baker, Gruber y Milligan (2008, \textit{JPE}). Los más recientes están en \textit{JPubE}, \textit{Labour Economics} y \textit{AEJ: Economic Policy}.
+
+\subsection{Fertilidad: poco consenso y ningún paper top 5}
+
+\begin{itemize}
+\item \textbf{Ningún paper sobre jardín y fertilidad está en una revista top 5.} El mejor publicado es Bauernschuster, Hener y Rainer (2016, \textit{JEEA}). El resto está en revistas de demografía y población (\textit{Population and Development Review}, \textit{Journal of Population Economics}, \textit{European Journal of Population}) o son working papers. Pasa lo mismo con los seis estudios de cuidado infantil de la revisión sistemática de Bergsvik et al. (2021), que además notan que estos estudios ``han atraído más interés de demógrafos''.\footnote{Sí hay trabajo top 5 sobre política familiar y fertilidad, pero sobre permisos parentales, no sobre jardines; por ejemplo, Lalive y Zweimüller (2009, \textit{QJE}).}
+\item \textbf{El consenso positivo es europeo.} Bergsvik et al. concluyen que la expansión de cupos aumenta la fertilidad y que no hay evidencia en contra, pero solo en países nórdicos y de Europa continental. Ellos mismos dicen que \emph{falta evidencia donde domina el cuidado privado o de familiares}. Su revisión no incluye América Latina.
+\item \textbf{Fuera de Europa el signo cambia:} negativo en México (hijos de orden 2 o más), mixto en Quebec. En Francia, Goux y Maurin no encuentran efecto en el hijo siguiente.
+\item \textbf{Calidad de la evidencia.} Tres de los cinco positivos no son diseños con grupo de control claro: Rindfuss et al. y Wood y Neels usan modelos de efectos fijos, y Del Boca es correlacional. Rindfuss et al. muestran que sin efectos fijos de municipio el signo se da vuelta.
+\item \textbf{Sesgo de publicación.} Bergsvik et al. encuentran valores $t$ amontonados justo sobre los umbrales de significancia, y su test de Egger sugiere sesgo ($p<0{,}001$): los estudios con efecto nulo tienen menos probabilidad de publicarse.
+\end{itemize}
+
+% =====================================================================
+\section{Recorrido: qué políticas, qué datos, qué métodos}
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}Y>{\raggedright\arraybackslash}p{4.6cm}}
+\toprule
+& \textbf{Cuántos de los 21} & \textbf{En América Latina} \\
+\midrule
+\textbf{Política} & Sala cuna, menores de 3: 7 · Jardín o preescolar, 2 a 6 años: 6 · Cuidado amplio o universal: 5 · Precio: 1 · Jornada extendida o después del colegio: 2 & Hay de todo; fertilidad solo con jornada extendida (México) \\
+\textbf{Datos} & Registros administrativos: 10 · Encuestas: 6 · Censos: 2 · Encuestas propias de un experimento: 3 & Experimentos (3) y encuestas (2); México usa estadísticas vitales agregadas \\
+\textbf{Método} & RD o IV: 5 · DiD clásico: 5 · DiD escalonado o apilado: 4 · Efectos fijos o correlacional: 4 · Experimento: 3 & 3 experimentos, 1 DiD clásico, 1 DiD escalonado (México), 1 corte transversal \\
+\textbf{Nivel de variación} & Municipio, condado o comuna: 10 · Fecha de nacimiento: 4 · Provincia o región: 4 · Sorteo (barrio, centro o madre): 3 & Barrio solo en experimentos \\
+\textbf{Región} & Europa continental: 6 · Nórdicos: 4 · Norteamérica: 3 · Sur de Europa: 2 · América Latina: 6 & --- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Políticas.} Casi todo son expansiones de cupos. En fertilidad predominan las salas cuna, lo que tiene sentido: el canal que la sube actúa sobre el próximo hijo, que va a ser un bebé.
+\item \textbf{Datos.} Los países nórdicos y de Europa continental usan registros administrativos de toda la población. En América Latina la evidencia viene de experimentos de escala acotada (39 barrios en Nicaragua, una lotería en Río de Janeiro, un sorteo en 25 colegios en Chile) o de encuestas de hogares (EPH, CASEN).
+\item \textbf{Métodos.} Ver la sección 3.1 y el Mapa 3.
+\item \textbf{Resultados.} Empleo: 11 positivos, 4 nulos, 1 mixto, ninguno negativo. Fertilidad (8 papers la miden): 5 positivos (todos europeos), 1 nulo, 1 negativo, 1 mixto.
+\end{itemize}
+
+\subsection{Métodos: pocos usan un diseño como el nuestro}
+
+No hay un método común, pero sí una trayectoria: de las reglas de fecha de nacimiento y el DiD de dos grupos se pasó, desde 2024, al DiD escalonado o apilado. Un paper puede medir empleo y fertilidad, así que las columnas no suman 21.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\centering\arraybackslash}p{1.3cm}>{\centering\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.8cm}Y}
+\toprule
+\textbf{Método} & \textbf{Empleo (16)} & \textbf{Fertilidad (8)} & \textbf{Años} & \textbf{Papers} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Método} & \textbf{Empleo (16)} & \textbf{Fertilidad (8)} & \textbf{Años} & \textbf{Papers} \\
+\midrule
+\endhead
+RD o IV por fecha de nacimiento & 5 & 1 & 2002--2019 & Gelbach; Goux y Maurin; Bauernschuster y Schlotter; Carta y Rizzica; Andresen y Havnes \\
+DiD clásico (dos grupos) & 3 & 2 & 2007--2016 & Berlinski y Galiani; Baker et al.; Havnes y Mogstad; Mörk et al.; Bauernschuster et al. \\
+Efectos fijos o correlacional & 2 & 3 & 2002--2019 & Del Boca; Encina y Martínez; Rindfuss et al.; Wood y Neels \\
+Experimento & 3 & 0 & 2017--2025 & Martínez y Perticará; Hojman y López Boo; Attanasio et al.* \\
+\textbf{DiD escalonado o apilado} & \textbf{3} & \textbf{2} & \textbf{2024--2026} & Kleven et al.; Duletzki y Lim; Lee y Liu*; Cabrera-H. y Márquez-P.* \\
+\midrule
+\rowcolor{bgpanel}\textbf{Este proyecto} & \textcolor{respos}{\textbf{Sí}} & \textcolor{respos}{\textbf{Sí}} & & DiD escalonado (Sun y Abraham), apertura del primer jardín por UV, nunca tratadas como control \\
+\bottomrule
+\end{xltabular}}
+{\footnotesize\textcolor{graytext}{* Working paper.}}
+
+\textbf{En qué hay acuerdo.}
+\begin{enumerate}[leftmargin=1.2em]
+\item \textbf{El problema central es dónde se abren los jardines.} Todos los papers sin experimento lo enfrentan. El ejemplo más claro es Rindfuss et al.: sin efectos fijos de municipio el signo se da vuelta, porque los centros abrían donde la fertilidad era más baja. Por eso todos comparan dentro de cada área a lo largo del tiempo.
+\item \textbf{Se pasó del TWFE a estimadores robustos.} Los papers antiguos (Bauernschuster et al., 2016; Wood y Neels) usan TWFE con la cobertura como variable continua. Con expansiones en distintos momentos y efectos que crecen en el tiempo, el TWFE usa como control a áreas ya tratadas y puede sesgar el resultado. Los estimadores que corrigen esto (Sun y Abraham, Callaway y Sant'Anna, DiD apilado) necesitan un evento binario con fecha. Por eso los papers nuevos convierten la cobertura en un evento (Kleven et al.: salto de 20 pp; Duletzki y Lim: más de 5 pp). En nuestro caso el evento ya viene dado: la apertura del primer jardín.
+\item \textbf{Los efectos tardan en aparecer.} Los event studies muestran efectos que crecen con los años: hasta 7 años en Duletzki y Lim y 10 en Kleven et al. Nuestro efecto en empleo también es gradual, hasta los 9 años.
+\end{enumerate}
+
+\textbf{Dónde nos diferenciamos dentro de ese grupo.}
+\begin{itemize}
+\item \textbf{El evento viene dado por los datos.} Kleven et al. y Duletzki y Lim tienen que elegir un umbral para definir el evento (saltos de 20 pp y de más de 5 pp de cobertura). En nuestro caso el evento es la apertura del primer jardín.
+\item \textbf{Unidad más fina.} Los cuatro usan municipio, condado o provincia (Cabrera-H. y Márquez-P., unos 2.450 municipios). Nosotros usamos más de 4 mil UV. Fuera de los experimentos, nadie trabaja a nivel de barrio.
+\item \textbf{América Latina, empleo y fertilidad.} Solo uno es latinoamericano (Cabrera-H. y Márquez-P.), y mide solo fertilidad con nacimientos agregados. Nadie hace empleo y fertilidad con este diseño y con datos individuales.
+\end{itemize}
+
+\begin{idea}[title={En fertilidad el método es más débil, y el signo cambia con el diseño}]
+De los 8 papers que miden fertilidad, 3 son correlacionales con efectos fijos y ninguno es un experimento. Los 5 resultados positivos vienen de diseños correlacionales (Del Boca, Rindfuss et al., Wood y Neels) o de DiD de dos grupos (Mörk et al., Bauernschuster et al.). Los 2 que usan DiD escalonado, los más recientes, encuentran un efecto mixto (Lee y Liu) o negativo (Cabrera-H. y Márquez-P.). Ojo: esos dos también son los únicos fuera de Europa, así que no se puede separar el efecto del diseño del efecto del contexto.\par\medskip
+Esto se suma a que ningún paper de fertilidad está en una revista top 5: la evidencia de fertilidad no solo tiene poco consenso, también tiene diseños menos creíbles.
+\end{idea}
+
+% =====================================================================
+\section{Vacíos}
+
+\begin{enumerate}
+\item \textbf{Fertilidad en América Latina.} No hay estudios del efecto de jardines sobre la fertilidad; el único cercano es la jornada escolar en México. Tampoco hay evidencia en contextos donde el cuidado familiar es común, que es justo lo que Bergsvik et al. señalan como pendiente.
+\item \textbf{Evidencia latinoamericana con registros administrativos.} Lo que hay son experimentos acotados o encuestas.
+\item \textbf{Chile.} Sobre jardines, el único antecedente es Encina y Martínez (2009): un corte transversal de 2006, con variación comunal, que no encuentra efecto en participación laboral. Martínez y Perticará (2017) es un experimento creíble, pero sobre cuidado después del colegio para niños de 6 a 13, con un año de seguimiento y efectos modestos (al 10\%).
+\item \textbf{Empleo y fertilidad con un mismo diseño.} Solo Lee y Liu (2024) lo hacen de forma causal; Del Boca (2002) es correlacional y Goux y Maurin miran fertilidad como resultado secundario.
+\item \textbf{Variación geográfica fina.} Fuera de los experimentos, todos usan municipio, condado o una unidad más grande.
+\item \textbf{Horizonte largo.} Los efectos en empleo crecen en el tiempo (hasta 7 años en Duletzki y Lim, 10 en Kleven et al.), pero en América Latina solo Attanasio et al. siguen a las familias varios años.
+\end{enumerate}
+
+\subsection*{Vacíos en las variables de empleo: más allá de trabajar o no}
+
+Casi todos los papers miden si la madre trabaja. Pocos miden cuánto gana, cuántos meses trabaja o en qué tipo de empleo, y casi todos los que lo hacen son europeos. En América Latina, solo Martínez y Perticará miden ingreso y meses, y no encuentran efecto.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{3.4cm}Y>{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{Variable} & \textbf{Quiénes la miden (resultado)} & \textbf{Este proyecto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable} & \textbf{Quiénes la miden (resultado)} & \textbf{Este proyecto} \\
+\midrule
+\endhead
+Empleo o participación & Casi todos (16 de 21) & \si{empleo formal, +1,0 pp (1,8\%)} \\
+Ingreso laboral & Andresen y Havnes (+30\%); Duletzki y Lim (menor penalización); Kleven et al. (0); Martínez y Perticará (0) & \si{ingreso con ceros, +11 mil al mes (3,8\%)} \\
+Meses, semanas o días trabajados en el año & Andresen y Havnes (+11 semanas a más de 30 horas); Duletzki y Lim (días, +); Martínez y Perticará (0) & \si{meses, todas las madres, +0,11 (2,2\%)} \\
+Horas o jornada completa & Bauernschuster y Schlotter (+2,5 h); Andresen y Havnes (+17 pp tiempo completo); Duletzki y Lim (+); Carta y Rizzica (0); Martínez y Perticará (0) & \no{no está en los datos} \\
+Salario y calidad del empleo & Solo Duletzki y Lim (salario diario, mejores empresas, menos mini-jobs); Carta y Rizzica (salario de reserva) & \no{por explorar} \\
+Formal e informal & Nadie separa los dos márgenes; Martínez y Perticará incluyen informal (autorreportado) & \no{solo empleo formal} \\
+Empleo de otros cuidadores & Attanasio et al. (abuelas +); Kleven et al. (cae el cuidado de familiares); Andresen y Havnes, Carta y Rizzica (padres: 0) & \no{por explorar} \\
+Penalización por maternidad & Duletzki y Lim; Kleven et al. & \no{por explorar} \\
+Costo fiscal y transferencias & Gelbach (asistencia pública $-$10\%); Andresen y Havnes (impuestos cubren 6\% del costo) & \no{por explorar} \\
+Horizonte largo & Kleven et al. (10 años); Duletzki y Lim (7); Attanasio et al. (7) & \si{hasta 9 años, efecto gradual} \\
+\bottomrule
+\end{xltabular}}
+
+En nuestro caso, ingreso y meses se miden sobre todas las madres (cero si no trabajan), así que reflejan sobre todo la entrada al empleo: cerca del 80\% del aumento en meses viene de madres que empiezan a trabajar.
+
+\subsection*{Vacíos en las variables de fertilidad: cómo se mide}
+
+Los papers de fertilidad no miden lo mismo. Algunos cuentan nacimientos en un área (tasa agregada), otros siguen a cada mujer y miden si tiene un hijo en el año, y otros miden cuántos hijos tiene al final. También cambia quién está en el denominador.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm}Y>{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+\textbf{Variable o corte} & \textbf{Quiénes la miden y cómo la definen} & \textbf{Este proyecto} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Variable o corte} & \textbf{Quiénes la miden y cómo la definen} & \textbf{Este proyecto} \\
+\midrule
+\endhead
+Nacimientos en el año & Bauernschuster et al.: nacimientos por 1.000 mujeres de 15 a 44, por condado y año. Cabrera-H. y Márquez-P.: nacimientos por municipio y año escolar. Lee y Liu: probabilidad de un nacimiento en el año. Del Boca: tuvo un hijo en los últimos dos años & \si{tuvo un hijo ese año (\% de mujeres de la UV); sin efecto claro ($-$0,15 pp, n.s.)} \\
+Orden del hijo & Rindfuss et al. y Wood y Neels: riesgo de tener el 1.º, 2.º y 3.\textsuperscript{er} hijo. Mörk et al.: primeros hijos frente a familias con hijos. Goux y Maurin: tener otro hijo después del menor. Bauernschuster et al., Cabrera-H. y Márquez-P. y Lee y Liu: por orden & \si{según hijos antes de 2014 (0, 1, 2 o más): igual en los tres grupos} \\
+Fecundidad completa o acumulada & Rindfuss et al.: hijos a los 35 años. Lee y Liu: hijos en los 8 años siguientes, por cohorte. Mörk et al.: nacimientos acumulados 1998--2003 & \si{suma de los efectos de cada año; sin efecto claro a 10 años} \\
+Calendario: adelantar o tener más & Bauernschuster et al.: la edad al parto sube, así que no es adelanto. Mörk et al.: en familias con hijos solo cambia el calendario & \no{por explorar} \\
+Edad de la mujer & Bauernschuster et al.: tasas por edad (más fuerte de 30 a 34). Lee y Liu: cohortes de 20--24, 25--29 y 30--34 & \no{por explorar (idea 1)} \\
+Ingreso o educación & Mörk et al.: más fuerte en hogares de bajos ingresos. Lee y Liu: la caída está en los de altos ingresos. Cabrera-H. y Márquez-P.: más fuerte con menor escolaridad & \no{por explorar (la muestra ya es el 60\% más vulnerable)} \\
+Empleo de la mujer o del mercado local & Wood y Neels: solo parejas donde ambos trabajan. Cabrera-H. y Márquez-P.: la caída está donde más mujeres trabajaban antes del programa & \no{por explorar (empleo antes de la apertura)} \\
+Anticipación & Mörk et al.: los primeros hijos suben desde el anuncio de la reforma, antes de que empiece & Sin diferencias antes de la apertura en la estimación principal \\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Quién está en el denominador.} Todas las mujeres de 15 a 44 años (Bauernschuster et al.), mujeres o parejas casadas (Del Boca; Mörk et al.), parejas donde ambos trabajan (Wood y Neels), cohortes de mujeres seguidas en el tiempo (Rindfuss et al.; Lee y Liu) o solo el conteo de nacimientos (Cabrera-H. y Márquez-P.). Esto cambia el resultado: Bergsvik et al. notan que la única muestra de parejas de doble ingreso da efectos mucho más grandes en el primer hijo que las muestras de todas las mujeres. En nuestro caso son las mujeres del 60\% más vulnerable que tenían entre 18 y 35 años en 2014, tengan o no hijos, con la edad fija en 2014.
+
+
+% =====================================================================
+\section{Dónde entra este proyecto}
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.1cm}YY>{\centering\arraybackslash}p{1.2cm}>{\centering\arraybackslash}p{1.2cm}}
+\toprule
+\textbf{Paper} & \textbf{País} & \textbf{Datos y nivel} & \textbf{Diseño} & \textbf{Empleo} & \textbf{Fert.} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Paper} & \textbf{País} & \textbf{Datos y nivel} & \textbf{Diseño} & \textbf{Empleo} & \textbf{Fert.} \\
+\midrule
+\endhead
+\multicolumn{6}{l}{\textcolor{steel}{\textbf{Mismo contexto: Chile y América Latina}}} \\
+Encina y Martínez (2009)* & Chile & CASEN 2006, comuna & Corte transversal (probit) & \symnul & --- \\
+Martínez y Perticará (2017) & Chile & Encuesta propia; sorteo por madre (niños de 6 a 13) & Experimento & \sympos & --- \\
+Berlinski y Galiani (2007) & Argentina & EPH, provincia & DiD por intensidad & \sympos & --- \\
+Hojman y López Boo (2022) & Nicaragua & Encuestas propias, barrio (39 unidades) & Experimento por barrio & \sympos & --- \\
+Attanasio et al. (2025)* & Brasil & Encuestas propias, lotería por centro & Experimento (lotería) & \symnul & --- \\
+Cabrera-H. y Márquez-P. (2025)* & México & Estadísticas vitales, municipio & DiD escalonado & --- & \symneg \\
+\midrule
+\multicolumn{6}{l}{\textcolor{steel}{\textbf{Mismo diseño: shocks locales, DiD escalonado o apilado}} \textcolor{graytext}{(también Cabrera-H. y Márquez-P., arriba)}} \\
+Kleven et al. (2024) & Austria & Registros, municipio & DiD apilado, nunca tratados & \symnul & --- \\
+Duletzki y Lim (2026) & Alemania & Registros, condado & Event study apilado con emparejamiento & \sympos & --- \\
+Lee y Liu (2024)* & Canadá (Quebec) & Registros tributarios, provincia y panel de mujeres & Control sintético y event study por cohortes & \sympos & \symmix \\*
+\rowcolor{bgpanel}\textbf{Este proyecto} & \textbf{Chile} & \textbf{Registros individuales vinculados, unidad vecinal} & \textbf{DiD escalonado (Sun--Abraham), nunca tratados} & \sympos & \symnul \\
+\bottomrule
+\end{xltabular}}
+\vspace{-4pt}
+{\footnotesize\raggedright * Working paper o documento de trabajo (no publicado en revista). \quad Este proyecto es el único que cumple los dos criterios con registros individuales.\par}
+
+
+\textbf{Nuestros resultados} (extracción del 16/11): la apertura del primer jardín aumenta la matrícula de los niños de 0 a 4 años en 3,0 pp (9,5\%) desde el primer año. El empleo formal de las madres sube 1,0 pp (1,8\%), de forma gradual: 0,6 pp en los primeros cinco años y 1,6 pp entre los años 5 y 9. Los meses trabajados en el año suben 0,11 (2,2\%) y el ingreso laboral, 11 mil pesos al mes (3,8\%); ambos se miden sobre todas las madres, con cero si no trabajan. En fertilidad no hay un efecto claro: la probabilidad de tener un hijo en el año baja 0,15 pp (cerca de 2\%), no significativo, y es igual en mujeres con y sin hijos antes de 2014.
+
+\textbf{Cómo se ubica:}
+\begin{itemize}
+\item \textbf{Empleo:} en el grupo de efectos positivos, a diferencia del único antecedente chileno sobre jardines, que no encontró efecto. Como en Duletzki y Lim, el efecto crece con los años.
+\item \textbf{Fertilidad:} no reproduce el positivo europeo. Es evidencia de un contexto donde, según la revisión sistemática, no la había.
+\item \textbf{Aporte de datos y diseño:} es el único de la lista que combina, en América Latina, registros administrativos individuales de empleo, nacimientos y matrícula, con variación a nivel de barrio y un DiD escalonado.
+\end{itemize}
+
+% =====================================================================
+\section{Ideas para el paper, a partir de los vacíos}
+
+Cada idea parte de algo que la literatura muestra que importa y que nadie ha estudiado en nuestro contexto. La última columna dice si los datos ya están en la base o si hay que revisar que existan.
+
+{\small\renewcommand{\arraystretch}{1.3}
+\begin{xltabular}{\textwidth}{>{\raggedright\arraybackslash}p{0.3cm}>{\raggedright\arraybackslash}p{4.0cm}Y>{\raggedright\arraybackslash}p{3.0cm}}
+\toprule
+& \textbf{Idea} & \textbf{Por qué (qué muestra la literatura)} & \textbf{Datos} \\
+\midrule
+\endfirsthead
+\toprule
+& \textbf{Idea} & \textbf{Por qué (qué muestra la literatura)} & \textbf{Datos} \\
+\midrule
+\endhead
+1 & \textbf{Fertilidad por edad} (18--24, 25--29, 30--35 en 2014) & En Quebec, la misma reforma sube la fertilidad de las jóvenes y la baja en las mayores (Lee y Liu). Un efecto promedio cercano a cero podría esconder canales opuestos. & Ya están (muestra de fertilidad) \\
+2 & \textbf{Penalización por maternidad} con y sin jardín cerca & El jardín reduce la caída de ingresos tras el parto en Alemania (Duletzki y Lim), pero no en Austria (Kleven et al.). En América Latina nadie ha medido si el jardín cambia esa penalización. Mide si el jardín achica el costo de oportunidad de tener un hijo (recuadro de la sección 1.2). & Ya están (Registro Civil + cotizaciones y rentas) \\
+3 & \textbf{Otros adultos del hogar}: heterogeneidad según si vive otra mujer adulta, y empleo de las abuelas & Cuando el jardín reemplaza a la abuela, la madre no cambia su empleo y la abuela sí (Attanasio et al.; Kleven et al.). Encina y Martínez ya controlaban por mujeres adultas en el hogar. & Composición del hogar en el RSH \\
+4 & \textbf{Edad del niño} al abrir el jardín (sala cuna o nivel medio) & El efecto es mayor a los 2 años, donde no hay sustitutos (Andresen y Havnes). & Ya están (primera etapa por edad pendiente) \\
+5 & \textbf{Cuidado de todos los hijos}: madres cuyo único hijo pequeño queda cubierto frente a madres con hijos de otras edades & Liberar a un hijo no basta si queda otro sin cuidado (Gelbach; Martínez y Perticará). Ojo: casi todas tienen un solo hijo menor de 5, así que hay poco poder. & Ya están \\
+6 & \textbf{Calidad del empleo}: dependiente o independiente, tipo de contrato, tamaño de la empresa & Solo Duletzki y Lim lo miden. Para no condicionar en trabajar, se mide sobre todas las madres (cero si no trabaja). & Revisar qué trae la base de cotizaciones \\
+7 & \textbf{Retorno fiscal}: cotizaciones e impuestos adicionales frente al costo de un cupo & En Noruega los impuestos recuperan solo el 6\% del costo (Andresen y Havnes). No hay cálculo para América Latina. & Cotizaciones y rentas + costo por cupo de JUNJI e Integra \\
+8 & \textbf{Efectos en UV vecinas} & Nadie mide derrames entre barrios: casi todos usan municipios o unidades más grandes. Un jardín también atiende niños de otras UV. & Ya están (geografía de UV) \\
+\bottomrule
+\end{xltabular}}
+
+
+\end{document}

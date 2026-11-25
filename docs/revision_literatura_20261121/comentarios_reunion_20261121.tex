@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.2cm,top=2cm,bottom=2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\input{estilo_lit.tex}
+
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\setlist{itemsep=2pt, topsep=3pt, leftmargin=1.3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{graytext}{Comentarios de la reunión de literatura}}
+\fancyhead[R]{\small\textcolor{graytext}{21/11/2026}}
+\fancyfoot[C]{\small\textcolor{graytext}{\thepage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtcolorbox{nota}{colback=bgpanel, colframe=steel, boxrule=0.5pt, arc=2pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt}
+\newcommand{\lit}{\textbf{\textcolor{navy}{Literatura.}}~}
+\newcommand{\como}{\textbf{\textcolor{navy}{Cómo.}}~}
+
+\begin{document}
+
+{\LARGE\bfseries\textcolor{navy}{Comentarios de la reunión de literatura}}\par\vspace{2pt}
+{\small\textcolor{graytext}{Reunión con Andrés, 21 de noviembre de 2026. Cada punto parte del comentario de la reunión y lo conecta con los papers de la revisión.}}
+
+% ---------------------------------------------------------------------
+\section{Tratamiento continuo: de $n$ a $n+1$ centros}
+\begin{nota}
+Ver cómo cambian los resultados en las UV que pasan de 1 a 2, de 2 a 3, de 3 a 4 centros. El tratamiento es pasar de $n$ a $n+1$ centros.
+\end{nota}
+\lit Bauernschuster et al. (2016) y Wood y Neels usan la cobertura como variable continua con TWFE. Kleven et al. y Duletzki y Lim la convierten en un evento (saltos de 20 pp y de más de 5 pp). Cabrera-H. y Márquez-P. usan el estimador de de Chaisemartin y D'Haultf{\oe}uille, que permite tratamientos que no son 0/1 y que suben más de una vez. Havnes y Mogstad y Kleven et al. muestran que los cupos nuevos pueden reemplazar cuidado que ya existía.
+
+\como Estimador de de Chaisemartin y D'Haultf{\oe}uille con el número de centros como tratamiento, o un DiD apilado por cada salto de $n$ a $n+1$.
+
+% ---------------------------------------------------------------------
+\section{Robustez: solo UV alguna vez tratadas}
+\begin{nota}
+Como robustez, estimar usando solamente las UV que alguna vez reciben un jardín.
+\end{nota}
+\lit El problema común de los papers sin experimento es dónde se abren los jardines: en Rindfuss et al., sin efectos fijos de municipio el signo se da vuelta. Kleven et al. y Duletzki y Lim usan como control áreas nunca tratadas; Duletzki y Lim además las emparejan con las tratadas.
+
+\como Usar como control las UV que reciben su jardín más tarde: con Sun y Abraham, la última cohorte tratada; con Callaway y Sant'Anna, las aún no tratadas.
+
+% ---------------------------------------------------------------------
+\section{Segundo canal de fertilidad: tener un segundo hijo}
+\begin{nota}
+Usar como resultado tener un segundo hijo, sobre toda la muestra.
+\end{nota}
+\lit El canal 2 (sube el costo de oportunidad de tener otro hijo) actúa sobre mujeres que ya son madres. Cabrera-H. y Márquez-P. encuentran que cae la fertilidad de segundos hijos y siguientes. Lee y Liu, que las mujeres de 30 a 34 tienen menos segundos y terceros hijos. Bauernschuster et al. (2016) encuentran lo contrario: suben los segundos (+4\%) y terceros (+7\%), medidos por cada 1.000 mujeres, sin condicionar en tener hijos. Rindfuss et al. y Wood y Neels, en cambio, miden el riesgo de un segundo hijo solo entre las que ya tienen uno.
+
+\como Resultado ``tuvo su segundo hijo ese año'', con cero para el resto de las mujeres de la muestra.
+
+% ---------------------------------------------------------------------
+\section{Calidad del empleo: cambios de empleador}
+\begin{nota}
+Usar los cambios de empleador como resultado de calidad del empleo.
+\end{nota}
+\lit Duletzki y Lim son los únicos que miden calidad: con más sala cuna, las madres trabajan más a tiempo completo, con mayor salario diario y en mejores empresas. Kleven et al. no encuentran efectos en el empleo ni en los ingresos de las madres; Martínez y Perticará, tampoco en meses, horas ni ingreso.
+
+\como Con el RUT del empleador en las cotizaciones, medido sobre todas las madres (cero si no trabaja).
+
+% ---------------------------------------------------------------------
+\section{Primera etapa en las UV vecinas}
+\begin{nota}
+Estimar el efecto de primera etapa (matrícula) en las UV vecinas.
+\end{nota}
+\lit Ningún paper mide derrames entre barrios: casi todos usan municipios, condados o provincias. Fuera de los experimentos, nadie trabaja a nivel de barrio.
+
+\como Para UV sin jardín propio, el evento es la apertura en una UV vecina; el resultado, la matrícula de sus niños.
+
+% ---------------------------------------------------------------------
+\section{Decisiones de la familia: datos de matrícula por jardín}
+\begin{nota}
+Investigar las decisiones de la familia: ¿se cambian de jardín? ¿a qué jardín se cambian? ¿salen de su UV? Aprovechar los datos de matrícula por jardín.
+\end{nota}
+\lit Lo que reemplaza el jardín define su efecto en el empleo. Havnes y Mogstad: los cupos nuevos reemplazaron cuidado informal. Kleven et al.: por cada punto de cobertura, el uso de jardín sube 0,36 pp y el cuidado de familiares cae 0,35 pp. Martínez y Perticará: la asistencia sube 29 pp, pero el cuidado por terceros solo 5,9 pp. Estos papers lo miden con encuestas o coberturas agregadas, no siguiendo a cada niño.
+
+\como Seguir a cada niño en la matrícula: si estaba en otro jardín antes de la apertura, en cuál, y si ese jardín estaba en su UV o fuera.
+
+\end{document}

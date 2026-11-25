@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,landscape,margin=1.2cm,top=1.2cm,bottom=1.1cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{array,tikz}
+\input{estilo_lit.tex}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\arrayrulecolor{steellight}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\titulo}[2]{{\Large\textbf{\textcolor{navy}{#1}}}\par\vspace{2pt}{\small\textcolor{graytext}{#2}}\par\vspace{8pt}}
+\begin{document}
+
+% ---------------------------------------------------------------- 1
+\titulo{Mapa 1. Región $\times$ método}{Cada sello es un paper; el color y el símbolo indican el resultado. Las celdas grises no tienen estudios.}
+{\large\textbf{\textcolor{steel}{A. Empleo materno}}}\par\vspace{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|}
+\hline
+ & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Experimento}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize RD / variables\newline instrumentales}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize DiD clásico\newline (2 grupos o intensidad)}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize DiD escalonado\newline o apilado}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Efectos fijos /\newline correlacional}} \\ \hline
+\textbf{\textcolor{navy}{Nórdicos}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Andresen-Havnes 2019} & \cellcolor{white}\chipnul{Havnes-Mogstad 2011} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} \\ \hline
+\textbf{\textcolor{navy}{Europa continental}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipmix{Goux-Maurin 2010}\par\vspace{2pt}\chippos{Bauernschuster-Schlotter 2015} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipnul{Kleven et al. 2024}\par\vspace{2pt}\chippos{Duletzki-Lim 2026} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} \\ \hline
+\textbf{\textcolor{navy}{Sur de Europa}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Carta-Rizzica 2018} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Del Boca 2002} \\ \hline
+\textbf{\textcolor{navy}{Norteamérica}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Gelbach 2002\,\topcinco} & \cellcolor{white}\chippos{Baker et al. 2008\,\topcinco} & \cellcolor{white}\chippos{Lee-Liu 2024} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} \\ \hline
+\textbf{\textcolor{navy}{América Latina}} & \cellcolor{white}\chippos{Martínez-Perticará 2017}\par\vspace{2pt}\chippos{Hojman-López Boo 2022}\par\vspace{2pt}\chipnul{Attanasio et al. 2025} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Berlinski-Galiani 2007} & \cellcolor{white}\chipyo{Este proyecto} & \cellcolor{white}\chipnul{Encina-Martínez 2009} \\ \hline
+\end{tabular}
+\par\vspace{2pt}
+{\scriptsize\textcolor{graytext}{Los nulos están donde el jardín reemplazó cuidado que ya existía (abuelos en Austria y Brasil, cuidado informal en Noruega en los 70). En América Latina casi todo es experimento o encuesta.}}
+\par\vspace{8pt}
+{\large\textbf{\textcolor{steel}{B. Fertilidad}}} {\small\textcolor{graytext}{(ninguno en revista top 5)}}\par\vspace{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|>{\raggedright\arraybackslash}p{4.15cm}|}
+\hline
+ & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Experimento}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize RD / variables\newline instrumentales}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize DiD clásico\newline (2 grupos o intensidad)}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize DiD escalonado\newline o apilado}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Efectos fijos /\newline correlacional}} \\ \hline
+\textbf{\textcolor{navy}{Nórdicos}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Mörk et al. 2013} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Rindfuss et al. 2010} \\ \hline
+\textbf{\textcolor{navy}{Europa continental}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipnul{Goux-Maurin 2010} & \cellcolor{white}\chippos{Bauernschuster et al. 2016} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Wood-Neels 2019} \\ \hline
+\textbf{\textcolor{navy}{Sur de Europa}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chippos{Del Boca 2002} \\ \hline
+\textbf{\textcolor{navy}{Norteamérica}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipmix{Lee-Liu 2024} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} \\ \hline
+\textbf{\textcolor{navy}{América Latina}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipneg{Cabrera-Márquez 2025}\par\vspace{2pt}\chipyo{Este proyecto} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} \\ \hline
+\end{tabular}
+\par\vspace{2pt}
+{\scriptsize\textcolor{graytext}{Los positivos están en Europa nórdica y continental. Fuera de Europa el resultado cambia: negativo en México, mixto en Quebec. En América Latina no hay estudios de jardín y fertilidad; el de México es sobre jornada escolar.}}
+\par\vspace{6pt}{\footnotesize \textbf{Resultado:} \sympos{} positivo \quad \symnul{} nulo \quad \symneg{} negativo \quad \symmix{} mixto o heterogéneo \quad \topcinco{} revista top 5 \quad \chipyo{Este proyecto}}
+
+\newpage
+% ---------------------------------------------------------------- 3
+\titulo{Mapa 2. Tipo de política $\times$ región}{Ambos resultados: E = empleo materno, F = fertilidad.}
+\renewcommand{\arraystretch}{2.0}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{4.1cm}|>{\raggedright\arraybackslash}p{4.1cm}|}
+\hline
+ & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Nórdicos}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Europa continental}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Sur de Europa}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize Norteamérica}} & \centering\arraybackslash\textbf{\textcolor{navy}{\footnotesize América Latina}} \\ \hline
+\textbf{\textcolor{navy}{Sala cuna\newline (menores de 3)}} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Andresen-Havnes 2019} & \cellcolor{white}\chipdos{{\tiny\,F}\sympos}{}{Bauernschuster et al. 2016}\par\vspace{2pt}\chipdos{{\tiny\,F}\sympos}{}{Wood-Neels 2019}\par\vspace{2pt}\chipdos{{\tiny E}\sympos}{}{Duletzki-Lim 2026} & \cellcolor{white}\chipdos{{\tiny E}\sympos{\tiny\,F}\sympos}{}{Del Boca 2002} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipdos{{\tiny E}\symnul}{}{Encina-Martínez 2009}\par\vspace{2pt}\chipdos{{\tiny E}\symnul}{}{Attanasio et al. 2025} \\ \hline
+\textbf{\textcolor{navy}{Jardín / preescolar\newline (2 a 6 años)}} & \cellcolor{white}\chipdos{{\tiny E}\symnul}{}{Havnes-Mogstad 2011} & \cellcolor{white}\chipdos{{\tiny E}\symmix{\tiny\,F}\symnul}{}{Goux-Maurin 2010}\par\vspace{2pt}\chipdos{{\tiny E}\sympos}{}{Bauernschuster-Schlotter 2015} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Carta-Rizzica 2018} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Gelbach 2002\,\topcinco} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Berlinski-Galiani 2007} \\ \hline
+\textbf{\textcolor{navy}{Cuidado amplio\newline (0 a 5, universal)}} & \cellcolor{white}\chipdos{{\tiny\,F}\sympos}{}{Rindfuss et al. 2010} & \cellcolor{white}\chipdos{{\tiny E}\symnul}{}{Kleven et al. 2024} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Baker et al. 2008\,\topcinco}\par\vspace{2pt}\chipdos{{\tiny E}\sympos{\tiny\,F}\symmix}{}{Lee-Liu 2024} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Hojman-López Boo 2022}\par\vspace{2pt}\chipyo{Este proyecto} \\ \hline
+\textbf{\textcolor{navy}{Precio\newline (tope de tarifas)}} & \cellcolor{white}\chipdos{{\tiny\,F}\sympos}{}{Mörk et al. 2013} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} \\ \hline
+\textbf{\textcolor{navy}{Jornada extendida o\newline después del colegio}} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{bgpanel}\centering\arraybackslash\textcolor{graytext}{\scriptsize sin estudios} & \cellcolor{white}\chipdos{{\tiny E}\sympos}{}{Martínez-Perticará 2017}\par\vspace{2pt}\chipdos{{\tiny\,F}\symneg}{}{Cabrera-Márquez 2025} \\ \hline
+\end{tabular}
+\par\vspace{8pt}{\footnotesize \textbf{Resultado:} \sympos{} positivo \quad \symnul{} nulo \quad \symneg{} negativo \quad \symmix{} mixto o heterogéneo \quad \topcinco{} revista top 5 \quad \chipyo{Este proyecto}}
+\par\vspace{6pt}
+{\footnotesize\textcolor{graytext}{\textbf{Se lee así:} la mayoría estudia expansiones de cupos (sala cuna o jardín); solo uno estudia precio (Suecia) y dos estudian jornada extendida o cuidado después del colegio (México y Chile). En sala cuna el empleo va desde efectos grandes (Noruega, niños de 2 años) hasta nulos (Brasil, donde cuidaban las abuelas): otra vez depende de qué cuidado reemplaza el jardín.}}
+
+\newpage
+% ---------------------------------------------------------------- 4
+\titulo{Mapa 3. Cómo cambió la metodología en el tiempo}{Cada sello es un paper, ubicado según su año de publicación y su método. E = resultado en empleo materno, F = resultado en fertilidad.}
+\vspace{6pt}
+\hspace*{2.6cm}\begin{tikzpicture}[yscale=1.3]
+\draw[steellight, line width=0.3pt] (0,9.20) -- (16.74,9.20);
+\node[anchor=east, align=right, font=\footnotesize\bfseries, text=navy] at (-0.2,10.00) {Experimento};
+\draw[steellight, line width=0.3pt] (0,7.20) -- (16.74,7.20);
+\node[anchor=east, align=right, font=\footnotesize\bfseries, text=navy] at (-0.2,8.20) {RD / variables\\instrumentales};
+\draw[steellight, line width=0.3pt] (0,4.60) -- (16.74,4.60);
+\node[anchor=east, align=right, font=\footnotesize\bfseries, text=navy] at (-0.2,5.90) {DiD clásico\\(2 grupos o intensidad)};
+\draw[steellight, line width=0.3pt] (0,2.00) -- (16.74,2.00);
+\node[anchor=east, align=right, font=\footnotesize\bfseries, text=navy] at (-0.2,3.30) {DiD escalonado\\o apilado};
+\draw[steellight, line width=0.3pt] (0,0.00) -- (16.74,0.00);
+\node[anchor=east, align=right, font=\footnotesize\bfseries, text=navy] at (-0.2,1.00) {Efectos fijos /\\correlacional};
+\draw[graytext!40, line width=0.3pt, dashed] (0.00,0) -- (0.00,10.80);
+\node[font=\scriptsize, text=graytext, anchor=north] at (0.00,-0.05) {2000};
+\draw[graytext!40, line width=0.3pt, dashed] (3.10,0) -- (3.10,10.80);
+\node[font=\scriptsize, text=graytext, anchor=north] at (3.10,-0.05) {2005};
+\draw[graytext!40, line width=0.3pt, dashed] (6.20,0) -- (6.20,10.80);
+\node[font=\scriptsize, text=graytext, anchor=north] at (6.20,-0.05) {2010};
+\draw[graytext!40, line width=0.3pt, dashed] (9.30,0) -- (9.30,10.80);
+\node[font=\scriptsize, text=graytext, anchor=north] at (9.30,-0.05) {2015};
+\draw[graytext!40, line width=0.3pt, dashed] (12.40,0) -- (12.40,10.80);
+\node[font=\scriptsize, text=graytext, anchor=north] at (12.40,-0.05) {2020};
+\draw[graytext!40, line width=0.3pt, dashed] (15.50,0) -- (15.50,10.80);
+\node[font=\scriptsize, text=graytext, anchor=north] at (15.50,-0.05) {2025};
+\draw[graytext, line width=0.4pt] (0,0) -- (16.74,0);
+\node[anchor=west, inner sep=0pt] at (10.54,10.30) {\chipdos{{\tiny E}\sympos}{}{Martínez-Perticará 2017}};
+\node[anchor=west, inner sep=0pt] at (13.64,9.75) {\chipdos{{\tiny E}\sympos}{}{Hojman-López Boo 2022}};
+\node[anchor=west, inner sep=0pt] at (15.50,10.30) {\chipdos{{\tiny E}\symnul}{}{Attanasio et al. 2025}};
+\node[anchor=west, inner sep=0pt] at (1.24,8.70) {\chipdos{{\tiny E}\sympos}{}{Gelbach 2002\,\topcinco}};
+\node[anchor=west, inner sep=0pt] at (6.20,8.70) {\chipdos{{\tiny E}\symmix}{{\tiny\,F}\symnul}{Goux-Maurin 2010}};
+\node[anchor=west, inner sep=0pt] at (9.30,8.15) {\chipdos{{\tiny E}\sympos}{}{Bauernschuster-Schlotter 2015}};
+\node[anchor=west, inner sep=0pt] at (11.16,8.70) {\chipdos{{\tiny E}\sympos}{}{Carta-Rizzica 2018}};
+\node[anchor=west, inner sep=0pt] at (11.78,7.60) {\chipdos{{\tiny E}\sympos}{}{Andresen-Havnes 2019}};
+\node[anchor=west, inner sep=0pt] at (4.34,6.70) {\chipdos{{\tiny E}\sympos}{}{Berlinski-Galiani 2007}};
+\node[anchor=west, inner sep=0pt] at (4.96,6.15) {\chipdos{{\tiny E}\sympos}{}{Baker et al. 2008\,\topcinco}};
+\node[anchor=west, inner sep=0pt] at (6.82,5.60) {\chipdos{{\tiny E}\symnul}{}{Havnes-Mogstad 2011}};
+\node[anchor=west, inner sep=0pt] at (8.06,5.05) {\chipdos{}{{\tiny\,F}\sympos}{Mörk et al. 2013}};
+\node[anchor=west, inner sep=0pt] at (9.92,6.70) {\chipdos{}{{\tiny\,F}\sympos}{Bauernschuster et al. 2016}};
+\node[anchor=west, inner sep=0pt] at (14.88,4.10) {\chipdos{{\tiny E}\symnul}{}{Kleven et al. 2024}};
+\node[anchor=west, inner sep=0pt] at (14.88,3.55) {\chipdos{{\tiny E}\sympos}{{\tiny\,F}\symmix}{Lee-Liu 2024}};
+\node[anchor=west, inner sep=0pt] at (15.50,3.00) {\chipdos{}{{\tiny\,F}\symneg}{Cabrera-Márquez 2025}};
+\node[anchor=west, inner sep=0pt] at (16.12,2.45) {\chipdos{{\tiny E}\sympos}{}{Duletzki-Lim 2026}};
+\node[anchor=west, inner sep=0pt] at (16.12,1.90) {\chipyo{Este proyecto}};
+\node[anchor=west, inner sep=0pt] at (1.24,1.50) {\chipdos{{\tiny E}\sympos}{{\tiny\,F}\sympos}{Del Boca 2002}};
+\node[anchor=west, inner sep=0pt] at (5.58,1.50) {\chipdos{{\tiny E}\symnul}{}{Encina-Martínez 2009}};
+\node[anchor=west, inner sep=0pt] at (6.20,0.95) {\chipdos{}{{\tiny\,F}\sympos}{Rindfuss et al. 2010}};
+\node[anchor=west, inner sep=0pt] at (11.78,1.50) {\chipdos{}{{\tiny\,F}\sympos}{Wood-Neels 2019}};
+\end{tikzpicture}
+\par\vspace{14pt}{\footnotesize \textbf{Resultado:} \sympos{} positivo \quad \symnul{} nulo \quad \symneg{} negativo \quad \symmix{} mixto o heterogéneo \quad \topcinco{} revista top 5 \quad \chipyo{Este proyecto}}
+\par\vspace{6pt}
+{\footnotesize\textcolor{graytext}{\textbf{Se lee así:} hasta 2019 dominan el RD o IV por fecha de nacimiento y el DiD de dos grupos, casi siempre con censos y encuestas (salvo los nórdicos, que usan registros). Desde 2020 aparece el DiD escalonado o apilado con registros administrativos y nunca tratados como control. Los experimentos en América Latina empiezan en 2017.}}
+\end{document}

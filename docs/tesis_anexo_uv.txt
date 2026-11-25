@@ -1,0 +1,18 @@
+%==============================================================%
+% PÁRRAFO PARA LA SECCIÓN DE DATOS
+%==============================================================%
+
+Lo segundo requiere ubicar a cada mujer en una UV de 2024 en todos los años. El RSH registra, para cada persona, el identificador de su UV en ese año. Desde 2022, el Ministerio estandarizó este registro y los identificadores coinciden con los de la cartografía oficial de UV, por lo que cada uno se asigna directamente a una UV de 2024. Antes de 2022, los identificadores del RSH no coinciden con los de la cartografía y no existe una tabla oficial de equivalencias. Para esos años, la correspondencia se construye hacia atrás desde 2022: cada identificador de un año se asigna a la UV de 2024 en la que vive, al año siguiente, la mayor parte de las personas registradas con él. En 2014 y 2015 no hay un registro confiable de la UV, por lo que se usa la UV de 2016 de cada mujer. Así, cada mujer queda ubicada cada año en una UV de 2024, y si se muda, cambia de UV. El detalle se presenta en el Anexo X.
+
+
+%==============================================================%
+\section*{Anexo X. Asignación de la unidad vecinal de residencia}
+%==============================================================%
+
+El RSH registra para cada persona el identificador de la UV en la que vive cada año. Desde 2022, ese identificador coincide con el de los mapas oficiales de UV, y cada UV del mapa se asigna a la UV de 2024 con la que comparte la mayor superficie. Antes de 2022, los identificadores del RSH no coinciden con los de los mapas y no existe una tabla oficial de equivalencias. El problema está en el identificador, no en la ubicación de las personas.
+
+Para 2016--2021, la correspondencia se construye hacia atrás, un año a la vez, desde 2022. Para cada identificador del año $t$, se observa en qué UV de 2024 viven sus personas en $t+1$, y el identificador se asigna a la UV que concentra más personas. Por ejemplo, si el identificador A tiene 10 personas en 2021 y, en 2022, 8 viven en la UV 105 y 2 en la UV 107, A se asigna a la UV 105. La asignación de 2021 se usa luego para 2020, y así hasta 2016. En 2014 y 2015 los registros provienen de la Ficha de Protección Social, que no registra la UV de forma confiable, por lo que se usa la UV de 2016 de cada mujer.
+
+Entre 2016 y 2020, casi todos los identificadores tienen una UV clara, que concentra al menos 70\% de sus personas. En 2021, cerca de 20\% no la tiene, porque algunas UV se dividen entre 2021 y 2022. En esos casos, todas las personas del identificador reciben la UV más frecuente, y las que viven en la otra parte pueden quedar con el tratamiento mal asignado entre 2016 y 2021.
+
+Como validación, entre 4\% y 9\% de las mujeres cambia de UV cada año, y casi todas ellas (99\%) también cambian de identificador en el RSH. La excepción es 2022, cuando 23\% cambia de UV, en parte por la división de UV recién descrita. Esta proporción es similar en las UV tratadas (25,9\%) y en las de control (26,3\%).

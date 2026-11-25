@@ -1,0 +1,45 @@
+%==============================================================%
+\section{Limitaciones}
+%==============================================================%
+
+Esta sección distingue dos tipos de limitaciones. La primera parte describe extensiones que no alcanzan a abordarse en esta tesis y que se abordarán en una versión posterior del trabajo. La segunda parte describe limitaciones propias del estudio, que no se resuelven con estimaciones adicionales: unas provienen del diseño y otras de los datos disponibles.
+
+\subsection{Extensiones}
+
+Los resultados abren tres preguntas que esta tesis no responde.
+
+\textbf{¿Por qué y para quién funciona el jardín?} El efecto estimado corresponde al acceso a un jardín en la unidad vecinal y no a su uso. Un primer paso es seguir a cada madre en sus decisiones de cuidado: si matricula a su hijo, en qué jardín lo hace y si lo cambia cuando se abre uno más cercano. Esto permitiría pasar del efecto del acceso al efecto del uso. Un segundo paso es estimar el efecto sobre el ingreso laboral, incluidos los ceros, de las madres que ya trabajaban en 2014. Como 2014 es anterior a todas las aperturas, este subgrupo queda definido por una característica que el tratamiento no pudo afectar. La estimación seguiría a las mismas mujeres, con efectos fijos de mujer y la unidad vecinal fija en la de 2014.
+
+\textbf{¿Hasta dónde llega el efecto?} Las madres pueden usar jardines fuera de su unidad vecinal. Por eso, una extensión natural es estimar el efecto de las aperturas sobre las unidades vecinales colindantes. Además, un jardín no representa la misma oferta en todos los territorios, ya que su peso depende de cuántas madres viven cerca. Se estimará la heterogeneidad del efecto según el tamaño de la unidad vecinal y entre zonas rurales y urbanas.
+
+\textbf{¿Estamos midiendo bien la fertilidad?} El resultado de fertilidad usado en esta tesis es un indicador de si la mujer tuvo un hijo en el año. Una versión posterior estimará el efecto sobre el número de nacimientos y sobre la tasa de natalidad de la unidad vecinal.
+
+\subsection{Limitaciones del estudio}
+
+\textbf{Diseño.} Las unidades vecinales donde se abren jardines no se eligen al azar. La identificación descansa en el supuesto de tendencias paralelas: sin la apertura, el empleo de las madres de las unidades vecinales tratadas habría evolucionado igual que el de las nunca tratadas. Los coeficientes previos a la apertura no rechazan este supuesto, pero el grupo agrupado $k \leq -5$ y el análisis de sensibilidad de Rambachan y Roth (2023) muestran cuánto dependen las conclusiones de él. En segundo lugar, los efectos de largo plazo ($k = 8$ y $k = 9$) se identifican solo con las cohortes de 2015 y 2016, por lo que son menos precisos y menos representativos que los de los primeros años. Por último, el estudio evalúa aperturas puntuales de jardines públicos gratuitos para niños de 0 a 4 años. No evalúa una política universal ni la sala cuna que hoy financia el empleador, que solo cubre a trabajadoras formales y cuyo costo recae en la contratación de mujeres. Los resultados informan sobre la expansión de la oferta pública, no sobre cambios en el financiamiento.
+
+\textbf{Datos.} Los registros administrativos solo registran el empleo formal. Si el jardín permite a algunas madres pasar del trabajo informal al formal, o trabajar informalmente, ese cambio no se observa. Tampoco se observan las alternativas de cuidado disponibles antes de la apertura, como jardines privados o el cuidado de familiares. Por eso, el efecto estimado es neto: compara el jardín público con lo que cada madre ya tenía. Las madres que solo cambian a su hijo de un jardín privado al público no cambian su situación laboral, lo que reduce el efecto promedio. Finalmente, antes de 2022 la unidad vecinal de residencia se asigna mediante una correspondencia entre cartografías. Como algunas unidades vecinales se dividen entre 2021 y 2022, el tratamiento puede quedar mal asignado para una parte de las mujeres de esas unidades.
+
+
+%==============================================================%
+\section{Discusión e implicancias de política}
+%==============================================================%
+
+Chile discute hoy cómo ampliar el acceso al cuidado infantil. La Ley de Sala Cuna Universal se encuentra en tramitación en el Senado, y la Ley Chile Cuida, promulgada en febrero de 2026, crea el Sistema Nacional de Apoyos y Cuidados. Ambas exigirán decisiones concretas sobre dónde invertir. Esta tesis aporta evidencia sobre una de esas decisiones: qué ocurre con las madres cuando se abre un jardín público cerca de su hogar.
+
+Los resultados muestran que la oferta local de cuidado infantil afecta el empleo femenino. La apertura de un jardín aumenta la matrícula en 3 puntos porcentuales y el empleo formal de las madres en cerca de 1 punto porcentual. El ingreso laboral promedio, incluidos los ceros, también aumenta. El efecto en empleo es gradual: es de 0,6 puntos en los primeros cinco años y de 1,6 puntos entre el quinto y el noveno año. Por lo tanto, una política de expansión debe evaluarse en un horizonte largo y no por sus efectos en el primer año. Además, en la muestra de todas las mujeres el efecto en empleo es cerca de la mitad del observado en las madres. Este patrón es consistente con que el efecto opere a través del cuidado infantil y no de un cambio general en el mercado laboral del barrio.
+
+La evidencia también sugiere dónde invertir. La cobertura de sala cuna alcanza solo 26,6\% en 2025, frente a 38\% en el promedio de la OCDE (OECD, 2025). Más de la mitad de los niños en la lista de espera de JUNJI espera un cupo de sala cuna. Además, 116 mil solicitudes de sala cuna realizadas en el control de niño sano no recibieron respuesta oportuna (Observatorio Niñez de Fundación Colunga, 2026). Al mismo tiempo, el presupuesto de educación parvularia de 2026 se redujo 1,5\% real (Holz, 2025), y en 2024 cerraron 69 jardines JUNJI, en un contexto que la propia institución atribuye a la transición demográfica (Soto, 2026). En este contexto, los recursos deberían concentrarse en los territorios con déficit de oferta, donde un jardín adicional tiene más probabilidades de ser usado y, por lo tanto, de afectar el empleo de las madres.
+
+Por último, los resultados moderan las expectativas sobre la fertilidad. La apertura de un jardín no tiene un efecto significativo sobre la probabilidad de tener un hijo. Con una tasa global de fecundidad de 1,17 (OCDE, 2025), la expansión del cuidado infantil puede apoyar el empleo de las madres, pero por sí sola no bastaría para revertir la caída de la natalidad.
+
+
+%==============================================================%
+\section{Conclusión}
+%==============================================================%
+
+Esta tesis estudia si la apertura de un jardín infantil público aumenta el empleo y los ingresos de las madres y si cambia su fertilidad. Para ello, combina las aperturas georreferenciadas de jardines JUNJI e Integra con registros administrativos individuales de las mujeres del Registro Social de Hogares, a nivel de unidad vecinal. La estrategia empírica es un diseño de diferencias en diferencias con adopción escalonada, estimado con el método de Sun y Abraham (2021), que compara unidades vecinales que reciben su primer jardín público en distintos años con unidades vecinales que nunca lo reciben.
+
+Los resultados son tres. Primero, la apertura aumenta la matrícula en 3 puntos porcentuales, un alza de 9,5\% respecto del nivel previo. Segundo, el empleo formal de las madres aumenta en cerca de 1 punto porcentual (1,8\%), de forma gradual, y el ingreso laboral promedio, incluidos los ceros, aumenta en 11 mil pesos mensuales de 2024 (3,8\%). Tercero, no se encuentra un efecto significativo sobre la fertilidad.
+
+Hasta donde sabemos, este es el primer estudio para Chile y América Latina que estima estos efectos a nivel de unidad vecinal, una geografía mucho más fina que la comuna. Las próximas extensiones apuntan a seguir las decisiones de cuidado de cada madre y a medir el alcance territorial del efecto. En un momento en que el país discute la sala cuna universal, estos resultados indican que acercar la oferta pública de cuidado a las madres aumenta su empleo, y que la ubicación de los nuevos jardines importa.

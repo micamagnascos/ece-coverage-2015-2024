@@ -1,0 +1,514 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\definecolor{navy}{HTML}{1D3A6E}
+\definecolor{fuente}{HTML}{555555}
+\newcommand{\fuente}[1]{\par\vspace{2pt}{\footnotesize\color{fuente}\textbf{Fuente:} #1\par}}
+\newcommand{\nota}[1]{{\footnotesize\color{fuente}\textbf{Nota:} #1\par}}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=2pt}
+
+\begin{document}
+
+{\Large\bfseries\color{navy} Cifras de contexto: educación parvularia pública en Chile, 2014--2024\par}
+\vspace{4pt}
+{\small Insumo para el capítulo de contexto de la tesis. Micaella Magnasco. Noviembre 2026.\par}
+\vspace{6pt}
+
+Este documento reúne cifras sobre la educación parvularia en Chile entre 2015 y 2024, en dos partes:
+
+\begin{itemize}
+\item \textbf{Parte I (Sección~\ref{sec:parte1}): cifras oficiales y publicadas.} Vienen de los Informes de Caracterización de la Subsecretaría de Educación Parvularia (SdEP), de la CASEN y de otras publicaciones. No las calculamos nosotros: las transcribimos de los documentos y citamos la tabla de origen.
+\item \textbf{Parte II (Sección~\ref{sec:parte2}): cálculos propios.} Los hicimos con las bases que JUNJI e Integra entregaron por solicitudes de transparencia y con el panel de la tesis. Se calculan con \texttt{docs/cifras\_contexto/cifras\_contexto.py}, que también guarda las tablas en \texttt{.csv}.
+\end{itemize}
+
+Cada cifra indica su fuente con un código ([A], [B], \ldots) que se describe en la tabla de fuentes.
+
+\textbf{Universo JUNJI.} Salvo que se diga otra cosa, las cifras de JUNJI excluyen los programas Educación para la Familia, Jardín Estacional y Transitorio, igual que el tratamiento de la tesis. Incluyen administración directa, VTF, alternativos y convenio de alimentación.
+
+\section*{Fuentes}\label{sec:fuentes}
+
+{\footnotesize
+\begin{xltabular}{\linewidth}{@{}l X l@{}}
+\toprule
+Código & Descripción y origen & Período \\
+\midrule
+\endhead
+\multicolumn{3}{@{}l}{\textbf{Parte I. Fuentes oficiales y publicadas}} \\
+{[}J{]} & \textbf{SdEP (2018), Informe de Caracterización de la Educación Parvularia 2018} (\texttt{docs/literature/caracterizacion-EP-2018-2.pdf}). Tablas 4 (matrícula por dependencia), 8 (cobertura por edad), 18 (matrícula por subnivel) y 19 (cobertura por subnivel). Base de Datos Oficial de Matrícula de Educación Parvularia, Centro de Estudios MINEDUC; población: estimaciones y proyecciones INE 1992--2050 con base 2017. No incluye matrícula de jardines privados; sí incluye escuelas especiales. & 2012--2018 \\
+{[}K{]} & \textbf{SdEP (2024), Informe de Caracterización de Educación Parvularia 2024} (\texttt{docs/literature/informe-de-caracterizacion\_2024-1.pdf}). Tablas 3, 6, 8, 10, 16, 18, 20 y 21, y nota al pie 11. Matrícula oficial de agosto; asistencia según bases de JUNJI, Integra y SIGE. No incluye jardines particulares pagados sin autorización de funcionamiento. & 2019--2024 \\
+{[}L{]} & \textbf{SdEP (2025), Nota técnica: Cobertura en Educación Parvularia. Informe de Caracterización de la Educación Parvularia 2024}, Tabla 1: matrícula, población proyectada y cobertura por nivel. Fuente de la tabla: Informes de Caracterización 2018--2024, bases de matrícula oficiales (Centro de Estudios MINEDUC) y proyecciones INE con base 2017. & 2018--2024 \\
+{[}H{]} & \textbf{Gráfico del profesor a partir de la CASEN 1990--2024} (Ministerio de Desarrollo Social y Familia), ponderado con el factor de expansión. & 1990--2024 \\
+{[}I{]} & \textbf{Cifras publicadas citadas en el Informe 2 de Desafíos} (\texttt{Trabajo Desafíos/informe2/informe2.tex}). Son fuentes secundarias: hay que verificarlas en el documento original antes de citarlas en la tesis. & varios \\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Parte II. Bases de transparencia y del proyecto (cálculos propios)}} \\
+{[}A{]} & \textbf{Panel UV $\times$ año de la tesis} (\texttt{data/final/base\_cobertura\_cp.dta}). Construido a partir de las bases de establecimientos de JUNJI (\texttt{data/raw/junji.xlsx}, bases estadísticas mensuales de JUNJI) y de Integra (\texttt{data/raw/raw\_integra/}), con el año de apertura corregido usando los paneles de transparencia [B] y [E] (\texttt{code/build/00\_primer\_anio\_paneles.py}). Cuenta los centros con coordenadas que funcionan en 2024, según su año de apertura. & 2014--2024 \\
+{[}B{]} & \textbf{JUNJI, solicitud de transparencia SAIP 5325} (\texttt{data/raw/raw\_junji/SAIP\_5325 (2009-).xlsx}). Capacidad y matrícula por establecimiento, grupo y nivel. No trae los años 2021 y 2022. & 2009--2020, 2023 \\
+{[}C{]} & \textbf{JUNJI, solicitud de transparencia SAIP 5446}, hoja \texttt{Maestro\_UE} (\texttt{data/raw/raw\_junji/SAIP\_5446.xlsx}). Maestro de unidades educativas con capacidad por nivel y número de matriculados. Se usan solo los centros en estado ``Con inicio de funcionamiento''. & 2024 \\
+{[}D{]} & \textbf{Fundación Integra, solicitud de transparencia FU001T0001258} (\texttt{data/raw/raw\_integra/FU001T0001258\_\ldots.xlsx}). Capacidad y matrícula de jornada normal por establecimiento. Corte en noviembre de cada año, excepto 2024 (mayo). & 2010--2024 \\
+{[}E{]} & \textbf{Fundación Integra, solicitud de transparencia FUN001T0001559} (\texttt{data/raw/raw\_integra/FUN001T0001559\_\ldots.xlsx}). Matrícula por establecimiento, nivel y grupo, con coordenadas. Corte en noviembre. & 2015--2024 \\
+{[}F{]} & \textbf{JUNJI, solicitud de transparencia SAIP AJ010T0006789} (Oficio N.°~1823, 23/10/2026), archivo \texttt{Lista\_Espera.xlsx} (\texttt{Trabajo Desafíos/solicitud transparencia/}). Niños y niñas en lista de espera por establecimiento y nivel. & 2024--2026 \\
+{[}G{]} & \textbf{JUNJI, misma solicitud SAIP AJ010T0006789}: Metodología de Focalización Territorial (anexo de la Res. Exenta N.°~015/1029, 22/09/2025) y Minuta ``Herramientas de Focalización Territorial JUNJI'' (17/09/2026). & --- \\
+\bottomrule
+\end{xltabular}}
+
+
+\clearpage
+\section{Parte I. Cifras oficiales y publicadas}\label{sec:parte1}
+
+Esta parte usa solo cifras oficiales o publicadas. Cubren toda la educación parvularia (jardines y escuelas), no solo JUNJI e Integra. La serie 2012--2018 viene del informe SdEP 2018 [J] y la serie 2019--2024 del informe SdEP 2024 [K]. En los gráficos, la línea punteada vertical marca el cambio de informe.
+\subsection{Matrícula oficial por nivel}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Matrícula oficial & 2012 & 2015 & 2019 & 2024 & 2015$\rightarrow$2024 \\
+\midrule
+Sala cuna (menor + mayor) & 75.285 & 80.927 & 94.375 & 87.615 & +8,3\% \\
+Nivel medio (menor + mayor) & 208.419 & 224.213 & 248.678 & 215.555 & $-$3,9\% \\
+Transición (NT1 + NT2) & 431.874 & 470.898 & 473.761 & 407.764 & $-$13,4\% \\
+\midrule
+\textbf{Total} & \textbf{715.578} & \textbf{776.038} & \textbf{816.814} & \textbf{710.934} & \textbf{$-$8,4\%} \\
+\bottomrule
+\end{tabular}
+\fuente{2012 y 2015: [J], Tabla 18. 2019 y 2024: [K], Tablas 10 y 12. Detalle por subnivel y año en \texttt{o1\_matricula\_subnivel\_2012\_2024.csv}.}
+\end{center}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\linewidth]{fig/f6_sdep_matricula_nivel.png}
+\caption{Matrícula oficial de educación parvularia por nivel, 2012--2024}\label{fig:matsdep}
+\fuente{2012--2018: [J], Tabla 18. 2019--2024: [K], Tabla 10.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{La matrícula total crece hasta 2019 (816.814) y luego cae}, hasta 710.934 en 2024, un 8\% menos que en 2015.
+\item \textbf{La sala cuna es el único nivel que en 2024 está sobre su nivel de 2015} (+8\%). Cae fuerte en 2020 y se recupera de a poco; en 2024 todavía no vuelve al nivel de 2019.
+\item \textbf{La transición explica casi toda la caída} ($-$63 mil párvulos entre 2015 y 2024), en línea con la baja de la natalidad.
+\end{itemize}
+
+\subsection{Cobertura por subnivel}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Cobertura oficial (\%) & 2012 & 2015 & 2018 & 2019 & 2024 & 2015$\rightarrow$2024 (pp) \\
+\midrule
+Sala cuna menor & 9,3 & 9,9 & 11,7 & 12,1 & 9,3 & $-$0,6 \\
+Sala cuna mayor & 20,7 & 22,9 & 28,3 & 29,0 & 27,7 & +4,8 \\
+Medio menor & 27,5 & 30,2 & 33,4 & 35,8 & 32,6 & +2,4 \\
+Medio mayor & 54,8 & 60,6 & 65,1 & 65,5 & 58,1 & $-$2,5 \\
+NT1 & 83,8 & 89,9 & 89,5 & 93,4 & 82,1 & $-$7,8 \\
+NT2 & 94,0 & 95,5 & 95,4 & 93,2 & 91,8 & $-$3,7 \\
+\midrule
+\textbf{Total} & \textbf{47,9} & \textbf{51,9} & \textbf{54,8} & \textbf{56,2} & \textbf{50,2} & \textbf{$-$1,7} \\
+\bottomrule
+\end{tabular}
+\fuente{2012--2018: [J], Tabla 19. 2019 y 2024: [K], Tabla 18. Cobertura = matrícula del subnivel / población en la edad teórica.}
+\end{center}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.95\linewidth]{fig/f7_sdep_cobertura_subnivel.png}
+\caption{Cobertura oficial por subnivel, 2012--2024}
+\fuente{2012--2018: [J], Tabla 19. 2019--2024: [K], Tabla 18.}
+\end{figure}
+
+Cobertura por nivel (agregada), 2018--2024:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Cobertura (\%) & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
+\midrule
+Sala cuna (0--1 años) & 20,1 & 20,5 & 16,8 & 16,8 & 17,2 & 17,6 & 18,5 \\
+Nivel medio (2--3 años) & 49,4 & 51,1 & 47,6 & 44,7 & 46,3 & 46,6 & 45,3 \\
+Transición (4--5 años) & 92,4 & 93,3 & 93,2 & 92,2 & 92,9 & 91,6 & 86,9 \\
+Total (0--5 años) & 54,8 & 56,2 & 53,8 & 51,9 & 52,1 & 51,7 & 50,2 \\
+\bottomrule
+\end{tabular}
+\fuente{[L], Tabla 1. Los valores de 2024 coinciden con [K], Tabla 16.}
+\nota{En [L], la matrícula de sala cuna y nivel medio de 2020--2022 difiere un poco de [K], Tabla 12 (por ejemplo, sala cuna 2020: 77.187 en [L] y 78.815 en [K]). Para esos años conviene usar [K].}
+\end{center}
+
+\begin{itemize}
+\item \textbf{Entre 2012 y 2019 la cobertura sube en todos los subniveles}: el total pasa de 47,9\% a 56,2\%, y sala cuna mayor (+8 pp) y medio mayor (+11 pp) son los que más suben.
+\item \textbf{Desde 2020 la cobertura oficial baja y en 2024 no vuelve a su nivel de 2019.} En 2024, sala cuna y medio menor recién empiezan a recuperarse.
+\item \textbf{Entre 2015 y 2024 solo suben sala cuna mayor (+4,8 pp) y medio menor (+2,4 pp).} Son dos de los subniveles que atienden JUNJI e Integra.
+\end{itemize}
+
+\textbf{Advertencia importante sobre el denominador.} La cobertura oficial divide la matrícula por la población proyectada por el INE con base en el Censo 2017. Según el informe 2024, el Censo 2024 muestra \textbf{26,4\% menos población de 0 a 4 años} de lo que decían esas proyecciones. Con la población del Censo 2024, \textbf{la cobertura de 0 a 4 años en 2024 sube de 42,0\% a 57,1\%} ([K], nota 11). Por lo tanto:
+\begin{itemize}
+\item \textbf{La cobertura oficial de los años recientes está subestimada}, y la caída posterior a 2019 puede estar exagerada, porque el error de proyección crece mientras más lejos se está de 2017.
+\item \textbf{La matrícula, que no depende de proyecciones, es la cifra más segura para comparar años.}
+\item \textbf{El informe 2018 [J] y el 2024 [K] no usan exactamente la misma proyección}: [J] usa INE 1992--2050, y la Tabla 18 de [K] usa la proyección regional 2002--2035 por edad simple. Eso explica, en parte, el salto entre 2018 y 2019 en NT1.
+\end{itemize}
+
+\subsection{Asistencia por edad según la CASEN}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.95\linewidth]{fig/f5_casen_asistencia_edad.png}
+\caption{Asistencia a educación parvularia por edad, Chile 1990--2024}\label{fig:casen}
+\fuente{[H]. Gráfico elaborado por el profesor a partir de la CASEN 1990--2024, ponderada con el factor de expansión. Edad a la fecha de la encuesta.}
+\end{figure}
+
+Lectura aproximada del gráfico entre 2015 y 2024 (valores leídos de la figura, no de la base):
+\begin{itemize}
+\item \textbf{1 año}: de cerca de 18\% a 30\%. \textbf{2 años}: de cerca de 35\% a 50\%. \textbf{3 años}: de cerca de 57\% a 64\%.
+\item \textbf{4 y 5 años}: casi sin cambios, cerca de 80\% y 92\% en 2024, después de una caída en 2022.
+\item \textbf{El aumento del período se concentra en las edades que atienden JUNJI e Integra (1 a 3 años)}, justo donde la asistencia partía más baja.
+\end{itemize}
+
+\subsection{¿Por qué la CASEN muestra un alza y las cifras oficiales una caída?}
+
+\textbf{Las dos fuentes cubren a todos los proveedores}, no solo a JUNJI e Integra. La CASEN pregunta si el niño asiste a sala cuna, jardín, prekínder o kínder, sea público o privado. La matrícula oficial incluye jardines JUNJI e Integra y escuelas de todas las dependencias. La única diferencia de alcance es que la oficial no cuenta los jardines privados sin autorización, que son pocos. Esa diferencia no explica las trayectorias opuestas. Lo que sí las explica son dos cosas:
+
+\begin{enumerate}
+\item \textbf{Una cosa es un número de niños y otra una tasa.} La matrícula (Figura~\ref{fig:matsdep}) es un número de niños, y cae porque nacen menos niños: hay menos niños que matricular. El gráfico de la CASEN es una tasa: el porcentaje de los niños de cada edad que asiste. Una tasa puede subir aunque el número de niños matriculados baje.
+\item \textbf{El denominador de la cobertura oficial.} La cobertura oficial también es una tasa, y aun así baja desde 2019. Esto pasa porque divide por la población proyectada por el INE con base en el Censo 2017, y esa proyección sobreestima cada vez más la población infantil: según el Censo 2024, hay 26,4\% menos niños de 0 a 4 años que lo proyectado ([K], nota 11). En cambio, la tasa de la CASEN se calcula dentro de la encuesta (niños que asisten / niños de esa edad en la encuesta), así que no depende de esa proyección.
+\end{enumerate}
+
+\textbf{Evidencia:} en 2018, cuando la proyección todavía estaba cerca del censo, la cobertura oficial por edad y la CASEN casi coinciden. En 2024 se separan:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Asistencia / cobertura (\%) & 1 año & 2 años & 3 años & 4 años & 5 años \\
+\midrule
+Cobertura oficial por edad, 2018 [J, Tabla 8] & 22,8 & 35,1 & 58,8 & 85,5 & 93,7 \\
+CASEN 2017 [H] (aprox., leído del gráfico) & $\approx$19 & $\approx$37 & $\approx$58 & $\approx$81 & $\approx$95 \\
+\midrule
+Cobertura oficial por subnivel, 2024 [K, Tabla 18]$^{\S}$ & 27,7 & 32,6 & 58,1 & 82,1 & 91,8 \\
+CASEN 2024 [H] (aprox., leído del gráfico) & $\approx$30 & $\approx$50 & $\approx$64 & $\approx$80 & $\approx$92 \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}\nota{$^{\S}$ Subnivel equivalente a cada edad: sala cuna mayor (1), medio menor (2), medio mayor (3), NT1 (4) y NT2 (5). El informe 2024 no trae cobertura por edad simple.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{La brecha aparece donde el error de proyección es mayor}: en las edades más bajas, que son las cohortes nacidas después del Censo 2017, cuando la natalidad cayó más rápido de lo proyectado.
+\item \textbf{Con la población del Censo 2024}, la cobertura oficial de 0 a 4 años en 2024 pasa de 42,0\% a 57,1\% ([K], nota 11). La SdEP publicará las tasas corregidas en 2026 ([L], p.~3).
+\item \textbf{Hay dos diferencias menores}: la CASEN mide la edad al momento de la encuesta, y el subnivel oficial depende de la edad de corte del año escolar; además, la CASEN incluye los jardines privados sin autorización.
+\end{itemize}
+
+\textbf{Para la tesis:} conviene usar \textbf{la tasa de asistencia de la CASEN} para describir el aumento del acceso, \textbf{la matrícula oficial} para el número de niños atendidos y quién los atiende, y \textbf{la cobertura oficial solo con la advertencia del denominador}.
+
+\subsection{Quién atiende cada nivel (2024)}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Matrícula 2024 (\% del nivel) & Sala cuna & Nivel medio & Transición \\
+\midrule
+JUNJI (adm. directa, VTF y alternativo) & 61.936 (70,7\%) & 104.075 (48,3\%) & 6.940 (1,7\%) \\
+Fundación Integra & 25.186 (28,7\%) & 51.244 (23,8\%) & 2.766 (0,7\%) \\
+Jardín particular (RO o AF) & 276 (0,3\%) & 1.925 (0,9\%) & 1.777 (0,4\%) \\
+Escuelas municipales y SLEP & 47 (0,1\%) & 804 (0,4\%) & 113.839 (27,9\%) \\
+Escuelas particulares subvencionadas & 158 (0,2\%) & 52.186 (24,2\%) & 247.593 (60,7\%) \\
+Escuelas particulares pagadas & 12 (0,0\%) & 5.321 (2,5\%) & 34.849 (8,5\%) \\
+\midrule
+\textbf{Total} & \textbf{87.615} & \textbf{215.555} & \textbf{407.764} \\
+\textbf{JUNJI + Integra} & \textbf{99,4\%} & \textbf{72,1\%} & \textbf{2,4\%} \\
+\bottomrule
+\end{tabular}
+\fuente{[K], Tabla 6.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{JUNJI e Integra atienden prácticamente toda la sala cuna (99\%) y el 72\% del nivel medio.} El resto del nivel medio está casi todo en escuelas de lenguaje particulares subvencionadas (49.947 párvulos).
+\item \textbf{La transición está en las escuelas (97\%).} Esto refuerza que, para los niños de 0 a 3 años, JUNJI e Integra son la oferta pública relevante.
+\item \textbf{Establecimientos 2024:} JUNJI tiene 3.139 (935 de administración directa, 1.695 VTF y 509 alternativos) e Integra 1.222, de un total de 11.852 establecimientos con educación parvularia ([K], Tabla 3).
+\end{itemize}
+
+\subsection{Matrícula por dependencia, 2018--2024}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & 2018 & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 \\
+\midrule
+JUNJI & 187.422 & 194.298 & 168.907 & 173.837 & 168.547 & 170.359 & 172.951 \\
+Fundación Integra & 89.143 & 88.929 & 81.406 & 80.513 & 78.354 & 78.492 & 79.196 \\
+Jardín particular (RO o AF) & --- & 7.254 & 4.363 & 2.942 & 4.554 & 4.602 & 3.978 \\
+Escuela municipal & 122.432 & 126.914 & 123.563 & 106.345 & 105.970 & 105.004 & 93.827 \\
+Escuela SLEP & 10.485 & 6.536 & 11.890 & 17.294 & 17.423 & 17.107 & 20.863 \\
+Escuela part. subvencionada & 338.831 & 345.697 & 345.721 & 324.529 & 323.588 & 314.673 & 299.937 \\
+Escuela part. pagada & 51.770 & 47.186 & 45.056 & 40.400 & 43.209 & 41.601 & 40.182 \\
+\midrule
+\textbf{Total} & \textbf{800.083} & \textbf{816.814} & \textbf{780.906} & \textbf{745.860} & \textbf{741.645} & \textbf{731.838} & \textbf{710.934} \\
+\bottomrule
+\end{tabular}
+\fuente{2018: [J], Tabla 4. 2019--2024: [K], Tabla 8.}
+\nota{Las definiciones de 2018 no son idénticas: en [J], los jardines VTF administrados por SLE se cuentan en ``SLE'', Integra incluye los CAD, y no hay una fila separada para jardines particulares. En [K] los VTF SLEP están dentro de JUNJI. Los informes anteriores a 2018 no están en el repo, así que no hay serie por dependencia desde 2015.}
+\end{center}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\linewidth]{fig/f8_sdep_dependencia_indice.png}
+\caption{Matrícula oficial por dependencia, índice 2019 = 100}
+\fuente{[K], Tabla 8.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{JUNJI e Integra caen más en la pandemia} ($-$13,1\% y $-$8,5\% en 2020), \textbf{pero desde 2022 se recuperan}, mientras que las escuelas siguen cayendo. En 2024 todos quedan entre 11\% y 14\% bajo 2019.
+\item \textbf{La participación de JUNJI e Integra en la matrícula total sube} de 34,7\% (2019) a 35,5\% (2024).
+\end{itemize}
+
+\subsection{Asistencia oficial (2023--2024)}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Asistencia promedio marzo--noviembre & 2023 & 2024 & Cambio (pp) \\
+\midrule
+Sala cuna & 53,3\% & 57,0\% & +3,6 \\
+Nivel medio & 59,1\% & 71,1\% & +11,9 \\
+Grupos heterogéneos & 59,2\% & 63,2\% & +4,0 \\
+Transición & 79,9\% & 84,7\% & +4,8 \\
+\midrule
+\textbf{Total} & \textbf{69,5\%} & \textbf{76,4\%} & \textbf{+6,9} \\
+\bottomrule
+\end{tabular}
+\fuente{[K], Tabla 20. Asistencia = días asistidos / (días asistidos + días ausentes). Excluye particulares pagados y educación especial.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{La asistencia es mucho más baja en sala cuna (57\%) que en transición (85\%).} Es decir, un niño matriculado en sala cuna asiste en promedio poco más de la mitad de los días.
+\item \textbf{Por región}, en 2024 va de 70,0\% (Atacama) a 78,2\% (O'Higgins) ([K], Tabla 21).
+\item \textbf{El informe 2024 solo trae asistencia de 2023 y 2024}, así que no hay una serie oficial de asistencia desde 2015 en estas fuentes.
+\item El 59,7\% que cita el Informe 2 de Desafíos (``asiste regularmente'', SdEP 2026) es otra medida u otro año, y no se debe mezclar con el 76,4\% de esta tabla.
+\end{itemize}
+
+\subsection{Otras cifras publicadas (fuentes secundarias, verificar en el original)}
+
+Estas cifras se citaron en el Informe 2 de Desafíos [I]. Antes de usarlas en la tesis, hay que revisar cada una en su documento original.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\linewidth}{@{}X >{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Cifra & Fuente citada \\
+\midrule
+Cobertura de sala cuna: 26,6\% en Chile (2025), frente a 38\% de promedio OCDE & OECD (2025), Family Database PF3.2 \\
+Matrícula parvularia total: 816.814 (2019) $\rightarrow$ 678.912 (2025), $-$16,9\% & SdEP (2026) \\
+Tasa de cobertura total: 57,3\% (2019) $\rightarrow$ 61,8\% (2025) & SdEP (2026) \\
+Asistencia efectiva: 59,7\% de los matriculados asiste regularmente & SdEP (2026) \\
+Transición: 97\% de la matrícula en establecimientos municipales, SLEP o particulares & SdEP (2026) \\
+Tasa global de fecundidad: 0,99 hijos por mujer; nacimientos $-$46,9\% en 32 años & INE (2026) \\
+Niños de 0 a 5 años no matriculados: $\approx$700 mil; 233 mil pidieron un cupo de sala cuna; 116 mil sin respuesta oportuna & Observatorio Niñez, Fundación Colunga (2026), con datos del SDRM de Chile Crece Contigo \\
+Menores de 6 años que no asisten: 55\% en el decil de menores ingresos, frente a 36\% en el de mayores ingresos & CASEN, citada en JUNJI (2025) [G] \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\section{Parte II. Cálculos propios con bases de transparencia}\label{sec:parte2}
+
+Esta parte usa las bases que JUNJI e Integra entregaron por solicitudes de transparencia ([B]--[G]) y el panel de la tesis ([A]). Cubre solo a JUNJI e Integra. Tiene dos ventajas sobre las cifras oficiales: llega al nivel de establecimiento, lo que permite contar aperturas, capacidad y listas de espera, y nos permite usar las mismas definiciones que la tesis.
+\subsection{Centros JUNJI e Integra: cuántos se abrieron entre 2015 y 2024}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & 2014 & 2024 & Cambio \\
+\midrule
+JUNJI administración directa & 479 & 890 & +411 \\
+JUNJI VTF & 1.770 & 1.865 & +95 \\
+JUNJI alternativos & 406 & 527 & +121 \\
+JUNJI convenio de alimentación & 58 & 63 & +5 \\
+Integra & 958 & 1.144 & +186 \\
+\midrule
+\textbf{Total JUNJI + Integra} & \textbf{3.630} & \textbf{4.446} & \textbf{+816 (+22\%)} \\
+\bottomrule
+\end{tabular}
+\fuente{[A]. Centros que funcionan en 2024, contados según su año de apertura.}
+\end{center}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.9\linewidth]{fig/f1_aperturas.png}
+\caption{Centros JUNJI e Integra nuevos por año, 2015--2024}
+\fuente{[A]. Cambio anual en el número de centros del panel.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Cerca de 816 centros nuevos entre 2015 y 2024}, la mayoría entre 2016 y 2019 (151, 215, 122 y 97 por año). Desde 2020 se abren entre 12 y 44 por año.
+\item \textbf{El crecimiento lo explican sobre todo los jardines de administración directa de JUNJI (+411) e Integra (+186)}, con un peak de Integra en 2017.
+\end{itemize}
+
+\textbf{Aperturas brutas y cambio neto.} El panel [A] no observa los cierres de JUNJI: cuenta solo los centros que siguen funcionando en 2024. Los registros administrativos de JUNJI [B] muestran el número de establecimientos activos cada año, es decir, el cambio neto:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Establecimientos JUNJI activos & 2014 & 2019 & 2023 \\
+\midrule
+Administración directa & 434 & 747 & 814 \\
+VTF & 1.711 & 1.705 & 1.700 \\
+Alternativos & 641 & 596 & 514 \\
+Convenio de alimentación & 72 & 54 & 38 \\
+\midrule
+Educ. para la Familia (excluido en la tesis) & 289 & 160 & 104 \\
+\bottomrule
+\end{tabular}
+\fuente{[B]. Número de códigos de establecimiento distintos por año y programa.}
+\end{center}
+
+\begin{itemize}
+\item \textbf{La administración directa crece en ambas fuentes} (+380 netos en [B]).
+\item \textbf{En VTF y alternativos, las aperturas se compensan con cierres}: el número neto de VTF casi no cambia y el de alternativos cae.
+\item Una redacción que respeta ambas fuentes: \emph{``entre 2015 y 2024 se abrieron cerca de 800 centros JUNJI e Integra; el crecimiento neto se concentra en los jardines de administración directa de JUNJI y en Integra''}.
+\end{itemize}
+
+\subsection{Capacidad y matrícula de JUNJI e Integra}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Miles de párvulos & 2014 & 2019 & 2023 & 2024 \\
+\midrule
+JUNJI capacidad & 188,0 & 205,7 & 205,5 & 204,4$^{*}$ \\
+JUNJI matrícula & 173,5 & 191,2 & 174,6 & 176,8$^{*}$ \\
+Integra capacidad & 77,9 & 98,9 & 94,1 & 94,1$^{\dagger}$ \\
+Integra matrícula & 74,3 & 90,7 & 81,9 & 79,9$^{\dagger}$ \\
+\midrule
+\textbf{Capacidad total} & \textbf{265,9} & \textbf{304,6} & \textbf{299,6} & \textbf{298,5} \\
+\textbf{Matrícula total} & \textbf{247,8} & \textbf{281,8} & \textbf{256,5} & \textbf{256,7} \\
+\bottomrule
+\end{tabular}
+\fuente{JUNJI 2014--2023: [B]; JUNJI 2024: [C]; Integra: [D], jornada normal.}
+\nota{$^{*}$ La fuente de 2024 es distinta [C] y no es del todo comparable. $^{\dagger}$ Corte de mayo; los demás años de Integra son de noviembre.}
+\end{center}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.92\linewidth]{fig/f2_capacidad_matricula.png}
+\caption{Capacidad y matrícula de JUNJI e Integra, 2010--2024 (miles)}\label{fig:capmat}
+\fuente{JUNJI: [B] 2010--2023 (sin datos 2021--2022) y [C] 2024. Integra: [D].}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{La capacidad crece cerca de 34 mil cupos entre 2014 y 2023 (+13\%)}: JUNJI +9\% e Integra +21\%. Todo el crecimiento ocurre hasta 2019; después la capacidad se mantiene o baja levemente.
+\item \textbf{La matrícula sube hasta 2019 (+34 mil) y cae con la pandemia.} En 2023--2024 vuelve a un nivel cercano al de 2014 en JUNJI y queda bajo el de 2019 en Integra.
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\linewidth]{fig/f3_ocupacion.png}
+\caption{Ocupación: matrícula como porcentaje de la capacidad, 2010--2024}
+\fuente{Igual que la Figura~\ref{fig:capmat}. El eje vertical parte en 80\%.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Hasta 2019 los jardines estaban casi llenos} (92--95\% de ocupación). \textbf{Desde 2020 la ocupación baja a 85--87\%.}
+\item \textbf{En 2024 hay unos 27,6 mil cupos JUNJI y 14,2 mil cupos Integra sin matrícula}, en paralelo a una lista de espera JUNJI de 54,7 mil niños (Sección~\ref{sec:espera}). Lo más probable es que la oferta esté en lugares distintos de donde está la demanda.
+\end{itemize}
+
+\subsection{Matrícula por nivel en JUNJI e Integra}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{\hskip 18pt}lrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{JUNJI} (miles)} & \multicolumn{3}{l@{}}{\textbf{Integra} (miles)} \\
+ & 2014 & 2019 & 2023 & & 2015 & 2024 \\
+\midrule
+Sala cuna & 57,1 & 65,8 & 63,4 & Sala cuna & 20,5 & 26,6 \\
+Nivel medio & 76,5 & 77,0 & 83,1 & Nivel medio$^{\ddagger}$ & 51,5 & 55,1 \\
+Medio y transición (mixtos) & 33,7 & 45,6 & 26,9 & & & \\
+Transición & 6,2 & 2,8 & 1,3 & Transición & 6,0 & 1,1 \\
+\bottomrule
+\end{tabular}
+\fuente{JUNJI: [B]. Integra: [E], noviembre.}
+\nota{$^{\ddagger}$ Incluye los grupos heterogéneos, igual que en Desafíos. JUNJI no tiene datos por nivel para 2024 en [B].}
+\end{center}
+
+\begin{itemize}
+\item \textbf{La sala cuna es el nivel que más crece}: JUNJI +11\% (2014--2023) e Integra +30\% (2015--2024).
+\item \textbf{La transición casi desaparece de la oferta de JUNJI e Integra}, porque los niños de 4 a 5 años se atienden sobre todo en las escuelas. Según SdEP (2026) [I], el 97\% de la matrícula de transición está en establecimientos municipales, SLEP o particulares.
+\end{itemize}
+
+\subsection{Lista de espera JUNJI, 2024}\label{sec:espera}
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{\hskip 24pt}lr@{}}
+\toprule
+Por nivel & Niños & Por programa & Niños \\
+\midrule
+Sala cuna & 28.509 & Adm. directa & 22.368 \\
+Nivel medio & 21.240 & VTF & 31.427 \\
+Medio y transición (mixtos) & 4.771 & Alternativo & 863 \\
+Transición & 138 & & \\
+\midrule
+\textbf{Total} & \textbf{54.658} & \textbf{Total} & \textbf{54.658} \\
+\bottomrule
+\end{tabular}
+\fuente{[F], corte de octubre 2024 (sistema SIM).}
+\end{center}
+
+\begin{itemize}
+\item \textbf{En octubre de 2024 había 54.658 niños en lista de espera} en 2.517 establecimientos JUNJI. No incluye Integra.
+\item \textbf{Equivale a 27 niños por cada 100 cupos JUNJI} (204.360 cupos en 2024, [C]).
+\item \textbf{Más de la mitad espera un cupo de sala cuna} (28,5 mil).
+\end{itemize}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.88\linewidth]{fig/f4_espera_region.png}
+\caption{Lista de espera JUNJI por cada 100 cupos JUNJI, por región, 2024}
+\fuente{Lista de espera: [F], octubre 2024. Cupos: [C], capacidad 2024 de los centros en funcionamiento.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{La espera se concentra en el norte y en Santiago}: Antofagasta (77 por cada 100 cupos), Tarapacá (56) y la Región Metropolitana (40, con la mitad de los niños en espera del país).
+\item \textbf{En el sur es baja}: Aysén, Magallanes y Los Ríos tienen menos de 8 por cada 100 cupos.
+\end{itemize}
+
+\textbf{Advertencias sobre la lista de espera.}
+\begin{itemize}
+\item \textbf{Usar solo 2024.} Los cortes posteriores cambian de sistema y no son comparables: noviembre 2025 = 41.604 (SIM y SIMM) y octubre 2026 = 4.075 (solo SIMM) [F].
+\item \textbf{Un niño podría aparecer en más de una lista} si postuló a varios jardines. La respuesta de transparencia no dice si los registros están deduplicados. Es más seguro escribir ``registros en lista de espera''.
+\item \textbf{La espera queda asignada al jardín, no al domicilio del niño.}
+\end{itemize}
+
+\subsection{Cómo se decide dónde abrir un jardín}
+
+\fuente{[G], resumido en el Informe 2 de Desafíos, Sección ``Focalización territorial en Chile''.}
+\begin{itemize}
+\item \textbf{Hasta septiembre de 2025, JUNJI no tenía una metodología de focalización territorial.} Sus decisiones se apoyaban en herramientas sueltas (factores de ajuste a la demanda, áreas de influencia), sin un marco común. Durante todo el período de la tesis (2015--2024) no hubo una regla explícita.
+\item \textbf{JUNJI declara priorizar la inversión en infraestructura en los sectores más vulnerables según el RSH} (JUNJI, s.f.). \textbf{Integra dice georreferenciar la oferta y la demanda antes de construir} (Castillo, 2016) [I].
+\item \textbf{Área de influencia:} según JUNJI, en zonas urbanas un radio de 2,8 km cubre cerca del 73\% de las familias que postulan [G].
+\item \textbf{La MFT 2025 es comunal}, y JUNJI responde que el cálculo de brechas dentro de cada comuna se hace ``de manera individualizada para cada proyecto o solicitud'' [G].
+\end{itemize}
+
+\subsection{Comparación con las cifras oficiales}
+
+Nuestras cifras de matrícula son cercanas a las oficiales de la SdEP (Parte I). Las diferencias vienen de la definición de programas y de la fecha de corte:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Matrícula & SdEP [K] & Bases de transparencia & Diferencia de definición \\
+\midrule
+JUNJI 2019 & 194.298 & 191.177 [B] & [B] excluye Educ. para la Familia, estacional y transitorio \\
+JUNJI 2024 & 172.951 & 176.803 [C] & [C] es el maestro de establecimientos, sin fecha de corte exacta \\
+Integra 2019 & 88.929 & 90.665 [D] & [D] es de noviembre; SdEP es de agosto \\
+Integra 2024 & 79.196 & 79.897 [D] & [D] es de mayo \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}
