@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{times}
+\pagestyle{empty}
+\begin{document}
+\begin{table}[!ht]
+\centering
+{\bfseries BALANCE 2014: UV TRATADAS Y NUNCA TRATADAS (MUESTRA LABORAL)}\\[8pt]
+\small
+\begin{tabular}{@{}l rrr rrr@{}}
+\toprule\toprule
+ & \multicolumn{3}{c}{Sin ponderar} & \multicolumn{3}{c}{Ponderado por poblaci\'on UV} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7}
+Variable & Control & Tratada & Dif. norm. & Control & Tratada & Dif. norm. \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel A. Promedios por UV, a\~no 2014}} \\
+Empleo formal (proporci\'on) & 0.512 & 0.534 & 0.149 & 0.555 & 0.559 & 0.039 \\
+Ingreso con ceros (miles \$ 2024/mes) & 221.5 & 237.0 & 0.124 & 263.0 & 266.5 & 0.034 \\
+Ingreso de las que trabajan (miles \$ 2024/mes) & 419.8 & 429.6 & 0.058 & 463.4 & 467.7 & 0.032 \\
+Meses trabajados, todas & 4.17 & 4.38 & 0.142 & 4.67 & 4.69 & 0.018 \\
+Meses trabajados, las que trabajan & 8.05 & 8.10 & 0.032 & 8.35 & 8.33 & -0.016 \\
+Edad & 27.84 & 27.94 & 0.063 & 27.93 & 28.07 & 0.150 \\
+N\'umero de hijos $<$5 & 0.66 & 0.68 & 0.143 & 0.68 & 0.69 & 0.157 \\
+Madres en la muestra por UV & 96 & 198 & \textbf{0.456} & 287 & 548 & \textbf{0.522} \\
+Poblaci\'on RSH de la UV & 1,075 & 2,088 & \textbf{0.461} & 3,202 & 5,610 & \textbf{0.479} \\
+Densidad de ni\~nos 0--5 en la UV & 0.059 & 0.063 & 0.167 & 0.061 & 0.063 & 0.128 \\
+\addlinespace
+N\'umero de UV & 3,811 & 299 & & 3,811 & 299 & \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Panel B. Tipo de educaci\'on cursada, proporci\'on de madres, a\~no 2014}} \\
+B\'asica o menos & 0.206 & 0.199 & -0.016 & & & \\
+Media cient\'ifico-humanista & 0.463 & 0.462 & -0.002 & & & \\
+Media t\'ecnico-profesional & 0.162 & 0.166 & 0.011 & & & \\
+T\'ecnica o IP incompleta & 0.049 & 0.051 & 0.012 & & & \\
+T\'ecnica o IP completa & 0.032 & 0.036 & 0.023 & & & \\
+Universitaria incompleta & 0.069 & 0.066 & -0.011 & & & \\
+Universitaria completa o m\'as & 0.017 & 0.016 & -0.010 & & & \\
+Educaci\'on especial & 0.003 & 0.003 & 0.006 & & & \\
+\addlinespace
+N\'umero de madres & 365,393 & 59,149 & & & & \\
+\bottomrule
+\end{tabular}
+
+\par\vspace{6pt}
+\begin{minipage}{0.97\textwidth}
+\footnotesize
+\textit{Notas:} Muestra laboral: madres v60 con alg\'un hijo menor de 5 en 2014--2024, que viven en UV sin jard\'in en 2014. \textit{Tratada} = UV que abre su primer jard\'in entre 2015 y 2024; \textit{Control} = UV que nunca abre uno. 2014 es anterior a toda apertura.
+Panel A: cada observaci\'on es una UV en 2014 (promedio de sus madres); las columnas ponderadas usan la poblaci\'on RSH de la UV como peso. Ingresos en miles de pesos de 2024 por mes (ingreso anual deflactado por IPC y dividido por 12). Meses = m\'aximo entre meses con renta y meses cotizados.
+Panel B: cada observaci\'on es una madre en 2014; grupo seg\'un la UV donde vive. Categor\'ias de la tabla de c\'odigos N.\textordmasculine\ 19 del RSH, agrupadas; en b\'asica y media indican el tipo de educaci\'on cursada, no necesariamente completa.
+Diferencia normalizada $=$ (media tratada $-$ media control) / $\sqrt{(\text{var. tratada} + \text{var. control})/2}$; en el Panel B, con la varianza de una proporci\'on, $p(1-p)$. En negrita, $|$dif. norm.$|\geq 0.25$.
+\end{minipage}
+\end{table}
+\end{document}

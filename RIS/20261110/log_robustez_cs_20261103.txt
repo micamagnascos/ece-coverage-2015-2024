@@ -1,0 +1,253 @@
+﻿4 TABLAS/ ELEMENTOS 
+unidad de anàlisis: unidades vecinales 
+Se sigue la regla de k<10 anonimidad, se reemplaza con una X las obs con n menor a 10
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  \\10.60.214.178\Repositorio_Datos_ADM\repositorio_ris\RIS_INVESTIGACION_11\190_impacto_jardines\03_EDITABLES\01_DATOS_SALIDA\FERTILIDAD_ML/estimaciones/log_robustez_cs_20261103.txt
+  log type:  text
+ opened on:   4 Nov 2026, 10:00:00
+
+. 
+. 
+. use "$muestra/muestra_laboral_entrada_uv.dta", clear
+
+. bys id_uv_2024: egen w_uv = mean(n_mujeres)
+
+. 
+. csdid empleo_formal [iw = w_uv], ivar(id_uv_2024) time(anio) gvar(g1) long2
+Panel is not balanced
+Will use observations with Pair balanced (observed at t0 and t1)
+..................................................
+..................................................
+
+. estat event, window(-5 9)
+ATT by Periods Before and After treatment
+Event Study:Dynamic effects
+------------------------------------------------------------------------------
+             |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+     Pre_avg |  -.0005604   .0036851    -0.15   0.879    -.0077831    .0066622
+    Post_avg |   .0121381   .0031901     3.80   0.000     .0058857    .0183906
+         Tm6 |   .0034408   .0081208     0.42   0.672    -.0124757    .0193573
+         Tm5 |  -.0005985   .0059863    -0.10   0.920    -.0123314    .0111344
+         Tm4 |  -.0053142   .0046223    -1.15   0.250    -.0143737    .0037453
+         Tm3 |  -.0005944   .0028401    -0.21   0.834    -.0061608    .0049721
+         Tm2 |   .0002642   .0021496     0.12   0.902     -.003949    .0044773
+         Tp0 |   .0004484   .0018325     0.24   0.807    -.0031433    .0040402
+         Tp1 |   .0054642   .0028086     1.95   0.052    -.0000406     .010969
+         Tp2 |   .0075037   .0034762     2.16   0.031     .0006906    .0143169
+         Tp3 |   .0098675   .0041174     2.40   0.017     .0017976    .0179374
+         Tp4 |   .0127416   .0042199     3.02   0.003     .0044706    .0210125
+         Tp5 |   .0142112   .0042385     3.35   0.001     .0059039    .0225186
+         Tp6 |   .0166346   .0049095     3.39   0.001     .0070123     .026257
+         Tp7 |   .0228207   .0060973     3.74   0.000     .0108702    .0347712
+         Tp8 |   .0178372   .0056421     3.16   0.002     .0067789    .0288954
+         Tp9 |   .0138521   .0079891     1.73   0.083    -.0018062    .0295105
+------------------------------------------------------------------------------
+
+. csdid_plot
+
+. graph export "$est/cs_empleo_formal.png", replace  
+(file \\10.60.214.178\Repositorio_Datos_ADM\repositorio_ris\RIS_INVESTIGACION_11\190_impacto_jardines\03_EDITABLES\01_DATOS_SALIDA\FERTILIDAD_ML/estimaciones/cs_empleo_formal.png written in PNG format
+> )
+
+. 
+. 
+. csdid ingreso_rel [iw = w_uv], ivar(id_uv_2024) time(anio) gvar(g1) long2
+Panel is not balanced
+Will use observations with Pair balanced (observed at t0 and t1)
+..................................................
+..................................................
+
+. estat event, window(-5 9)
+ATT by Periods Before and After treatment
+Event Study:Dynamic effects
+------------------------------------------------------------------------------
+             |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+     Pre_avg |   1.219325   1.219075     1.00   0.317    -1.170019    3.608668
+    Post_avg |   3.742685    1.04277     3.59   0.000     1.698892    5.786477
+         Tm6 |   4.774282   2.539971     1.88   0.060    -.2039689    9.752534
+         Tm5 |   1.801275   1.951664     0.92   0.356    -2.023916    5.626467
+         Tm4 |  -.0625853   1.275279    -0.05   0.961    -2.562087    2.436916
+         Tm3 |  -.2164267   .8877252    -0.24   0.807    -1.956336    1.523483
+         Tm2 |  -.1999228   .5393451    -0.37   0.711     -1.25702    .8571742
+         Tp0 |  -.1909654   .5401811    -0.35   0.724    -1.249701    .8677701
+         Tp1 |   .8939295   .8241809     1.08   0.278    -.7214354    2.509294
+         Tp2 |   1.986686    1.14053     1.74   0.082    -.2487124    4.222084
+         Tp3 |   3.529817   1.357629     2.60   0.009     .8689128    6.190721
+         Tp4 |   4.635301   1.497598     3.10   0.002     1.700063    7.570538
+         Tp5 |   5.201205   1.564668     3.32   0.001     2.134512    8.267898
+         Tp6 |   6.397607   1.519127     4.21   0.000     3.420174    9.375041
+         Tp7 |   7.628906   1.672726     4.56   0.000     4.350424    10.90739
+         Tp8 |   4.862166   1.993458     2.44   0.015     .9550608    8.769271
+         Tp9 |   2.482194   2.733147     0.91   0.364    -2.874676    7.839064
+------------------------------------------------------------------------------
+
+. csdid_plot
+
+. graph export "$est/cs_ingreso_rel.png", replace 
+(file \\10.60.214.178\Repositorio_Datos_ADM\repositorio_ris\RIS_INVESTIGACION_11\190_impacto_jardines\03_EDITABLES\01_DATOS_SALIDA\FERTILIDAD_ML/estimaciones/cs_ingreso_rel.png written in PNG format)
+
+. 
+. 
+. 
+. *Primera etapa 
+. use "$pe/primera_etapa_panel_uv_v60.dta", clear
+
+. keep if muestra_t1 == 1
+(25,622 observations deleted)
+
+. bys id_uv_2024: egen w_uv = mean(n_ninos)
+
+. 
+. csdid tasa_matricula [iw = w_uv], ivar(id_uv_2024) time(anio) gvar(g1) long2
+Panel is not balanced
+Will use observations with Pair balanced (observed at t0 and t1)
+..................................................
+..................................................
+
+. estat event, window(-5 9)
+ATT by Periods Before and After treatment
+Event Study:Dynamic effects
+------------------------------------------------------------------------------
+             |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+     Pre_avg |   .0032108   .0053185     0.60   0.546    -.0072134    .0136349
+    Post_avg |    .029035   .0041889     6.93   0.000     .0208248    .0372451
+         Tm6 |   .0047166   .0145868     0.32   0.746     -.023873    .0333062
+         Tm5 |   .0042726   .0082315     0.52   0.604    -.0118608     .020406
+         Tm4 |   .0049423   .0063371     0.78   0.435    -.0074782    .0173627
+         Tm3 |   .0006861   .0042075     0.16   0.870    -.0075604    .0089326
+         Tm2 |   .0014363   .0034929     0.41   0.681    -.0054097    .0082823
+         Tp0 |   .0283089   .0040845     6.93   0.000     .0203035    .0363143
+         Tp1 |   .0306156   .0042391     7.22   0.000     .0223072     .038924
+         Tp2 |   .0339288   .0044125     7.69   0.000     .0252805    .0425771
+         Tp3 |   .0304042   .0047648     6.38   0.000     .0210653    .0397431
+         Tp4 |    .031072   .0049024     6.34   0.000     .0214635    .0406805
+         Tp5 |   .0300336   .0055234     5.44   0.000      .019208    .0408593
+         Tp6 |   .0286163    .005859     4.88   0.000     .0171328    .0400997
+         Tp7 |   .0292954    .006002     4.88   0.000     .0175317    .0410591
+         Tp8 |   .0225801   .0079685     2.83   0.005      .006962    .0381981
+         Tp9 |    .025495   .0137496     1.85   0.064    -.0014537    .0524437
+------------------------------------------------------------------------------
+
+. csdid_plot
+
+. graph export "$est/cs_tasa_matricula.png", replace 
+(file \\10.60.214.178\Repositorio_Datos_ADM\repositorio_ris\RIS_INVESTIGACION_11\190_impacto_jardines\03_EDITABLES\01_DATOS_SALIDA\FERTILIDAD_ML/estimaciones/cs_tasa_matricula.png written in PNG forma
+> t)
+
+. 
+. 
+. *Fertilidad 
+. use "$muestra/muestra_fertilidad_edad14_uvs.dta", clear
+
+. bys id_uv_2024: egen w_uv = mean(n_mujeres)
+
+. 
+. csdid tuvo_hijo [iw = w_uv], ivar(id_uv_2024) time(anio) gvar(g1) long2
+Panel is not balanced
+Will use observations with Pair balanced (observed at t0 and t1)
+..................................................
+..................................................
+
+. estat event, window(-5 9)
+ATT by Periods Before and After treatment
+Event Study:Dynamic effects
+------------------------------------------------------------------------------
+             |      Coef.   Std. Err.      z    P>|z|     [95% Conf. Interval]
+-------------+----------------------------------------------------------------
+     Pre_avg |   .0005537   .0014035     0.39   0.693    -.0021971    .0033045
+    Post_avg |  -.0023528   .0012933    -1.82   0.069    -.0048876    .0001819
+         Tm6 |   -.001319   .0031988    -0.41   0.680    -.0075886    .0049505
+         Tm5 |    .002312    .002542     0.91   0.363    -.0026701    .0072942
+         Tm4 |   .0032658   .0017891     1.83   0.068    -.0002407    .0067724
+         Tm3 |  -.0001414   .0014871    -0.10   0.924     -.003056    .0027732
+         Tm2 |  -.0013487   .0014083    -0.96   0.338     -.004109    .0014116
+         Tp0 |   .0003082   .0014503     0.21   0.832    -.0025343    .0031506
+         Tp1 |   -.000639   .0013783    -0.46   0.643    -.0033405    .0020624
+         Tp2 |  -.0010741   .0013997    -0.77   0.443    -.0038175    .0016693
+         Tp3 |  -.0011007   .0015131    -0.73   0.467    -.0040662    .0018649
+         Tp4 |  -.0006787   .0014578    -0.47   0.642    -.0035358    .0021785
+         Tp5 |  -.0005388   .0014982    -0.36   0.719    -.0034752    .0023977
+         Tp6 |   -.003633   .0016966    -2.14   0.032    -.0069583   -.0003076
+         Tp7 |  -.0026137   .0018844    -1.39   0.165     -.006307    .0010796
+         Tp8 |  -.0072261   .0023588    -3.06   0.002    -.0118493   -.0026029
+         Tp9 |  -.0063325   .0037237    -1.70   0.089    -.0136308    .0009658
+------------------------------------------------------------------------------
+
+. csdid_plot
+
+. graph export "$est/cs_tuvo_hijo.png", replace 
+(file \\10.60.214.178\Repositorio_Datos_ADM\repositorio_ris\RIS_INVESTIGACION_11\190_impacto_jardines\03_EDITABLES\01_DATOS_SALIDA\FERTILIDAD_ML/estimaciones/cs_tuvo_hijo.png written in PNG format)
+
+. 
+. 
+. 
+. 
+. *USANDO A TODOS COMO CONTROL 
+. *BASE UV AÑO 
+. pq use rut_inn anio id_uv_2024 g1 muestra_t1 rel_t1 per_edad renta_imponible_anual monto_dep_anual monto_indep_anual meses_con_renta meses_cotizados_total n_hijos_menor5 per_fic_horastrabajo per_fic
+> _tipoeducacion_id per_fic_trabaja pob_total_uv densidad_ninos_uv using "$muestra/muestra_laboral_ingresos_v60_entrada.parquet", clear
+
+. 
+. keep if !missing(muestra_t1)
+(0 observations deleted)
+
+. replace g1 = 0 if muestra_t1 == 0 
+(10,203,801 real changes made)
+
+. replace rel_t1 = . if muestra_t1 == 0 
+(0 real changes made)
+
+. 
+. *INGRESOS juntando las dos fuentes 
+. egen monto_cot = rowtotal(monto_dep_anual monto_indep_anual), missing 
+(7288517 missing values generated)
+
+. gen ingreso_anual = renta_imponible_anual
+(8,604,153 missing values generated)
+
+. replace ingreso_anual =monto_cot if missing(renta_imponible_anual)
+(1,329,671 real changes made)
+
+. replace ingreso_anual = renta_imponible_anual + monto_indep_anual if !missing(monto_indep_anual) & !missing(renta_imponible_anual)
+(201,275 real changes made)
+
+. gen empleo_formal = (ingreso_anual > 0 & !missing(ingreso_anual))
+
+. gen ln_ingreso = ln(ingreso_anual) if ingreso_anual > 0
+(7,274,482 missing values generated)
+
+. gen ingreso_total = ingreso_anual 
+(7,274,482 missing values generated)
+
+. replace ingreso_total = 0 if missing(ingreso_total)
+(7,274,482 real changes made)
+
+. bys anio: egen m_anio = mean(ingreso_total)
+
+. gen ingreso_rel = 100 * ingreso_total/ m_anio 
+
+. gen uno = 1
+
+. 
+. 
+. *COLAPSO A UV AÑO 
+. gcollapse (mean) empleo_formal ln_ingreso ingreso_rel per_edad (sum) n_mujeres = uno n_con_ingreso = empleo_formal (firstnm) g1 rel_t1, by(id_uv_2024 anio)
+
+. gen nunca_tratada = (g1==0)
+
+. count 
+  72,116
+
+. gunique id_uv_2024 if nunca_tratada == 1
+N = 68,750; 6,545 unbalanced groups of sizes 1 to 11
+
+. gunique id_uv_2024 if nunca_tratada == 0
+N = 3,366; 319 unbalanced groups of sizes 1 to 11
+
