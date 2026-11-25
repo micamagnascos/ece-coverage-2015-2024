@@ -53,3 +53,24 @@ slides/script_short_term.md
 # RIS: las estimaciones extraídas (csv) sí se versionan; los guiones de reunión no
 !RIS/**/*.csv
 RIS/**/guion_reunion.md
+
+# Trabajo Desafíos: proyecto aparte, tiene su propio git local (nunca a GitHub)
+Trabajo Desafíos/
+mapa_rm_2023.html
+slides/mapa_rm_2023.html
+
+# Archivos temporales de LaTeX y Python
+*.aux
+*.fls
+*.fdb_latexmk
+*.nav
+*.out
+*.snm
+*.toc
+*.synctex.gz
+__pycache__/
+*.pyc
+Thumbs.db
+
+# Zips que repiten carpetas de entregas
+entregas/*.zip
