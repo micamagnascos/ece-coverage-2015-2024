@@ -200,7 +200,30 @@ log using "$est/log_placebo_edad.txt", text replace
 
 ---
 
-## 3. Extracción
+## 3. Anotar a mano (si no se pide extracción)
+
+Al final de cada do-file, antes de `log close`, agregar una lista corta.
+
+**En el 29:**
+```stata
+* CAMBIO 8: lista corta para anotar a mano
+list modelo outcome k b se media_ctr N n_uv if inlist(k, -3, -2, 0, 3, 6) & (outcome == "meses_todas" | (modelo == "sa_w_notr14" & outcome == "ingreso_real")), noobs sep(5)
+```
+**En el 28:**
+```stata
+* CAMBIO 4: lista corta para anotar a mano
+list modelo outcome k b se media_ctr N n_uv if inlist(k, -3, -2, 0, 3, 6), noobs sep(5)
+```
+
+Por modelo se anotan 5 filas (k = −3, −2, 0, 3 y 6), con b y se, más la media del control, N y n_uv.
+- El 29 tiene 3 modelos nuevos, así que son 15 filas.
+- El 28 tiene 4 modelos, así que son 20 filas.
+
+Con k = −3 y −2 se ve la pre-tendencia, y con k = 0, 3 y 6 el efecto.
+
+---
+
+## 4. Extracción
 
 Pedir:
 - `coefs_trab14_meses.dta` y `desc_trab14_meses.dta`
