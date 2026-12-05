@@ -38,3 +38,7 @@ fig.tight_layout(); fig.savefig(g + 'trab14_niveles.png', dpi=150); fig.savefig(
 # Solo las que no trabajaban en 2014
 grafico([(serie(c, 'coefs_trab14_extra', 'sa_w_notr14', 'empleo_formal'), '', AQUA)],
         100, 'Efecto en empleo formal (pp), no trabajaban en 2014', g + 'notr14_empleo', 'Empleo de las madres que no trabajaban en 2014 (29)')
+# Ingreso con ceros: trabajaban en 2014 vs trabajaban los 12 meses de 2014 (EF de UV)
+grafico([(serie(c, 'coefs_trab14_extra', 'sa_w_tr14', 'ingreso_real'), 'Trabajaban en 2014', NARANJA),
+         (serie(c, 'coefs_trab14_extra', 'sa_w_tr14m12', 'ingreso_real'), 'Trabajaban los 12 meses de 2014', AZUL)],
+        1 / 1000, 'Efecto en ingreso con ceros (miles de $ al mes)', g + 'trab14m12_ingreso', 'Ingreso con ceros: trabajaban en 2014 vs. los 12 meses (29)')

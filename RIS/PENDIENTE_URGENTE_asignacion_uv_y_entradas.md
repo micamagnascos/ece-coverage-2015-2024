@@ -50,6 +50,7 @@ La votación sacaba del diccionario los códigos ambiguo/division (línea 68 del
 | `mueve24` laboral (%) | — | — | 6,9 | 6,8 | 6,9 | 11,9 | 10,3 | **26,9** | 6,3 | 6,6 |
 
 Razones posibles de entrada (**no medidas por separado**):
+0. Cumple 18: el panel se corta en 18–70 años cada año (`rsh_uv_panel_2014_2024.do`), así que las más jóvenes entran al cumplir 18 (verificado 25/11). **MEDIDO 05/12: 60.320 madres entran justo a los 18, contra ~7 mil a los 19 y a los 20 (≈ 53 mil de más, ≈ 15% de las entradas después de 2014). Detalle en `arreglos_20261204/corte_18_entradas_20261205.md`.**
 1. Se inscribe en el RSH después (pico de 2020–2021 con el IFE; también pasa en fertilidad, con edad fija).
 2. Se cambia de una UV excluida (con jardín en 2014) a una de la muestra.
 3. 2022: reasignación de UV por la cartografía. Debería haber también salidas; el neto positivo sugiere que entran más de las que salen, y **no sabemos por qué**.
@@ -82,6 +83,16 @@ Pistas:
 
 ## 4. Qué hacer (en orden sugerido; nada escrito ni corrido)
 
+0. **SACAR EL CORTE DE 18 A 70 AÑOS DE LA BASE (Micaella, 25/11).** Lo puso solo para que el código corriera más rápido. Está en `rsh_uv_panel_2014_2024.do`, en 4 lugares: `keep if per_edad >= 18 & per_edad <= 70` (líneas 93 y 159, FPS 2014 y 2015; 223, RSH 2016–2023; 281, RSH 2024). Como se aplica cada año, las madres jóvenes entran a la laboral recién al cumplir 18, y los años en que tenían menos de 18 no cuentan para "tener un hijo menor de 5". Probablemente afecta poco (la balanceada, que saca todas las entradas, da un efecto parecido), pero no está medido.
+   - **Primero medir:** en el `09`, después de armar la laboral: `bys rut_inn: egen anio_entra = min(anio)` y `tab per_edad if anio == anio_entra & anio > 2014 & per_edad <= 19`.
+   - **Al sacarlo, revisar:**
+     - La base va a ser más grande. Si no corre, cortar al menos en edades que no sirven para ninguna muestra (por ejemplo, menores de 12).
+     - `todas` y placebo (`21`, `28`) solo exigen `per_edad <= 49`. El piso de 18 venía de la base, así que hay que agregarlo ahí.
+     - `v60` se clasifica en el primer año con datos. Sin el piso, para algunas mujeres sería un año en que tenían menos de 18, con otro hogar.
+     - Fertilidad (18–35 en 2014) no debería cambiar, pero conviene comparar los N.
+     - Comentario del `09` (línea ~208, "ya esta restringido para mujeres mayores de 18"): actualizarlo.
+   - **Decidir** la edad mínima de la laboral (¿desde que aparece con un hijo, desde los 15?).
+   - Después hay que volver a correr todas las muestras y estimaciones.
 1. **Chequeo B (puente carto–shapes 2022–2024):** ¿coinciden comuna y nombre para cada código? ¿Cuánta gente queda en códigos sin shape? Si no coinciden, 2022–2024 tampoco está limpio. Partir por este.
 2. **Chequeo A (solo carto):** para cada código de 2021, % de su gente que queda en su código 2022 más común (comparar con 2020 → 2021).
 3. **Entradas por razón:** en el panel completo (antes de `keep if muestra_t1 == 1`), para cada madre en su primer año en la muestra: ¿estaba en los datos el año anterior? No → aparece en los datos (razón 1); sí, en una UV excluida → razón 2 o 3 (si es 2022, probablemente 3). Contar entradas y salidas de 2022 entre UV excluidas y de la muestra.

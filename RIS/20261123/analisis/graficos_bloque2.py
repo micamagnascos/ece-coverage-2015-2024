@@ -68,3 +68,7 @@ fig.tight_layout(); fig.savefig(g + 'todas_n_mujeres.png', dpi=150); fig.savefig
 grafico([(serie(c, 'coefs_todas_extra', 'sa_mov18_todas', 'tasa_llegada'), 'Llegadas (% que llegó ese año)', AZUL),
          (serie(c, 'coefs_todas_extra', 'sa_mov18_todas', 'tasa_salida'), 'Salidas (% que se fue ese año)', NARANJA)],
         100, 'Efecto (pp), cohortes 2018–2024', g + 'todas_mudanzas', 'Llegadas y salidas de la UV, todas las mujeres (28)')
+# Madres (muestra laboral), llegadas y salidas sin cohortes 2015-2017 (32 A)
+grafico([(serie(c, 'coefs_robustez_extra', 'sa_mov18', 'tasa_llegada_lab'), 'Llegadas (% que llegó ese año)', AZUL),
+         (serie(c, 'coefs_robustez_extra', 'sa_mov18', 'tasa_salida_lab'), 'Salidas (% que se fue ese año)', NARANJA)],
+        100, 'Efecto (pp), cohortes 2018–2024', g + 'madres_mudanzas', 'Llegadas y salidas de la UV, madres (32 A)')

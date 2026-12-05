@@ -47,7 +47,7 @@
 \vspace{-1.2cm}
 
 \begin{idea}
-\textbf{En una frase.} Antes de 2022 no hay llave entre el código de UV del carto del RSH y el polígono de la UV. Para reemplazarla, la UV de cada código se deduce \emph{por votación}: se mira dónde vive su gente el año siguiente. La votación le da \textbf{una sola UV 2024 a cada código}, aunque el código cubra más de una. Eso genera mala asignación entre 2016 y 2021, mudanzas que no son mudanzas en 2022 y entradas y salidas de la muestra. Todavía no sabemos bien por qué cambia el carto en 2022 ni cuánto pesa cada cosa.
+\textbf{En una frase.} El objetivo es darle a cada persona, cada año, el código de su UV equivalente en el mapa de 2024. Antes de 2022 no hay llave entre el código de UV del carto del RSH y el polígono de la UV. Para reemplazarla, la UV de cada código se deduce \emph{por votación}: se mira dónde vive su gente el año siguiente. La votación le da \textbf{una sola UV 2024 a cada código}, aunque el código cubra más de una. Eso genera mala asignación entre 2016 y 2021, mudanzas que no son mudanzas en 2022 y entradas y salidas de la muestra. Todavía no sabemos bien por qué cambia el carto en 2022 ni cuánto pesa cada cosa.
 \end{idea}
 
 \tableofcontents
@@ -110,6 +110,26 @@ Como el mapa de UV cambia de un año a otro, cada capa hay que llevarla al mapa 
 \node[caja] (p) {Polígono 2019\\ \texttt{13101-05}};
 \node[caja,right=4.2cm of p] (u) {UV 2024\\ \texttt{X}};
 \draw[flecha] (p) -- node[above,etiq]{mayor área de solape} (u);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Ejemplo con límites reales (Ovalle).} En el mapa 2023 la UV ``Ariztía -- David Perry'' (borde rojo punteado) es una sola. En el mapa 2024 su área queda repartida entre dos UV, el 79\% en Ariztía (azul) y el 20\% en Fray Jorge (verde). Mi crosswalk la asigna a Ariztía, que es la de mayor solape, y la marca con \texttt{flag\_division}. Para 2016--2021 el cálculo es el mismo, con las capas de esos años.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15]
+\fill[verde!14] (1.46,3.37) -- (1.54,3.35) -- (1.97,3.35) -- (2.04,3.21) -- (2.18,3.27) -- (2.64,2.26) -- (2.93,1.90) -- (3.01,1.76) -- (3.07,1.58) -- (2.96,1.53) -- (2.84,1.64) -- (2.74,1.79) -- (2.69,1.79) -- (2.38,1.62) -- (2.43,1.49) -- (2.38,1.29) -- (2.33,1.22) -- (2.17,1.12) -- (2.25,0.99) -- (2.41,0.88) -- (2.46,0.79) -- (2.40,0.69) -- (2.35,0.53) -- (2.11,0.22) -- (1.93,0.07) -- (1.75,0.00) -- (1.63,0.40) -- (1.46,0.68) -- (1.36,0.93) -- (0.87,1.75) -- (0.66,1.80) -- (0.61,1.76) -- (0.00,3.11) -- (0.42,3.29) -- (0.46,3.23) -- (0.95,3.31) -- (1.19,3.37) -- (1.41,3.47) -- cycle;
+\fill[azul!14] (4.13,4.49) -- (4.30,4.24) -- (4.36,4.23) -- (4.43,4.03) -- (5.38,3.08) -- (5.29,3.00) -- (5.04,2.89) -- (4.43,2.71) -- (4.20,2.52) -- (3.90,2.41) -- (3.22,2.22) -- (2.89,2.06) -- (2.83,2.01) -- (2.64,2.26) -- (2.10,3.46) -- (2.21,3.48) -- (2.44,3.58) -- (2.86,4.13) -- (3.07,4.34) -- (3.38,4.56) -- (3.64,4.80) -- (3.72,4.93) -- cycle;
+\fill[verde!45] (2.76,1.94) -- (2.50,1.78) -- (2.42,2.13) -- (2.19,2.07) -- (2.14,2.08) -- (2.04,2.03) -- (1.95,2.06) -- (1.87,2.05) -- (1.73,2.24) -- (1.71,2.24) -- (1.65,2.31) -- (1.31,3.08) -- (1.53,3.17) -- (1.45,3.38) -- (1.54,3.35) -- (1.97,3.35) -- (2.04,3.21) -- (2.18,3.27) -- (2.64,2.26) -- (2.83,2.01) -- cycle;
+\fill[azul!40] (5.38,3.08) -- (5.29,3.00) -- (5.04,2.89) -- (4.43,2.71) -- (4.20,2.52) -- (3.90,2.41) -- (3.22,2.22) -- (2.89,2.06) -- (2.83,2.01) -- (2.64,2.26) -- (2.10,3.46) -- (2.21,3.48) -- (2.44,3.58) -- (3.01,4.22) -- (3.42,4.50) -- (3.38,4.56) -- (3.64,4.80) -- (3.72,4.93) -- (4.25,4.33) -- (4.30,4.24) -- (4.36,4.23) -- (4.43,4.03) -- cycle;
+\draw[verde!70!black,thick] (1.46,3.37) -- (1.54,3.35) -- (1.97,3.35) -- (2.04,3.21) -- (2.18,3.27) -- (2.64,2.26) -- (2.93,1.90) -- (3.01,1.76) -- (3.07,1.58) -- (2.96,1.53) -- (2.84,1.64) -- (2.74,1.79) -- (2.69,1.79) -- (2.38,1.62) -- (2.43,1.49) -- (2.38,1.29) -- (2.33,1.22) -- (2.17,1.12) -- (2.25,0.99) -- (2.41,0.88) -- (2.46,0.79) -- (2.40,0.69) -- (2.35,0.53) -- (2.11,0.22) -- (1.93,0.07) -- (1.75,0.00) -- (1.63,0.40) -- (1.46,0.68) -- (1.36,0.93) -- (0.87,1.75) -- (0.66,1.80) -- (0.61,1.76) -- (0.00,3.11) -- (0.42,3.29) -- (0.46,3.23) -- (0.95,3.31) -- (1.19,3.37) -- (1.41,3.47) -- cycle;
+\draw[azul,thick] (4.13,4.49) -- (4.30,4.24) -- (4.36,4.23) -- (4.43,4.03) -- (5.38,3.08) -- (5.29,3.00) -- (5.04,2.89) -- (4.43,2.71) -- (4.20,2.52) -- (3.90,2.41) -- (3.22,2.22) -- (2.89,2.06) -- (2.83,2.01) -- (2.64,2.26) -- (2.10,3.46) -- (2.21,3.48) -- (2.44,3.58) -- (2.86,4.13) -- (3.07,4.34) -- (3.38,4.56) -- (3.64,4.80) -- (3.72,4.93) -- cycle;
+\draw[rojo,very thick,dashed] (5.38,3.08) -- (5.29,3.00) -- (5.04,2.89) -- (4.43,2.71) -- (4.20,2.52) -- (3.09,2.17) -- (2.89,2.06) -- (2.76,1.94) -- (2.50,1.78) -- (2.42,2.13) -- (2.19,2.07) -- (2.14,2.08) -- (2.04,2.03) -- (1.95,2.06) -- (1.87,2.05) -- (1.73,2.24) -- (1.71,2.24) -- (1.65,2.31) -- (1.31,3.08) -- (1.53,3.17) -- (1.45,3.38) -- (1.54,3.35) -- (1.97,3.35) -- (1.95,3.40) -- (2.08,3.47) -- (2.10,3.46) -- (2.21,3.48) -- (2.44,3.58) -- (3.01,4.22) -- (3.42,4.50) -- (3.32,4.65) -- (3.52,4.83) -- (3.66,5.00) -- (4.25,4.33) -- (4.30,4.24) -- (4.36,4.23) -- (4.43,4.03) -- cycle;
+\node[font=\small\bfseries] at (3.61,3.36) {79\%};
+\node[font=\small\bfseries] at (2.02,2.64) {20\%};
+\node[azul,font=\small\bfseries,align=center] at (5.0,4.9) {UV 2024\\Ariztía};
+\node[verde!60!black,font=\small\bfseries,align=center] at (0.2,0.9) {UV 2024\\Fray Jorge};
+\node[cajaok,text width=4.6cm,anchor=west] at (6.6,3.6) {\textbf{Resultado}\\Polígono 2023 ``Ariztía -- David Perry'' $\rightarrow$ UV 2024 Ariztía\\\texttt{flag\_division} $=1$};
+\node[cajamal,text width=4.6cm,anchor=west,draw=rojo] at (6.6,1.6) {\textcolor{rojo}{- - -} Polígono 2023\\(límite real)};
 \end{tikzpicture}
 \end{center}
 
@@ -362,7 +382,7 @@ Lo que el mecanismo de la votación \textbf{no} explica, y hay que mirar aparte:
 %=====================================================================
 \section{Lo óptimo}
 
-La votación fue la mejor opción con los datos que había, pero tiene un límite: deduce la UV de cada código a partir de dónde está su gente el año siguiente, y solo puede darle una UV a cada código. \textbf{Lo ideal es no tener que deducirla: tener directamente la UV de cada persona.}
+La votación fue la mejor opción con los datos que había, pero tiene un límite, ya que deduce la UV de cada código a partir de dónde está su gente el año siguiente. \textbf{Lo ideal es no tener que deducirla, sino tener el eslabón que falta}, es decir, que en cada año 2016--2021 el código \texttt{uv\_rsh} del carto sea el mismo código del polígono de la capa de UV de ese año, como ya pasa desde 2022.
 
 \begin{center}
 \begin{tikzpicture}[node distance=1.1cm]
@@ -376,36 +396,29 @@ La votación fue la mejor opción con los datos que había, pero tiene un límit
 \node[etiq,left=0.2cm of m,text width=1.6cm,align=right] {\textbf{Hoy}\\2016--2021};
 
 \node[caja,below=1.4cm of m] (m2) {Mujer\\año $t$};
-\node[cajaok,right=of m2,text width=5.6cm] (dir) {Su dirección del año $t$ ubicada\\en el mapa de UV 2024 (o 2022)};
-\node[caja,right=of dir] (u2) {UV 2024};
-\draw[flechaok] (m2) -- (dir);
-\draw[flechaok] (dir) -- (u2);
+\node[caja,right=of m2] (c2) {Código carto\\año $t$};
+\node[cajaok,right=of c2] (p2) {Polígono\\año $t$\\(mismo código)};
+\node[caja,right=of p2] (u2) {UV 2024};
+\draw[flechaok] (m2) -- (c2);
+\draw[flechaok] (c2) -- node[above,etiq]{llave} (p2);
+\draw[flechaok] (p2) -- node[above,etiq]{mi\\crosswalk} (u2);
 \node[etiq,left=0.2cm of m2,text width=1.6cm,align=right] {\textbf{Óptimo}\\2016--2021};
 \end{tikzpicture}
 \end{center}
 
-\subsection*{Las opciones, de mejor a peor}
-
 \begin{optimo}
-\textbf{Opción 1 (la ideal): la UV 2024 (o 2022) de cada persona, cada año, asignada por el MDSF.}\\
-Que el MDSF ubique la dirección de cada persona en cada año 2016--2021 en \textbf{el mismo mapa de UV que usa desde 2022}, como ya lo hace desde ese año. Con eso:
+\textbf{La llave entre el código del carto y el polígono, para cada año 2016--2021.}\\
+Sirve cualquiera de estas dos formas.
 \begin{itemize}
-\item No hace falta votación ni llave: cada persona queda en su UV correcta, también la parte ``perdedora''.
-\item Las mudanzas pasan a ser mudanzas reales (solo cambian de UV las que cambian de dirección).
-\item Las entradas por reasignación (razón 3) desaparecen.
+\item La capa de UV (shapefile) con la que el MDSF asignó \texttt{uv\_rsh} cada año, con ese mismo código.
+\item Una tabla por año con la equivalencia entre el código \texttt{uv\_rsh} y el código del polígono de la capa de ese año (o con el código de 2022).
 \end{itemize}
-Como 2022 ya está en el mapa nuevo y mi crosswalk lleva 2022 a 2024, sirve tanto el mapa de 2022 como el de 2024.
+Con eso la cadena queda igual que en 2022--2024. Cada código del carto se une a su polígono, y mi crosswalk de áreas lo lleva a la UV 2024. No hace falta votación, y las mudanzas y entradas falsas de 2022 deberían desaparecer.
 \end{optimo}
 
 \begin{idea}
-\textbf{Opción 2: la llave entre códigos (el eslabón que falta).}\\
-Una tabla por año 2016--2021: ``código \texttt{uv\_rsh} del carto $\leftrightarrow$ polígono de la capa de UV de ese año''. Sirve también \textbf{la capa (shapefile) que usó el MDSF para asignar \texttt{uv\_rsh} cada año}, con ese mismo código. Con eso, mi crosswalk de áreas hace el resto, igual que en 2022.\\[3pt]
-\textbf{Ojo:} sigue siendo una asignación por código. Si un polígono de 2021 cubre dos UV 2024, toda su gente queda en la de mayor área. Arregla ``a qué polígono corresponde cada código'', pero no ``el polígono es más grande que la UV 2024''. Mejora mucho la votación, pero no la reemplaza del todo como la opción 1.
-\end{idea}
-
-\begin{idea}
-\textbf{Opción 3 (como mínimo): saber qué pasó en 2022.}\\
-La documentación del carto: qué capa de UV usaba el MDSF antes de 2022, qué cambió ese año y por qué cambia de código el 30\% de las personas. No arregla nada por sí sola, pero responde la pregunta 1 de la sección 5 y dice si la opción 2 existe.
+\textbf{Como mínimo, saber qué pasó en 2022.}\\
+La documentación del carto, es decir, qué capa de UV usaba el MDSF antes de 2022, qué cambió ese año y por qué cambia de código el 30\% de las personas. Esto responde la pregunta 1 de la sección 6 y dice si la llave existe.
 \end{idea}
 
 \subsection*{Cómo explicárselo al RIS}
@@ -416,11 +429,10 @@ Para el proyecto necesitamos ubicar a cada persona del RSH en una misma divisió
 
 Desde 2022, el código de UV del carto del RSH (\texttt{uv\_rsh}, archivos \texttt{midesof\_rsh\_uv\_AAAA12}) coincide con el código de las capas de UV, y podemos ubicar a cada persona sin problemas. Entre 2016 y 2021, en cambio, el código \texttt{uv\_rsh} usa otro sistema y no coincide con el de ninguna capa de UV que tengamos, así que no podemos saber a qué UV corresponde. Además, en 2022 cerca del 30\% de las personas cambia de código, mucho más que en otros años.
 
-Quisiéramos pedir, en orden de preferencia:
+Quisiéramos pedir, en orden de preferencia,
 \begin{enumerate}[label=\arabic*.]
-\item Para cada persona y año 2016--2021, el código de UV que le correspondería con la cartografía que el MDSF usa desde 2022 (la misma de los archivos 2022--2024).
-\item Si eso no es posible: la capa de UV (shapefile) con la que se asignó \texttt{uv\_rsh} en cada año 2016--2021, con ese mismo código, o una tabla de equivalencia entre los códigos \texttt{uv\_rsh} de 2016--2021 y los de 2022.
-\item En cualquier caso: la documentación de qué cambió en la asignación de UV del RSH en 2022.
+\item la capa de UV (shapefile) con la que se asignó \texttt{uv\_rsh} en cada año 2016--2021, con ese mismo código, o una tabla de equivalencia entre los códigos \texttt{uv\_rsh} de 2016--2021 y los de 2022, y
+\item la documentación de qué cambió en la asignación de UV del RSH en 2022.
 \end{enumerate}
 \end{tcolorbox}
 

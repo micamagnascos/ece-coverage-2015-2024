@@ -74,3 +74,9 @@ Thumbs.db
 
 # Zips que repiten carpetas de entregas
 entregas/*.zip
+
+# Entrega final AFG: solo se versionan el tex y el pdf final
+entregas/entrega_AFG/*
+!entregas/entrega_AFG/entrega_AFG.tex
+!entregas/entrega_AFG/entrega_AFG.pdf
+.vscode/*.bak
