@@ -1,0 +1,357 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+
+% ---------------------------------------------------------------------------
+% Defensa AFG, Magíster en Políticas Públicas UC
+% Fuente única de cifras: entregas/entrega_AFG/entrega_AFG.tex
+% ---------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{appendixnumberbeamer}
+
+\graphicspath{{figuras/}}
+
+% ---------------------------------------------------------------------------
+% Paleta (navy / steel), igual que las presentaciones anteriores
+% ---------------------------------------------------------------------------
+\definecolor{navy}{RGB}{16,32,63}
+\definecolor{steel}{RGB}{43,92,157}
+\definecolor{steellight}{RGB}{140,175,214}
+\definecolor{bgpanel}{RGB}{240,243,247}
+\definecolor{graytext}{RGB}{95,95,95}
+\definecolor{acento}{RGB}{222,120,40}
+
+% ---------------------------------------------------------------------------
+% Tema minimalista
+% ---------------------------------------------------------------------------
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=steel}
+\setbeamercolor{block title}{fg=white,bg=steel}
+\setbeamercolor{block body}{fg=black,bg=bgpanel}
+\setbeamercolor{itemize item}{fg=steel}
+\setbeamerfont{frametitle}{series=\bfseries}
+
+\setbeamertemplate{itemize item}{\raise1.2pt\hbox{\textcolor{steel}{\rule{4pt}{4pt}}}}
+\setlist[itemize]{itemsep=4pt, topsep=2pt, leftmargin=*}
+\setlist[enumerate]{itemsep=4pt, topsep=2pt, leftmargin=*}
+
+\setbeamertemplate{frametitle}{
+  \vspace{0pt}
+  \hspace{2pt}\textcolor{navy}{\large\bfseries\insertframetitle}\par
+  \vspace{-4pt}
+  \hspace{2pt}\makebox[0pt][l]{\textcolor{steel}{\rule{0.94\paperwidth}{0.7pt}}}
+  \vspace{-8pt}
+}
+
+\setbeamertemplate{footline}{
+  \hspace{10pt}\raisebox{6pt}{\textcolor{graytext}{\scriptsize\insertsection}}
+  \hfill
+  \raisebox{6pt}{\textcolor{graytext}{\scriptsize\insertframenumber\,/\,\inserttotalframenumber}}
+  \hspace{10pt}
+  \vspace{6pt}
+}
+
+% ---------------------------------------------------------------------------
+% Macros
+% ---------------------------------------------------------------------------
+% Fuente o nota al pie de la diapo
+\newcommand{\fuente}[1]{\par\vspace{2pt}{\raggedright\scriptsize\textcolor{graytext}{#1}\par}}
+% Mensaje de una línea al final de la diapo
+\newcommand{\takeaway}[1]{\par\vspace{5pt}{\small\textcolor{steel}{$\Rightarrow$}\ \textbf{\textcolor{navy}{#1}}\par}}
+% Número clave en grande + su lectura
+\newcommand{\cifra}[2]{{\fontsize{28}{30}\selectfont\bfseries\textcolor{steel}{#1}}\par\vspace{3pt}{\small\textcolor{graytext}{#2}}\par}
+\newcommand{\cifrachica}[2]{{\fontsize{18}{20}\selectfont\bfseries\textcolor{steel}{#1}}\par\vspace{1pt}{\scriptsize\textcolor{graytext}{#2}\par}}
+% Etiquetas para distinguir tipos de afirmación
+\newcommand{\cuenta}{\textcolor{acento}{\textbf{Cuenta aproximada}}}
+\newcommand{\hipotesis}{\textcolor{acento}{\textbf{Hipótesis}}}
+% Panel gris con texto
+\newcommand{\panel}[2][\linewidth]{\colorbox{bgpanel}{\parbox{\dimexpr#1-2\fboxsep}{#2}}}
+% Pendiente
+\newcommand{\aut}[1]{{\scriptsize\textcolor{graytext}{(#1)}}}
+% Citas chicas: en línea (\autchica) o en línea aparte bajo una afirmación (\cita)
+\newcommand{\autchica}[1]{{\fontsize{6.5}{7.5}\selectfont\textcolor{graytext}{(#1)}}}
+\newcommand{\cita}[1]{\par\vspace{-1pt}{\fontsize{6.5}{7.5}\selectfont\textcolor{graytext}{#1}\par}}
+\newcommand{\pendiente}[1]{\textcolor{red}{[PENDIENTE: #1]}}
+
+\title{Impacto de la educación parvularia pública en fertilidad y participación laboral femenina en Chile}
+\author{Micaella Magnasco}
+\date{Diciembre 2026}
+
+\begin{document}
+
+% Versión corta (máx. 7 min) para la reunión con los ayudantes de Andrés, 10/12/2026.
+% Mismos temas que la defensa, sin motivación, literatura, robustez, implicancias de política ni anexo.
+\begin{frame}[plain,noframenumbering]
+\vspace{28pt}
+\begin{center}
+{\LARGE\bfseries\color{navy} Impacto de la educación parvularia pública\\[4pt] en fertilidad y participación laboral femenina\\[4pt] en Chile}
+
+\vspace{10pt}
+\textcolor{steel}{\rule{0.5\paperwidth}{0.6pt}}
+
+\vspace{12pt}
+{\large Micaella Magnasco}\\[4pt]
+{\small Diciembre 2026}
+
+\vspace{8pt}
+\begin{minipage}{0.78\textwidth}\centering
+{\scriptsize\linespread{0.95}\selectfont\textcolor{graytext}{Parte del proyecto ``New Kids on the Block? The Effects of Local Childcare Access on Maternal Employment and Fertility'', de Pedro Carneiro, Andrés Hojman, Marigen Narea y Jorge Rodríguez, desarrollado en el Registro de Información Social del Ministerio de Desarrollo Social y Familia.}\par}
+\end{minipage}
+\end{center}
+\end{frame}
+
+\section{Pregunta}
+
+\begin{frame}{Pregunta}
+\vspace{30pt}
+\panel{\centering\vspace{4pt}\normalsize\textbf{\textcolor{navy}{¿Cuál es el impacto de ofrecer educación parvularia pública sobre el empleo,\\los ingresos y la fertilidad de las madres?}}\vspace{4pt}}\par
+\vspace{14pt}
+{\small Se comparan los barrios que reciben su primer jardín público de JUNJI o Integra entre 2015 y 2024 con los que nunca lo reciben, antes y después de la apertura (diferencias en diferencias, estimado como estudio de eventos).\par}
+\end{frame}
+
+\section{Datos}
+
+\begin{frame}{Datos, registros que siguen a cada madre año a año en su barrio}
+\vspace{4pt}
+\begin{columns}[T]
+\begin{column}{0.38\textwidth}
+\vspace{6pt}
+{\small\textbf{\textcolor{navy}{Unidad vecinal (UV)}}}
+\begin{itemize}\setlength{\itemsep}{8pt}\small
+  \item Una subdivisión de la comuna que usa el MDSF
+  \item Mucho más chica que la comuna, con superficie mediana de 2 km\textsuperscript{2} y en promedio 3.600 habitantes, frente a 116 mil en la comuna
+\end{itemize}
+\takeaway{La UV permite medir el acceso a un jardín a nivel de barrio, no de comuna.}
+\vspace{8pt}
+\fuente{Acceso a través del Registro de Información Social (MDSF), en computadores aislados y con datos innominados. Las UV se llevan a los límites de 2024 (6.887 UV en 345 comunas) con una tabla de correspondencia.}
+\end{column}
+\begin{column}{0.6\textwidth}
+\begin{tikzpicture}[
+  src/.style={draw=steel,fill=bgpanel,rounded corners=2pt,text width=4.1cm,font=\scriptsize,inner sep=3pt,align=left,minimum height=0.95cm},
+  arr/.style={-{Stealth[length=4pt]},steel,thick}]
+\node[src] (rsh) {\textbf{RSH} (FPS 2014--15)\\en qué UV vive cada mujer cada año};
+\node[src,below=3pt of rsh] (sii) {\textbf{Rentas SII y cotizaciones}\\empleo formal, ingreso, meses};
+\node[src,below=3pt of sii] (rc) {\textbf{Registro Civil}\\hijos y nacimientos};
+\node[src,below=3pt of rc] (mat) {\textbf{Matrícula parvularia}\\asistencia de cada hijo};
+\node[src,below=3pt of mat] (jar) {\textbf{JUNJI e Integra} (transparencia)\\ubicación y año de apertura};
+\node[draw=navy,fill=navy,text=white,rounded corners=3pt,text width=2.7cm,align=center,font=\small,inner sep=6pt]
+  (panel) at ($(sii.east)!0.5!(mat.east)+(2.0,0)$) {\textbf{Panel de mujeres\\2014--2024}\\[2pt]{\scriptsize vinculado por RUT innominado}};
+\node[draw=steel,fill=white,rounded corners=3pt,text width=2.7cm,align=center,font=\small,inner sep=5pt,below=0.5cm of panel]
+  (uv) {\textbf{Promedios por UV y año}};
+\foreach \n in {rsh,sii,rc,mat} \draw[arr] (\n.east) -- (panel.west);
+\draw[arr] (jar.east) -- (uv.west);
+\draw[arr] (panel) -- (uv);
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+\section{Diseño}
+
+\begin{frame}{Diseño, tratamiento y muestras}
+\vspace{2pt}
+\panel{\centering\vspace{4pt}{\small\textbf{\textcolor{navy}{Tratamiento \quad 0 jardines públicos \ \textcolor{steel}{$\rightarrow$} \ 1 o más jardines públicos}}}\par\vspace{2pt}{\footnotesize Desde ese año la UV es tratada, y lo sigue siendo en los años siguientes}\vspace{4pt}}\par
+\vspace{20pt}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+{\small\textbf{\textcolor{navy}{Unidades vecinales}}}\par\vspace{3pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{3.1cm}r@{}}
+\toprule
+Grupo & Definición & N.\textordmasculine\ UV \\
+\midrule
+\textbf{\textcolor{steel}{Tratadas}} & Sin jardín en 2014, abren el primero entre 2015 y 2024 & 319 \\
+\addlinespace
+\textbf{\textcolor{steel}{Nunca}}\newline\textbf{\textcolor{steel}{tratadas}} & Sin jardín hasta 2024 (control) & 4.174 \\
+\addlinespace
+\textcolor{graytext}{Excluidas} & \textcolor{graytext}{Ya tenían jardín en 2014} & \textcolor{graytext}{2.394} \\
+\bottomrule
+\end{tabular}
+
+\end{column}
+\begin{column}{0.5\textwidth}
+{\small\textbf{\textcolor{navy}{Muestras de mujeres del 60\% más vulnerable}}}
+\begin{itemize}\setlength{\itemsep}{5pt}\footnotesize
+  \item \textbf{Mercado laboral} \textcolor{steel}{$\rightarrow$} \textbf{madres}. Hijo menor de 5 años en algún año 2014--2024 {\textcolor{graytext}{(816.836)}}
+  \item \textbf{Fertilidad} \textcolor{steel}{$\rightarrow$} \textbf{mujeres en edad fértil}. De 18 a 35 años en 2014, con o sin hijos {\textcolor{graytext}{(1.022.069)}}
+  \item \textbf{Matrícula} \textcolor{steel}{$\rightarrow$} \textbf{niños}. Menores de 5 años, hijos de madres de la muestra
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+\fuente{Todas las mujeres se siguen desde su primer año en los registros, aunque el hijo nazca después o cumpla 5 años. El 60\% más vulnerable se define una sola vez, en el primer año de cada mujer, para que nadie entre o salga de la muestra porque cambie su tramo.}
+\end{frame}
+
+% Tratadas, control y jardines en el territorio (sin título para dar espacio al mapa)
+\begin{frame}
+\centering
+\includegraphics[width=\textwidth,height=0.97\textheight,keepaspectratio]{mapa_santiago_ancho.png}
+\end{frame}
+
+\begin{frame}{Estrategia empírica}
+\vspace{6pt}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\begin{itemize}\setlength{\itemsep}{6pt}\small
+  \item \textbf{Método.} Diferencias en diferencias con adopción escalonada, estimado como estudio de eventos, con efectos fijos de UV y año
+  \item \textbf{Estimador.} Sun y Abraham (2021) \textcolor{steel}{$\rightarrow$} compara cada cohorte solo con las UV nunca tratadas
+  \item \textbf{Balance en 2014.} Madres similares en características observables. Las UV solo difieren en tamaño, las tratadas tienen el doble de población
+\end{itemize}
+\end{column}
+\begin{column}{0.53\textwidth}
+{\small\textbf{\textcolor{navy}{Estudio de eventos}}}\par\vspace{2pt}
+\panel{\footnotesize
+\[
+\begin{aligned}
+Y_{ut} = {} & \alpha_u + \lambda_t + \sum_{g}\sum_{k\neq -1} \delta_{g,k}\,\mathbf{1}[G_u=g]\,\mathbf{1}[t-G_u=k] \\
+& + \gamma X_{ut} + \varepsilon_{ut}
+\end{aligned}
+\]
+\scriptsize $Y_{ut}$ promedio de las madres de la UV $u$ en el año $t$, $G_u$ año del primer jardín, $k$ años desde la apertura, $X_{ut}$ edad promedio de las madres. Ponderado por madres, errores agrupados por UV.}
+\end{column}
+\end{columns}
+\takeaway{Es una ITT, el efecto sobre todas las madres de la UV, usen o no el jardín.}
+\end{frame}
+
+\section{Resultados}
+
+\begin{frame}{Resultados, matrícula de los niños}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\vspace{8pt}
+\includegraphics[width=\textwidth]{pe_matricula_sinbarras.png}
+\end{column}
+\begin{column}{0.38\textwidth}
+\vspace{10pt}
+\begin{itemize}\setlength{\itemsep}{5pt}\small
+  \item \textbf{Y} = proporción de niños menores de 5 años del barrio con matrícula parvularia
+  \item \textbf{Al abrir el jardín, la matrícula sube 3 pp}, un 9,5\% más que antes de la apertura, y se mantiene
+  \item \textbf{Sin pre-tendencias}
+  \item \textbf{Sube más en sala cuna} (+19\%) que en nivel medio (+7\%)
+  \item \textbf{¿Por qué no es más?} Es matrícula neta, en el barrio de la madre y solo del 60\% más vulnerable
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{En los barrios que reciben su primer jardín, la matrícula sube casi 10\% de inmediato y se mantiene.}
+\fuente{Intervalos al 95\%.}
+\end{frame}
+
+\begin{frame}{Resultados, empleo formal de las madres}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\textwidth]{lab_empleo_ambas_n.png}
+\end{column}
+\begin{column}{0.38\textwidth}
+\vspace{6pt}
+\begin{itemize}\setlength{\itemsep}{7pt}\small
+  \item \textbf{Y} = proporción de madres del barrio con empleo formal
+  \item \textbf{El empleo sube cerca de 1 pp}, sin pre-tendencias
+  \item \textbf{No hay salto, crece con los años}, hasta 1,6 pp entre el quinto y el noveno año
+\end{itemize}
+\vspace{8pt}
+{\small\hipotesis, el efecto se acumula, porque las madres que consiguen o mantienen un empleo gracias al jardín lo conservan después.}
+\end{column}
+\end{columns}
+\takeaway{Por cada 10 pp de matrícula, el empleo de las madres sube cerca de 3 pp.}
+\fuente{Círculos, muestra completa. Cuadrados, panel balanceado. Intervalos al 95\%. Barras, madres tratadas en cada $k$. \cuenta\ para 10 pp de matrícula, efecto en empleo dividido por efecto en matrícula.}
+\end{frame}
+
+\begin{frame}{Resultados, meses trabajados e ingreso laboral}
+\vspace{4pt}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\centering
+{\small\textbf{\textcolor{navy}{Meses trabajados al año}}}\par\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{lab_meses_sin9.png}\par\vspace{2pt}
+{\small \textbf{Suben 2,2\%} (+0,11 meses al año)}
+\end{column}
+\begin{column}{0.49\textwidth}
+\centering
+{\small\textbf{\textcolor{navy}{Ingreso laboral mensual, con ceros}}}\par\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{lab_ingreso_sin9.png}\par\vspace{2pt}
+{\small \textbf{Sube 3,8\%} (+11 mil pesos al mes)}
+\end{column}
+\end{columns}
+\takeaway{En los barrios que reciben su primer jardín, las madres trabajan en promedio más meses y ganan más, con la misma rampa que el empleo.}
+\fuente{Intervalos al 95\%. Pesos de 2024, con cero para las madres sin ingreso.}
+\end{frame}
+
+\begin{frame}[label=fert]{Resultados, fertilidad}
+\begin{columns}[T]
+\begin{column}{0.6\textwidth}
+\vspace{2pt}
+\includegraphics[width=0.95\textwidth]{fert_sinbarras.png}
+\end{column}
+\begin{column}{0.38\textwidth}
+\vspace{6pt}
+\begin{itemize}\setlength{\itemsep}{6pt}\small
+  \item \textbf{Y} = proporción de mujeres de la UV que tuvo un hijo en el año
+  \item \textbf{No se encuentra un efecto significativo}, sin pre-tendencias
+  \item \textbf{Tampoco con otras medidas}
+  \item \textbf{En línea con una literatura dividida} \textcolor{steel}{$\rightarrow$} \hipotesis, el jardín abarata tener hijos pero encarece el tiempo de la madre
+\end{itemize}
+\end{column}
+\end{columns}
+\takeaway{En las UV que reciben su primer jardín, no se encuentra un efecto significativo en la probabilidad de tener un hijo.}
+\fuente{Mujeres de 18 a 35 años en 2014, con o sin hijos. Intervalos al 95\%.}
+\end{frame}
+
+\begin{frame}{Resultados, efecto en las UV vecinas}
+\vspace{2pt}
+{\footnotesize\textbf{\textcolor{navy}{UV vecina}} = UV sin jardín propio que comparte un borde con una UV que recibe su primer jardín. Control, UV sin jardín y sin vecinas que lo reciban.}
+\par\vspace{2pt}
+{\centering\includegraphics[width=0.86\textwidth]{vec_panel_slide.png}\par}
+\vspace{6pt}
+\begin{itemize}\setlength{\itemsep}{2pt}\footnotesize
+  \item \textbf{La matrícula también sube en las UV vecinas}, de inmediato, cerca de un tercio del efecto principal
+  \item \textbf{El empleo sube de forma gradual}, aunque con menos precisión
+  \item \textbf{Por qué importa} \textcolor{steel}{$\rightarrow$} el 27\% del control vive en una UV vecina, así que la comparación subestima el efecto. Corregida, la matrícula pasaría de 3,0 a cerca de 3,2 pp {\scriptsize\textcolor{graytext}{(cuenta aproximada)}}
+\end{itemize}
+\takeaway{El efecto llega a las UV de al lado, por eso las estimaciones son una cota inferior.}
+\end{frame}
+
+\section{Conclusión}
+
+\begin{frame}{Conclusiones}
+\vspace{6pt}
+{\small\textbf{\textcolor{navy}{Cuando abre el primer jardín público de una UV}}\par}
+\vspace{6pt}
+\begin{center}
+\begin{tikzpicture}[
+  caja/.style={fill=bgpanel,rounded corners=3pt,text width=2.55cm,align=center,inner sep=5pt,minimum height=1.6cm,font=\footnotesize}]
+\node[caja] (m) {\textbf{\textcolor{steel}{Matrícula}}\\[2pt] sube casi 10\%, de inmediato};
+\node[caja,right=0.3cm of m] (e) {\textbf{\textcolor{steel}{Empleo formal}}\\[2pt] sube cerca de 1 pp, y crece con los años};
+\node[caja,right=0.3cm of e] (i) {\textbf{\textcolor{steel}{Meses e ingreso}}\\[2pt] también suben, con la misma rampa};
+\node[caja,right=0.3cm of i] (f) {\textbf{\textcolor{steel}{Fertilidad}}\\[2pt] no se encuentra un efecto significativo};
+\end{tikzpicture}
+\end{center}
+\vspace{-2pt}
+{\centering\footnotesize\textcolor{graytext}{Son una cota inferior, porque el efecto llega también a las UV vecinas}\par}
+\vspace{4pt}
+\takeaway{Acercar un jardín público a las madres aumenta su empleo formal, y el efecto crece con los años.}
+\vspace{10pt}
+{\centering
+\begin{tikzpicture}[lim/.style={draw=steellight!60,fill=white,rounded corners=3pt,text width=3.55cm,align=center,inner sep=4pt,minimum height=1.1cm,font=\scriptsize,text=graytext}]
+\node[font=\footnotesize\bfseries,text=graytext,anchor=south] at (4.3,0.65) {Limitaciones};
+\node[lim] (a) at (0,0) {\textbf{ITT}\\ Mide el acceso, no el uso del jardín};
+\node[lim,right=0.25cm of a] (b) {\textbf{Solo empleo formal}\\ No capta el empleo informal};
+\node[lim,right=0.25cm of b] (c) {\textbf{Primer jardín}\\ No dice qué pasa al sumar oferta donde ya existe};
+\end{tikzpicture}\par}
+\end{frame}
+
+
+
+\end{document}
